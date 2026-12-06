@@ -1,0 +1,32 @@
+/* Readable information without changing SVG or touch coordinate geometry. */
+#marker-button>.marker-icon { display:none; }
+#marker-button .marker-count { display:inline-flex; align-items:center; gap:4px; width:76px; min-width:76px; height:20px; padding:0; background:none; font-size:10px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.annotation-count-chip { display:inline-flex; align-items:center; justify-content:center; gap:2px; width:36px; height:20px; border:1px solid var(--line); border-radius:4px; color:var(--text); }
+#marker-button .annotation-count-chip svg { width:10px; height:10px; flex:none; color:var(--muted); }
+.annotation-count-chip>span:last-child { min-width:17px; text-align:center; }
+.tally-dot { width:6px; height:6px; flex:none; border-radius:50%; background:var(--accent); }
+.portrait-ui #portrait-nav #marker-button .marker-count { position:static; order:-1; width:56px; min-width:56px; gap:2px; font-size:9px; }
+.portrait-ui #portrait-nav .annotation-count-chip { width:27px; border-color:transparent; gap:1px; }
+.portrait-ui #portrait-nav #marker-button .annotation-count-chip svg { display:block; width:8px; height:8px; }
+.portrait-ui #portrait-nav .annotation-count-chip>span:last-child { min-width:15px; }
+#export-progress { display:flex; align-items:center; gap:10px; margin:12px 0; }
+#export-progress-bar { flex:1; min-width:0; height:6px; accent-color:var(--accent); }
+#export-progress-label { min-width:76px; font-size:12px; color:var(--muted); }
+#export-progress[hidden] { display:none; }
+.export-info>summary { min-height:44px; padding:12px 0; color:var(--muted); font-size:12px; cursor:pointer; }
+#help-dialog .help-reading-options { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; }
+#help-dialog .help-reading-options label { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--v-ink-1); }
+#help-text-scale { min-height:44px; background:#1d2c3a; color:var(--v-ink-1); border:1px solid #74899b; border-radius:var(--v-radius-1); padding:0 9px; }
+#help-reading-status { color:var(--v-accent-edge); font-size:14px; }
+#help-dialog .help-content .help-quick-list dt,
+#help-dialog .help-content .help-quick-list dd,
+#help-dialog .help-content p,
+#help-dialog .help-content .help-detail summary { font-size:var(--help-text-size,14px); line-height:1.65; }
+#help-dialog .help-content h2 { font-size:calc(var(--help-text-size,14px) + 2px); }
+#help-dialog .help-content .help-quick-list dd,
+#help-dialog .help-content p { color:var(--v-ink-1); }
+#help-dialog.help-large-text .help-quick-list { grid-template-columns:minmax(0,1fr); }
+#help-dialog .help-content { overflow-wrap:anywhere; }
+#app .floor-badge[data-ink-role] { max-width:calc(100% - 20px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#app .floor-badge[data-ink-role="source"] { border-color:#93b9ce; }
+#app .floor-badge[data-ink-role="temporary"] { border-style:dashed; }

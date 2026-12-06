@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0a1018">
+  <title>R6 战术台</title>
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="portrait.css">
+  <link rel="stylesheet" href="global-settings.css">
+  <link rel="stylesheet" href="map-center-ui.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="usability-ui.css">
+  <link rel="stylesheet" href="map-library.css">
+  <link rel="stylesheet" href="task-guide.css">
+  <link rel="stylesheet" href="product-clarity.css">
+  <link rel="stylesheet" href="annotation-dock.css">
+</head>
+<body>
+  <div id="startup-screen" class="startup-screen" role="status" aria-label="R6 战术台正在启动"><span class="startup-emblem" aria-hidden="true"><img class="startup-icon" src="img/app-mark.svg" alt=""></span><strong><span class="startup-wordmark" lang="en">R6 TACTICAL</span><span class="startup-name">战术台</span></strong><p>正在打开地图…</p><small class="startup-offline">内置地图离线可用 · 更新需联网</small><span class="startup-track" aria-hidden="true"></span></div>
+  <div id="app">
+    <div id="app-notice" role="status" aria-live="polite" hidden><span id="app-notice-text"></span><button id="app-notice-action" type="button" hidden>撤销</button></div>
+    <header class="topbar" id="topbar">
+      <button class="map-switch" id="map-switch" type="button" aria-label="选择地图" aria-haspopup="dialog">
+        <span class="app-mark" aria-hidden="true"><img src="img/app-mark.svg" alt=""></span>
+        <span class="map-heading"><strong id="map-name">R6 战术台</strong><span id="map-subtitle">29 张地图 · 离线可用</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="top-actions" role="group" aria-label="战术工具">
+        <button class="tool" id="compare-button" type="button" aria-label="切换双层对照" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg><span>对照</span></button>
+        <button class="tool marker-button" id="marker-button" type="button" aria-label="打开标注图标库" aria-pressed="false" aria-expanded="false"><span>标注</span><span class="marker-count" id="marker-count" aria-hidden="true"><span class="annotation-count-chip" title="当前楼层图标"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 5h6v6H5z"/></svg><span id="annotation-icon-count">0</span></span><span class="annotation-count-chip" title="全图红点"><span class="tally-dot"></span><span id="annotation-red-count">0</span></span></span><svg class="marker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><path d="M12 7v6m-3-3h6"/></svg></button>
+        <button class="tool drawing-entry" id="drawing-button" type="button" aria-label="画笔" aria-pressed="false" title="画笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14l-1 7Z"/></svg></button>
+        <button class="tool" id="layers-button" type="button" aria-label="地图图层" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>图层</span></button>
+        <button class="tool" id="plan-open" type="button" aria-label="战术方案" aria-haspopup="dialog" aria-controls="plan-dialog" title="战术方案"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h10a2 2 0 0 1 2 2v13M5 6h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm2 5h6m-6 4h6"/></svg><span>方案</span></button>
+      </div>
+      <div class="system-actions" role="group" aria-label="系统控制">
+        <button class="icon-button" id="callout-search-open" type="button" aria-label="搜索报点" title="搜索房间、楼梯与出生点" aria-expanded="false" aria-controls="callout-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        <button class="icon-button" id="export-open" type="button" aria-label="分享地图，导出楼层图片" title="分享地图 · 导出图片" aria-haspopup="dialog" aria-controls="export-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg></button>
+        <button class="tool" id="portrait-more-button" type="button" aria-label="更多地图操作" aria-expanded="false" aria-controls="portrait-more-panel" hidden>更多</button>
+        <button class="icon-button" id="hide-controls" type="button" aria-label="隐藏工具栏，全屏看图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+        <button class="icon-button global-settings-button" id="global-settings-open" type="button" aria-label="全局设置" aria-haspopup="dialog" aria-controls="global-settings-dialog" title="全局设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.6 2.5-2 .9L5 5.7 2.8 9.5l1.8 1.8v2.1l-1.8 1.8L5 19l2.4-.7 2 .9.6 2.5h4l.6-2.5 2-.9 2.4.7 2.2-3.8-1.8-1.8v-2.1l1.8-1.8L19 5.7l-2.4.7-2-.9L14 3Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+    </header>
+    <section id="portrait-more-panel" aria-label="更多地图操作" data-no-gesture hidden><div id="portrait-more-actions"></div></section>
+
+    <main id="map-stage" class="map-stage" aria-label="触控地图">
+      <svg id="map-compass" aria-hidden="true" focusable="false"></svg>
+      <aside id="selected-annotation-note" class="selected-annotation-note" role="status" aria-live="polite" aria-labelledby="selected-annotation-note-title selected-annotation-note-text" tabindex="0" data-no-gesture hidden><strong id="selected-annotation-note-title">备注</strong><span id="selected-annotation-note-text"></span></aside>
+      <section class="map-pane" id="left-pane" aria-label="地图左视图"><div class="map-canvas" id="map-left"></div><span class="floor-badge" id="left-badge">地图</span></section>
+      <section class="map-pane" id="right-pane" aria-label="地图右视图" hidden><div class="map-canvas" id="map-right"></div><span class="floor-badge" id="right-badge"></span></section>
+      <div class="map-message" id="map-message" role="status" aria-live="polite"><div class="message-card"><span class="loading-ring" id="loading-ring" aria-hidden="true"></span><strong id="message-title">正在读取内置地图…</strong><p id="message-detail">首次载入可能需要几秒钟</p><button id="retry-map" class="primary-button" type="button" hidden>重新载入</button></div></div>
+      <div class="gesture-hint dismissed" id="gesture-hint" hidden>单指拖动<span>·</span>双指缩放与旋转</div>
+          
+    </main>
+    
+
+    <footer class="bottombar" id="bottombar">
+      <div id="map-center-toolbar" data-no-gesture hidden><span id="map-center-hint" role="status"></span><button id="map-center-cancel" type="button">取消</button><button id="map-center-save" type="button" disabled>保存并复位</button></div>
+      <div class="marker-tools" id="marker-tools" role="toolbar" aria-label="红点工具" data-no-gesture hidden>
+        <span id="marker-summary" role="status" aria-atomic="true">0 个红点</span>
+        <span class="marker-hint" id="marker-hint" hidden>点图添加 · 点红点删除 · 左右同步</span>
+        <button type="button" id="marker-undo" aria-label="撤销红点操作" disabled>撤销</button>
+        <button type="button" id="marker-clear" disabled>清空</button>
+        <button type="button" id="marker-done">完成</button>
+      </div>
+      <div id="save-status" class="save-status" role="status" aria-live="polite" hidden><span id="save-status-text"></span><button id="save-retry" class="drawing-text-button" type="button">重试保存</button></div>
+      <button id="drawing-retry" class="drawing-text-button" type="button" title="笔迹读取失败，点击重新读取" hidden>重试画笔</button>
+      <nav class="floor-chips" id="floor-chips" aria-label="选择楼层"></nav>
+      <div class="compare-floors" id="compare-floors" role="group" aria-label="双层对照工具" hidden>
+        <label class="floor-select"><span class="floor-select-caption" id="left-floor-caption">左</span><span class="floor-select-value" id="left-floor-value" aria-hidden="true"></span><select id="left-floor" aria-label="左侧楼层"></select></label>
+        <button class="icon-button swap-button" id="swap-floors" type="button" aria-label="交换左右楼层和笔迹" title="交换左右楼层和笔迹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-4-4m5 14H5l4 4"/></svg></button>
+        <label class="floor-select"><span class="floor-select-caption" id="right-floor-caption">右</span><span class="floor-select-value" id="right-floor-value" aria-hidden="true"></span><select id="right-floor" aria-label="右侧楼层"></select></label>
+        <button class="icon-button view-link" id="view-link" type="button" aria-pressed="true" aria-label="视角联动" title="视角联动"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4m-6 7-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m5-2 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></svg><span>联动</span></button>
+      </div>
+      <button class="keyboard-hints" id="keyboard-hints" type="button" aria-haspopup="dialog" aria-controls="shortcut-dialog" hidden><span>Ctrl+Z 撤销</span><span>P 画笔</span><span>E 橡皮</span><span>F 适屏</span><span>? 全部</span></button>
+      <div class="view-actions" id="view-actions" role="group" aria-label="地图视角">
+        <div class="zoom-controls" id="zoom-controls">
+          <button class="tool angle-tool" id="rotation-button" type="button" aria-label="调整地图旋转" aria-expanded="false" aria-controls="rotation-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg><span id="angle-label">0°</span></button>
+          <button class="icon-button" id="zoom-out" type="button" aria-label="缩小地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button class="fit-button" id="fit-map" type="button" aria-label="地图适应屏幕并恢复正向"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12h8m-4-4v8"/></svg><span>适屏</span></button>
+          <button class="icon-button" id="zoom-in" type="button" aria-label="放大地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+      <button class="tool recenter-tool" id="recenter-map" type="button" aria-label="地图复位，回到室内中心并保留缩放和旋转" title="回到各楼层共用的室内中心，保留当前缩放和旋转" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/></svg><span>复位</span></button>
+      <div class="drawing-toolbar" id="drawing-toolbar" role="toolbar" aria-label="画笔工具" hidden>
+        <div class="editor-tool-list" id="drawing-tools-scroll">
+          <div class="drawing-primary-tools">
+            <button class="icon-button ink-color-button" id="drawing-palette-button" type="button" aria-label="画笔颜色" aria-expanded="false" aria-controls="drawing-palette-panel" title="画笔颜色"><span aria-hidden="true"></span></button>
+            <button class="icon-button" id="drawing-undo" type="button" aria-label="撤销" title="撤销当前视窗当前楼层的操作" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 0 14"/></svg></button>
+            <button class="icon-button" id="drawing-eraser" type="button" aria-label="橡皮" aria-pressed="false" title="橡皮，擦除整笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7-10 10H7l-5-5L14 3ZM7 10l7 7M11 20h10"/></svg></button>
+            <select id="drawing-shape" aria-label="绘制工具"><option value="freehand">自由画笔</option><option value="line">直线</option><option value="arrow">箭头</option><option value="rectangle">空心矩形</option><option value="triangle">空心三角形</option><option value="circle">空心圆形</option><option value="trapezoid">空心梯形</option><option value="sector">空心扇形</option></select>
+            <select id="drawing-width" aria-label="笔宽" title="笔宽"><option value="2">2px</option><option value="4" selected>4px</option><option value="8">8px</option></select>
+            <button class="icon-button" id="drawing-pen" type="button" aria-label="画笔" aria-pressed="true" title="画笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14l-1 7Z"/></svg></button>
+          </div>
+          <div class="drawing-secondary-tools">
+            <select id="drawing-pane" aria-label="笔迹操作视窗与楼层" title="同层双视图分别编辑；交换视窗同时交换笔迹"><option value="0">左 · 1F</option></select>
+            <button class="icon-button pen-mode-toggle pen-mode-round" id="pen-mode-toggle" type="button" aria-label="当前手指操作，点击切换到笔模式" aria-pressed="false" title="切换笔/手指模式"><svg class="icon-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1 9-9-3.5-3.5-9 9L4 20zM14.5 6.5L17.5 9.5"/></svg><svg class="icon-finger" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V5.5a1.8 1.8 0 0 1 3.6 0V11m0-1.5a1.8 1.8 0 0 1 3.6 0V13m0-1a1.8 1.8 0 0 1 3.6 0v4.2A6.8 6.8 0 0 1 13 23h-1.4A6.6 6.6 0 0 1 5 16.4V12a1.8 1.8 0 0 1 3.6 0"/></svg><span class="portrait-pen-mode-label">手模式</span></button>
+            <button class="icon-button" id="drawing-redo" type="button" aria-label="前进" title="前进，恢复当前视窗当前楼层刚撤销的操作" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 5 5-5 5M21 9H11a7 7 0 0 0 0 14"/></svg></button>
+            <button id="drawing-shape-cancel" class="drawing-text-button" type="button" hidden>取消图形</button>
+            <button class="drawing-text-button" id="drawing-clear" type="button" aria-label="清除当前视窗当前楼层的笔迹" title="清除当前视窗笔迹，可撤销" disabled>清除</button>
+            <button class="drawing-text-button portrait-exit-cancel" id="drawing-exit-cancel" type="button" title="退出绘画，保留已画好的笔迹">取消编辑</button>
+            <span class="drawing-status" id="drawing-status" aria-live="polite" title="画笔、橡皮、撤销、前进和清除只操作当前视窗当前楼层">0 笔</span>
+          </div>
+        </div>
+        <button class="drawing-text-button drawing-done" id="drawing-done" type="button" aria-label="完成绘画">完成</button>
+      </div>
+      <div class="annotation-toolbar drawing-toolbar" id="annotation-toolbar" role="toolbar" aria-label="图标标注工具" hidden>
+        <div class="editor-tool-list" id="annotation-tools-scroll">
+          <div class="annotation-primary-tools">
+            <button class="drawing-text-button" id="annotation-choose" type="button" aria-label="打开图标库">图标库</button>
+            <button class="drawing-text-button" id="annotation-properties" type="button" disabled>属性</button>
+            <button class="drawing-text-button annotation-icon-action" id="annotation-undo" type="button" aria-label="撤销标注操作" title="撤销" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 0 14"/></svg></button>
+            <button class="drawing-text-button annotation-icon-action" id="annotation-delete" type="button" aria-label="删除标注" title="删除" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>
+            <button class="drawing-text-button" id="annotation-replace" type="button" disabled>更换</button>
+            <button class="drawing-text-button annotation-icon-action" id="annotation-redo" type="button" aria-label="前进，恢复撤销的标注操作" title="前进" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 5 5-5 5m5-5H11a7 7 0 0 0 0 14"/></svg></button>
+            <button class="drawing-text-button" id="annotation-clear" type="button" aria-label="清空本层标注" disabled><span>清空</span><span class="annotation-clear-detail" aria-hidden="true">本层</span></button>
+          </div>
+          <div class="annotation-secondary-tools">
+            <select id="annotation-pane" aria-label="标注操作视窗与楼层"></select>
+            <button class="drawing-text-button portrait-exit-cancel" id="annotation-exit-cancel" type="button" title="取消待放置的图标，保留已放置的标注">取消编辑</button>
+            <span id="annotation-status" class="annotation-status" role="status" aria-live="polite">选择图标后点地图放置</span>
+          </div>
+        </div>
+        <button class="drawing-text-button drawing-done" id="annotation-done" type="button">完成</button>
+      </div>
+      <span class="drawing-priority-badge" id="drawing-priority-badge" role="note" aria-label="同层双视图分别编辑，保存以左侧为准；交换笔迹后仍左侧优先" title="同层双视图分别编辑，保存以左侧为准；交换笔迹后仍左侧优先" hidden>笔迹：左侧优先保存</span>
+    </footer>
+    <button class="reveal-controls icon-button" id="reveal-controls" type="button" aria-label="显示地图工具栏" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="portrait-hint" id="portrait-hint"><span>横屏后地图更清晰</span><button type="button" id="dismiss-portrait" aria-label="关闭横屏提示">×</button></div>
+
+    <nav id="portrait-nav" aria-label="地图操作" data-no-gesture hidden><button id="portrait-browse" type="button" aria-label="浏览地图" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 5-2 6 3 5-2v15l-5 2-6-3-5 2Zm5-2v15m6-12v15"/></svg><span>浏览</span></button></nav>
+    <section class="floating-panel drawing-palette" id="drawing-palette-panel" aria-label="画笔颜色" data-no-gesture hidden>
+      <div class="drawing-swatches" role="group" aria-label="常用颜色">
+        <button type="button" data-ink-color="#f04452" aria-label="红色" title="红色"><span></span></button>
+        <button type="button" data-ink-color="#388dff" aria-label="蓝色" title="蓝色"><span></span></button>
+        <button type="button" data-ink-color="#ffcb38" aria-label="黄色" title="黄色"><span></span></button>
+        <button type="button" data-ink-color="#36bf74" aria-label="绿色" title="绿色"><span></span></button>
+        <button type="button" data-ink-color="#ffffff" aria-label="白色" title="白色"><span></span></button>
+      </div>
+      <label class="drawing-custom-color">自定义颜色<input id="drawing-color" type="color" value="#f04452" aria-label="自定义画笔颜色"></label>
+    </section>
+    <section class="floating-panel" id="rotation-panel" aria-label="旋转地图" hidden>
+      <div class="panel-title"><strong>旋转地图</strong><span id="rotation-value">0°</span></div>
+      <input id="rotation-range" type="range" min="-180" max="180" step="1" value="0" aria-label="地图旋转角度">
+      <div class="rotation-actions"><button type="button" id="rotate-left">−15°</button><button type="button" id="rotate-reset">正向 0°</button><button type="button" id="rotate-right">+15°</button></div>
+      <p>角度按钮围绕室内中心旋转，双指操作跟随触点。开启联动时两窗同步。</p>
+    </section>
+    <section id="callout-search" class="floating-panel callout-search" aria-label="搜索报点" hidden>
+      <input id="callout-query" type="search" aria-label="输入中文或英文报点，可在前面加楼层" placeholder="输入报点，如 2F 东侧楼梯" autocomplete="off" spellcheck="false">
+      <p id="callout-search-status" role="status"></p>
+      <div id="callout-results" class="callout-results" role="group" aria-label="报点搜索结果"></div>
+    </section>
+    <section class="floating-panel layers-panel" id="layers-panel" aria-label="地图图层" hidden>
+      <div class="layer-options">
+        <div role="group" aria-labelledby="map-layers-title">
+          <div class="panel-title layer-group-title" id="map-layers-title">地图图层</div>
+          <label><span>房间名称与报点</span><input id="layer-labels" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><span>目标点</span><input id="layer-objectives" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><span>墙面、楼梯等细节</span><input id="layer-details" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+        </div>
+        <div role="group" aria-labelledby="personal-layers-title">
+          <div class="panel-title layer-group-title" id="personal-layers-title">我的标注（仅看图）</div>
+          <label><span>笔迹</span><input id="overlay-drawings" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><span>图标</span><input id="overlay-annotations" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><span>红点</span><input id="overlay-markers" type="checkbox" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+        </div>
+      </div>
+      <details class="layer-filter"><summary>选择目标与场景物件</summary><div class="layer-items">
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>炸弹点</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="bmb" data-group="objectives" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>肃清区</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="sec" data-group="objectives"><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAEOklEQVR4nO2Za2jNYRzHD5vL3CYSL+bNWGHNrbzxhraiJJZkWd6YW9ZcyguUFDHlMnmxQnJJRCQWVkouUworROQSW1uYy5jrXPbR17Pj/P/b+Z/tf9k50X71P9s5z/P8nu/z/C7P9/f8QzQ18S9J6M9nZSUUF0NJifdn507zd9MmOHwY7t2DCxeM3m3bIu1eH+mprGwGrC+hUDDPoEGwejVcvw4HDsDo0cHpLi5uBqwV+FXWsyfk5MC5c3YbPngAixbBkCH+5ygpCQiwwBQWQlVVdMf79g1KSyEzE7p0STDgESPg0CH49avtiLl1C6ZOhW7dEgj4yhV3YV5T492vAwGsXXMj1dUweXICAd+44Q5wVRVMmtQJmM4dDkunS4T+96C7fdt9Hs7JSSDgdevgy5f2Ay4rg4EDEwi4b1+YMQPu3IkN9N07s7jBg73zicDIT1KS4RR790JjowFoLQwqKmDKFOjTx988gQG2cmFRSVFKSUOD0a3FBKE/EMDjx8PatRFQyclmN7dsgaVLI/7ar59ZzNy5CQKcmgrLlhm29v49XLoEM2dG2vv3h+7dzf+jRpnqo7YWnjyBHTsgKyuOgMVpDx6EN2/sgfXwIaxZYwJL/bp2hVmz4OJFez9xZ9V7S5a482vXgDMyDKBYuVe7vWeP2e1Vq+DRI+e+WrAqkezsgAH37g2zZ8OJE/bodxLt4PPnrS3gJDdvwsqVkJ7uE7AKywkTTOn+8iWepMnFvcfRozB9OgwYED1Xtwl4+HC4fJm4Sl2dOYjCAesKsFKVLkTaI9eumbuIaMf048fmSK6vb1vPjx8wZw706OEBsHLqtGnw/Xtsk9+9a1xn2DA4dsxeQT97BgUFkJICmzfDx4+xAe/aBb16+Qg6rXTfPucJPnywF5Vyo+PHIwXnwoWRNh0e+/c769Li0tICyBJDh8KLF86A5883mSTcf+RI2L0bli+369FFyunT0fX8/Anz5sW+s2g3YJGbxYuNf0UT/a52md1JR1YWlJc7767aogWa54NDoK9edU5TYmkyv/y+5djMTDh/3hms/FoB3hbtdAVYysaMgc+fnScWT2hZTaSmwsaNzmNknfXrzTHeIVxi+/YI57XKp0/GB6NNnJEBJ0+2HiNr3b8f25V8AxZZUXJveTuZn293B1kkKcmePU6dso9Tzs7LiwNb0419ONfK/1omel32HTlieLJ1nLiCdac1VhmlwwErNYUPE1UVVr9VgJ09a9rq6gypCbeJI+hq1srsVBN2OGD1//rVHmwTJ5pIP3PGbvbaWigqMq6kcdZT8+lT1/N6A7xiResjVhxZvCNaQFZXm8rEOkYHhX6LC+DcXGNOP9LYaNwjLoDHjm0/OXcS5fMNG+IEWMHz6hW+pKEBFizwCNjLezoVnH7k7VsYN87dnH/f07l9E7p1K7x+7Q+wsozemLp8E/obEiQDjgcRRhAAAAAASUVORK5CYII="><span>人质点</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="hst" data-group="objectives"><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>地板活板门</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="fh" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>天花板活板门</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="ch" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAFIElEQVR4nO2Zb0xVdRjHv+dwQRrG5U86xZhY0Oxy71V7IQhttUoDako15x8ECyk3FcuJGf3xRUki/Zkv0N6U64Xa2lpN0xdoaxWlW2abaS5hFxAkgRQOF5d/Wnzbc36/yzkoTWu2wbp3+9179z2/c+7n+Z7nPM/vngOOsRfkbXBwkAMDA7Qsi/39/aNqWJZlswnjELAIxcXFzMrKYjAYpN/vHxUjGAzaTMImjEPAEoXP5yMAmqZpf46GYWoWYRPGIWCxPhAI2Bs9Ho89cTQMj8djMwmbMA4DllMwWh32+/1RYEYdRjQlEL3oEK0SiNZh/rvGYVkM+LPtjbEek8awncAYU31GNNkeM5JuOLp8xw1006W7QSOax6OAs7Oz2d/vWkuEw+GhtYS7NcsBR478ek1A3DBuHSMd4yaOHWERNmEcAm7v6OLjD09l5UJwU4XJ/BnOTg/MAjeUgdXPgPdOU5rHAxY/CFY/DVYuBiemKD05ESxfAL66AiwpBMfFKj0jDaxcBL5WARblO7D3TQfXLVV6bsD5zbk54MYy8MXlJtNSwTvTM9jd3e0CbgvxxGeJ5DnwQL3BlES144r54JVjINvB7dVgrAbYsgrkaZA/g6ufcmAP1au5v34F5mkAfybYtBfkWfDYx2DmFKUX5IK9X4PsBPduA5PGK/2FJeDgcZDN4OsrDVtLm5TMzrOtDnBvTwv7jiTx07fBuFg16dli8M8fQTaBW1Y70ct3gb16FFxWoLSk28GG7SBbwZb9oP8uDXs3GNoHsg1s/ACcmKz0wjzQ+kbN37XZORM27E8gTyjnAYMJ8eC7G1L5e7jNAb4UDrH+ZS+9CWrSc8XgHxp26xoHtq5SwV4S2EKlydk4+J6CatsPBrOUHsgEm12waXco/bF8DduiYCNnTQCpYdcvU1qsx+AndeD5wyn8rcvlcOfZENPTvPakigUGr2rYt9Ze7+zlH8BSDZvqBQ9FnD0AzrrHcbZJw363E0yboNNgDtirYT+qAcfFOc7y+HDY+HHg7hrDTrGTe1PY0e4CDoVCjIv3sny+pIFhg9VWOrBbtbNXjoKlRdpZL3jQlQbBTKXPyAJDkrNt4Lc7wUmpSi/KA/s07O4aBXRtGlRpWAlEAmKrwZ4vwUUFKTz1iwv45KkQ1y712kBsNljncrZ2jeNsmYZNduXsmf3gTJezzS5np2hnC+do2FZwT41cJzoNxFkNu6E0kgbgrjdUYP2NBufOBm9LSGFrqwv4XGcLmxuS7ElbK9VFJ+PNVU7OlhQ41aCh3kmDCKxvGnhanD0DHpac1bDzcoanQQT2+cWunC3RaRCn8lrmSoAFeYolMyOVPV2ui663J8QLjYl8Z5266KTY73hJOXX5ewdWII58qEpUy+fKUdHnBMD2L0B2gI3vg5N1Gix8CByQstgG7tns5OymClW2BHi9XQ3AxARw3zZV5qTcSaDC4suQUpvMi30uhy+Gu1j2xFTtrMnpGaopVJWC9890OtYjs1WRlyaQla7zLRZc8qjSpRRO0KXLOx5c+ST4SrmqKOKe6FMng1Ul4Mbl4Lxc1eZFzwmoQKRaSENRLdq063VtVQYvnHc1DssK0+dTrTkmxrypNioB/J0+YouGA3ejNh/Rh+5LZAdsRtfffIuBgFr8RCaNuOhxLVbMf7i4Mdy6ef2iZ6RjO2uJaxY/0fsSuDXDjN5Iwa1xElGH8d86iajDiDrM/19KBMbSIwNrrD2UGRhrj70Gx9qDRY6h1196buonkLx/6wAAAABJRU5ErkJggg=="><span>可破坏墙</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="bw" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAAhnAAAIZwHo1Mv5AAADYklEQVR4nO2Z2YsUVxTGfy4DimPiOiIaccExist74oKCoOQpYjSKgj4p4oa4kIgk/4F7WY3d0gr6EvUlgm8JBoJxRYU4tMYlzybB6DhRwfrktl/LtRwMecq0VEE13V+dqvrd75x7bs0UarKN8JFlmZphy7LsFXDYarWakiRRpVLpcXuSJHW+sL0GDiLQY/ckSd4EDiP5v6F4xx74CmAKhylKQsWko+gSFH2YYuGgWJr1X004nH+WqJbLrw+2gNpBk0Ft0UkfgCaApoAGRvoIx4ZjA7rRx/maDT38/hj0UaT1A40FTQMNjfRB/n0yD5yUSvWApaDroF9Aq6MTt1r7GfSptWGgEqgDdBQ0w/pUUBl0MzwWgsZY/wT0I+gKaGc0iOWgc6BfQV+C+oN6g3aBLoOqoBtvOZymWgh6AJJBRvqCW0B/Wg/grYY9au2+b4qdO2n9OmiBbz4TdNX6GWcwxC8D3bN+0IPrY9hO0N+gld05fC9NVfOJ+0FDfMHNhn3m7y0+VnXsbdAix7ZHsBdBc63PslPy8VASjWzesb7H5dfL7j+yeescuz8GfhE+0lSZYYc5aINhn9rZvq6ncgT7xb/AzgFdsn7adR70JaDfrB8ADXcmvgI99n3XRXV8Nu/wwzStp2S4g9aD/gB1gXY4TUNdKrIzSxw7EXQqgp0XwV6wfspxQV/swQY9tUEBdjvoiWE3RfNkH+ivPPDZNNVgB6017BOnp7dPPBjBLnXs+Aj2Us7ZC5Gz7RHsLeuHbUIfz5Muw27OwT4P8ZWKshh4d5rWg9a4djpd+L3s+l7f5K5nMm5D31m/bMjuYCdZ/zyCPWLYUGYbQf8YdotjhxhW7ja/5x0+kaZaAXpoZ7/1yMe4NcmzudENQnq/tx5m/2xnYr67Q6MMJkfd4K71qk1oNeCLkHLQNseG7nTIscG8z0DH88DXSiUdc4/8xrD97WaH++QKXzC48rVjf4j68iiXTXCk4n6M+3PVehrNk9CXf3J/324tZHQV6DzoWpTNUh74dLlcv9CgaLEIKZvu1PeL9NHut+N8g8YgxtvREVHsAHeG/KrZ6hUzHPsw0tscOzG3OlbzwGGt7gkPORR/cVA4rKIkKCYdRZdQT9srxf+HKRzW+1USSbO9Rao103u6rInehL4EnohZc/Jgcd4AAAAASUVORK5CYII="><span>墙面视线</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="losw" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>地板视线</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="losf" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAABEElEQVR4nO2ZMW7DMAxFCSPXyNLAF1EHeaB9BAeIfIf4zAogBcnuX5CD2y5dKwNfwPeg6ZGSSJoUHGyJfbZtQ329kEvBo9amlEtxNmPcgW3j837HeZ7Rp4TL7daE+pScydiMcQfOteJjniEhoBsGSIxNqDOWEJzNGHfgx/Pp1sgw4DRN6MaxCZ2myZn6ZXHGb+Ba/QjcqnGEqDahzlhixCUlAoMeVl4J5aMTRgllHAYThzA1K2sJ/HeVJqzWlB4Gr4Tw0SmjBBiHlYkjspEirCXA3hpYXiZ2L5V/HPJn9/JoI4N8tKFMtbHXuuJ8vbo1dgQtqF8WZwrrivJz7OWDxffbrTDXt6Rcq7P9GiweaX0BtJw5wKMMBikAAAAASUVORK5CYII="><span>天窗</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="sl" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAABb0lEQVR4nO2ZsY6CQBRFL2gtP2BrYgzwGWppp58CJg42+JVuh1tYgfTezZ1kjSRboLvFkjySK4nvzuT4QJh5DxzYAX3c73e2bcu6rtk0zUu63W68fl5ZnStePi4/qjpX3iPvq/OLSWxifADri81mw9lsxjRNGcdxLyVxwnk65266o5s45lHOfbTvKI9yH5NHXo3pO79YxCQ2MT6A9SsWiwUBMAxDf+6jAIE/L7HkCScWKHjEsaMChY/J8zymj75ZxCbGB7BSnySJD47HY2/so1E4IkJwHa5ZBiVd4FgERUcucD4mj7wa03d+sYhJbGLsAOsSvJvhFVYsUdLB+Yw+y8H5mDzvZlhsBlxahmG3BO1PB3tKwJ7DsBcH7NVMW0vAVmulLS9pC3jYjoO2p3O2CQ1t10yrS8AKKbBSFay2Bqte0sqt+O8F7WRILYN6aE2Z9pdtr+10y8PkwCzKfJvrWVmU+Zg8f9b2GlxjkQM6vgBDhRFEJw36zQAAAABJRU5ErkJggg=="><span>无人机通道</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="dt" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAADqElEQVR4nO2ZSyh8cRTHL4ZhvBIpESGvPIrySMLCKwsh5LFgw4IFOxuPpFjISt2QmSiP2FkpYWOBlWLBpbw3pGahlNf9/jvnn8mYwb3jMf/xn1NnfvW79/c7n9+55/c7Z+4V4GAi0I8sy3AEkWX5LzCJJEkQRRF6vf6fU1EUmY/EBEydgiD8syqKojkwrcTeUMI7SnxOYMHpYeEXh4Sbmxv8/Pzg6+trF3V1dVUHnJmZCaPRiLOzsx/V8/NzbuPi4tQB5+XlwZ4ZLSkpyQn8bSL/Fx7Oz8+HPSU5OVkdcHp6Oi4uLrC/v/+jKkkStzExMeqAdTodEhMTER8f/6OakJDArVar/eXFj7u7O6+2qqoKlZWVqrSmpgZ1dXWora1VPb66uhrh4eGcaVUB+/j4oKWlBcfHx4pib29vD4eHhzg9PcX6+jpmZmawtLTE105OTvi6knno3tLSUnaYKmBvb2+0traq2tkPDw+Ym5tDQ0MDCgsLUVZWhoGBAYZQIyUlJeprCRpARtXI6OgoQkNDzebRaDS88Ovra8XzvD6DFW+62NhY3N/fKzJCBUt2drbVDRMSEoKpqSlF81AIvl60YuDg4GCsrKwoMrS4uMgLtAas1WrR1tam+CkFBATYBuzp6Ynm5mZFhubn5xEVFcXjyEOpqamIjIw0xWJjY6Pi+KUwsgmYNCwsjB+3EuDo6GhkZGRgbGwMm5ubvAFpx5OHm5qaPpxjY2PDqndVAZOx9vb2D43RMVZUVITl5WWz/p2dHa5L6uvr3x1/d3eH8vJyi+PMpkxHZ/La2tq7Bg0GA4aGhnB0dGTWf3Nzg8HBQU4Kb8nT0xOmp6ethoJNwKRUjBwcHLxpdHJyEn19faZXSs9iNBrR1dXFGe8t2K2tLQQGBn4uNVvTrKwsTgJk5LUsLCzwo5+dnTWBkKyuriInJ8dqDD8+PmJ3d9e0Wb8cmJTq1O3tbY65l0J9KSkpXAdQaNCmMxgMSEtL46w5PDxsdv/t7S2HGZ3RSux+qlqjmB4ZGeHH/fJVbUdHh0VZKAgCCgoKuLYmofsvLy/R3d1tUeB8G/CzUr1M4FdXVyav9fb2IigoiK9rNBpUVFTwSUFChVF/fz8iIiJU2/oSYBcXF/aSv78/iouL0dPTw8cbncmUscbHxzExMYHOzk7k5ubynwJKJDTOLsAvlcApHAiKYpZanU4HLy8veHh4WFRfdgf+btU7gQWnh/G7QkJ0tK9IkiN9p5Md6EvoHxTnmNu6UFbkAAAAAElFTkSuQmCC"><span>摄像头</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="cam" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAEBklEQVR4nOVZW0sqURSeNCf1ITN6KK1Iu9i9rHyxi1ZQRBS9Rr8iqIeIbs/V67xI/YyEnpL+QmhCZUUF0f0GPbkO3zqNTHE8jQfcJmfgc+8Z1rf3N8u91157j0R5dkn4SSaTlA9XMpn8LRhXPB4nRVFoa2vrx0FRFNaHKyUYDyVJ+rFQFOWzYLxJrkVJfwH0/T+CZVkmg8FARUVFXGbSsUHDQztZF4zOqqqqqLy8nOrq6shms1FBQYFusTabjerr66miooKqq6u5vawKrqmpYbHT09PU2NhIDodDt6dkWWZ7j8fDfIhGe1kVXFtbS4ODg3R2dkZzc3NUWVmpe1gYDAa2B+/8/JzbgbezKtjtdtPw8DBdXl7S8vIyeyyTMexwOJh3dXXF7bhcruwKRgdDQ0MseGlpiZxOJxUWFuqG0+lkHvhoBw4Q4uGLiwuanZ0li8XCzzHxvoMkSWwPHvjCPDwyMkLX19d0cnJC+/v7FIlEUtjb2/t0H/kC2B8fHzMf7QgRPDY2Rnd3d/T+/s7l7e0tQ1tPhzsND+0IGRLo6Pn5mba3t2lqaorGx8dpYmKCJicnU6Van9A8hx3swQMf7Qjz8OvrK62urlJHRwcvIIitiMvp4PF42A724IEvXDDCk9/v59ULi4LZbE4LWZbZDvbgCROsDgnVw8FgMKOVLhgM5s7Di4uL1Nrayi+hBy6Xi9rb25mnChY26V5eXmh9fZ28Xi+jp6eHfD4fl3+q+3w+6uzspK6uLuaBL9TDDw8PHE93d3dpZ2eHEQ6H09bDH/ewPzo6Yr5QD6NDBP9YLEYHBwe6EYvFmCdcMP7SUCj0T3E4FAqJHxKYNAsLC5zPFhcXMxC20qH4wwZ88IRPOjWsBQIBKi0t5VhrtVo5uUH5FWazme1gn9OFY2BggD1oMpl4u5MOJpOJSkpK2H5lZSU3HkZe29bWxp6z2+1cpoPdbqeysjKOw+AJ9zAmzebmJgvGSyBP+A5ut5vtNzY2UpNOmIeRHj49PfHeLpFIME5PT1OlWk9ongOwf3x8TKWXwjx8f3/P+e3h4SFFo1EGYqxaqvWo5rlav7m5Yb7Q5Ad/Kf5aLL0Yl+oSDWD5Bbyae5QYDrDXLs3CwxqEYKve0NDAOa8KNQf2aAC77u5uWltby11Y6+/v5zirh2u1Wqmvr+9TPizUw/BUpoIDgYBYDyM8Ybf79vZG8/Pz1Nvbm5Fgv9/PJz/gj46O8lDKqmDsyeCVmZkZamlpoaamptTZxHewWCw8tpubm5mPPAQTNquCsQxDNE5wMOtxMGg0GnVxjUYj24MHPsSivawKxgkOPIXOkdDg+EkPT/oA7FU+Sr1Htf/XCbz0EwQr+fYVKZ5P3+mSefQl9Bd0qQ966waSVwAAAABJRU5ErkJggg=="><span>梯子</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="ld" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD70lEQVR4nNWZS4gcRRzGv62amfUg5K0RNVFIIC6D8SCxwoJ4Ew/uC0+eBUF32d3AHnKRYAyCuJ48evEk2dFkJrsazUuNxBUh4B4UXPNEjFGTNRqUOK9PqvmXFp3Jbk/Ndm8y8FHd9a+u+vXX/+qunkaz2aRVo9G4rdUUTriN2/3XdMC1Wi2qmJycZE9PD3t7e2mM6Ug7PRlj+IQx3GEMHzeGjxrDbcawmKAfy1IsFjkxMREx1ut1olqtRjsjIyMEwFwuF5VpSAHcDPApgNsTtNdaR2V/f3/EaM39D3h8fDwKdnd3Rw2TKC/KSQmtuUVrTmvNo1rzE615Qmt+pTW/05p/as3rsv+ctM8t0n+hUIiYhoaGbgYeHR1N7HCXuBV3z5Y7AFLUFNntfwDuAdhjnUt4RZzDAwMD4cBdIru9E+DbAL8BaGT/PMA6wJpXEuBlgI94fWQC7Aa6D+B7ArIAsCS5+ZDU+87S27eaB3ha3F4KviNg1/EGGbAKcBfAVa5zKYsSi6fENYCvyzG7AT6dNrADsoP9Jbnqcld7eV0A+KpANqS07Z9vMx2WDXgKYFm2895k6/LajAhoXcq/AT4psULsuNSBKwCnY3cG55pzt9EiJa56LquETi8L8OEYsBv4boCHYqnAFuD72kiNZQE+cQvgdwWoFrtD0DsJlyIvx65QqneJr2M5bMtnPahWsIw5/wvAhxNABwP7l88+JA569TmAp2KTbDHVpHwrC2Db+bcAD3ix1QDP3CJ32ULupEoJcrljYOvm9y2AfwgA3p8F8F0Az8WA1wA8GwD8fhbA9tb1ozfprNbKSbQL/EEWwKtk1XXIi60DeCEA+GAWwNbNKwBnvNh6gBcDgMtZAK+XVdeHXmyDpEm7wJUsgDcCvC6PZxe7JxB4Ok1gd3O/X151jnmxewH+FAA8kwXwVhnspBezrl8KAP4oTWC38HlBBpuXCehel34OAD6cBfA73oL8MS9NLgcAf5xFSrj1rtUzUveArL64xEqNMeAjaQI7zXoDvyR1mwD+GgB8NC1g/7E87w28W+rt6/1vAcDH0ga2D4jfvYHf7BD4eNrAaySH7aX8EuCwB3wlAPjTLHK41UR8UN6I2wX+LAtg5Ul7k24hAPjzlXJ4s5fb7QCfXEngawHAX6wUsP3H8o8A4FMrCbwgsFV5jV9MN2IOI2vgrR5EOw6f7hR4bGwsCtrvCkqpJaWVIpTiOqX4ilLcpxT3KsXXltBepfiGUnxRjl9sjHw+HzENDg7eDDw8PNyWw1lIi8N9fX3/A9uvjPY3NzfHqakpVioVlsvlxKqUy5wJ0HSSvisVlkolzs7ORoyW9Y77EvovjlGwWqhRtPgAAAAASUVORK5CYII="><span>灭火器</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="fe" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEYElEQVR4nNWZSWgkVRjHf11dJhgzbjAuiOKGOnEj6mgmAS9e3BERwQgiHryY0AkIHhRcQTwELwp6cTs4koikxYMXEVSYoLjEJRHBKCiMC6KoRKeX+surfE/eFFWT7k466TR8vKrqqu/96nvfVlUkSSInzWazZ6XRaKSj48QD9/ovMU7q9Xp6YGZmRkNDQxobG9PIyEhPyOjoqIaHhzU+Pq7V1dWUk1qtlm5MTk4KUBzH6dhrsrS0dDjw9PR0+kdff78ol1VqQzCJymWVuyBRFGl5eTkDXKmkwHviWF+BPgd9to58AvoI9CHoXdB5Zo1oSyxcWQM+K451ECRQYuORxJ/zHeicrQSuGHA5jjUIugPUbEEc8DjoqK324YoB91vQ7c2xYpF195nS8nYA9xnwVW24w9W9AHxlC8BNG6/bacA37hTgxMZrc4BLOcJ2AjvYum1fEwCXCixdsuPRVgI3DbJZkCXiwJIO7hjQLtBAxsJRBxbv2MIe8i/QB6D7Ic3bXvHxoAdAB6yY/Aj6FvQOaBJ0SmDxqBvAHrBmJfhp0J1Whv2EfrwI9EVB7k5s/BU0A9odgHcF2LnC66BLMxPFNu4xi7pzD5nUg4rYCCqjO+cX0F12s1E3XcJNPG+pzPmoO/dYs36Y6oqkDvoe9D5oNug/1gvItoGb5hYe6FPQ2absKTvuACZAd4NuAz1s1yTBdT/bDT8GuteKzuktBGRbwEmwlF8b0NGBsuuD1tJPtstaTgWu0Mj4tt/+HfSGtQNhetyQDzufexR0whGCxfujc5U3DeSAZYlaoC/b7fk5VkGVAku3ZWG3/GcEQRbm2zz/6zd3GbT9QdP3clBsspb2Qen2n8hkn7aB3Z3vB10QKGq1byhnVuS+HDcLY+SQ7T+Zua5tH3bjb6CHQMdllPmyG+7HAeyJoGnQe6BvzJohaLgfzvf4RoIuXDLnIjcUpKGsb98CWi4oJqHOn0CvgqbsCeYmY+gY2E/gg+dP0OWmzEX3zUHmcDdyGaiaY8mwkHg9j4BOWqfydVQ4PLhb2rHAwheDfrCy+zboY9C/AWgzs1Jez1tWzj1oFLhSNpA7svBBS/a+HHvFvjSHS+87uyRjXVlDdE9wbSttZ1vAfqIvbel35+Rf36ntL0hbAv0Deg50chugm+ISroi8Brrd+ogwfTmAW62d/MNS4groGdAlBVll04GTAn+UdWjn55RU5zangc41y4er0cnj0oYaeO+fPtJHM1bOs155g2+ENvUh1OfLEMhHfbQJD6CbAhwGVdhlbRSMTl9VjbQBvK+LLwFp1cJXFMDlHdu7ncBxHKfPbQ9aYK0nNWuIzgx8l618P3xhHB/WbLcaeH9v5wvtV0AvWcOdJ+6/F01eAD0PehZ0ahetvJQFnpqaWvPhvj4RRR1J1CUhD3hiYuJ/H+5W4NCmlEqldBwYGNDKysoasPvC6H6Li4uanZ1VtVrV/Px8T0i1WtXc3JwWFhZSRse6476E/geMy2qBSQIq6wAAAABJRU5ErkJggg=="><span>燃气管</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="gp" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAFG0lEQVR4nO2ZWyhlXxzHz3abcWcc90vuTTPGpRiScHLNvYYkEZ6GB/EuT5QnhZBbnpUH8aB4QrnO5EFmRKFJcq0j98H5/fv+snbHyZihc/6Osmqdvc5ee/3WZ//2b/9+v7WXgl5YUeBHo9HQ8fExqdVqOjo6MqqqVquZDYwyME7k5eVRUFAQhYaGUkhIiFHU0NBQZgIbGGVg3MWHDx9IoVCQiYkJH42hmtyygA2MMjBU/+nTJ+40MzPjC3WrJEkGhZMkiUxNTe/MCRb0gQ2Md4DxCO7TsBjs6elJKpWKEhMT9VpVKhUDvXv3TgbX1TDY/hnY0tKSwsPDaW5ujgcI49dH0dzK+vXrFxUUFJCtra2s1ScBW1lZkYODA7W2tvLF19fXpO9yc3PDx8XFRfL29qY3b948HdjJyYn8/f1l7Qrhuho6OzujkZER2t7e5v/fv3+n0dFRbp+fn9PAwACtr6/fGaMr5/LykgIDA8nc3Fw2i0cDOzo6UkBAAC0sLMga1p5Q3MDq6ir5+fnR2NgY/6+rq6OkpCS6urqira0tioiIoN7eXlmGNqj2TesNeH5+/kENA2JlZYVOT0/5//7+Pm1ubsp9a2trdHJycq8MUfAk9K7hw8NDOjg4+OOkjykajYbl4eYg7+LiQj/AsGEB/PXrV6qqqmJ7Q4Ez39vb40l3d3flNo74v6/VxlFUmAqA6+vrZXmoUI5egaOjoyk5OZnbP3/+pJSUFMrIyKDMzMx/qtnZ2TxmeHiYZRQWFtLnz59lDesdGI4+NzeX2/AcSqWSrK2tycLCgit8to2NDbsm/LeysuIq+nEtAkRbWxvLqKio4MABOzcIcEJCAuXk5HD727dv5OHhwUC6IR2TCn8qSRLDitALv97T08MyysvLWeb/Aoxz7u7urDWMcXZ2ZpPJysric5g0MTGR0tLSOIIBFhW+vbu7+/mAoWGM8fX1pfb2du6bmpqioaEhbo+Pj5OdnZ2sYZjEswJDmwB5//49+fj4cBiHd4BPHhwc5DGRkZFsCoCBzGcDdnNz48cN/4lw3NTUxFkdJn379i3fTGVlJXsUeAlAu7q6ysBlZWUUHx9vOOC4uDi2UQGMlw6PG8eJiQk+v7y8zC9VR0cHTU5OytkY7Bt2jqcgXrrS0lLDajg1NfWOl3BxceFJY2NjOdNqaGigHz9+8OSA2NraYm1+/PiRNVldXc05R1dXF8soLi7msQgkegPWDs0icqEgv8DjnZ2dpd+/f1NNTQ3bKswEWre3t2fN42X88uULZ2s7OztsPi0tLSxDREFEPYPkEohIIo/AOQAjck1PT/O5paUl6uzspNraWtZmc3MzmwrG4GZLSko42AgNa+ckBgHGYxbpITQMLwFtwkM0Njbyy4WJAYLrLi8vaWNjg/r6+tj+oXVtP6ydrhpcwwAWkQ7Vy8uLl+Xp6emUn5/Ptl1UVMS2iz4RwuGHxUtncA3rAovAgWvhxuCPRShGTmFhYcEhG304D9nPDgzN6S7X//RJwPQ20hkV8EPV9BVY8aphejUJen3pFMbrJTy01nRG49b8/f3vfPkRk8zMzHBe8BTg7ttcArL0mktAeHBwMH9ZvE/DCL+PDRxKpZL6+/vl5EcUpKiYS6ywnwSMpTomiImJ4dUvPqIgnUQiHxUVxf2P2WKQJImXSWFhYfyxEKsN7Y/byOYALK5/EPi+LYO/bROIhOYxVXpApshD/rpl8OI2ZY5f2raX5qVtLNILKv8BSMyIYd/SQOoAAAAASUVORK5CYII="><span>金属探测器</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="md" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>噪声源</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="ns" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAEAUlEQVR4nO2Zyy87URTHf3+RReMxdDrqlSLxGvEIiYSF2HisPBIigqUQiYWEEBskSFiwEAsqERpKVKhFF56NR22EKHV++Z5kGunMaKv1a+XnJIekc865n3vvuefeO/OHfpj8wZ/7+3va2dkhq9VKm5ubcadWq5X5wMnANpuNGhoaSJZlKisrizuVZZn5wMnA6AF+FASBRFGMOxUEgfnAycAYdvQED81mc9ypKIrMB87/F1iSJDKZTLoqSVL8AKenp1N+fj7nWWlpqUplWebnsIsLYCyK0dFRcjgc5HQ66eTkxK9Op5N/x3PYxRwYo5abm8tQn4nD4aC8vLwvpUZUgdPS0qivr4/cbvenwG63m3p7e9k+psBJSUm0urpKb29vnwL7fD5aW1uj5OTk2AFj9ZeXl5PL5QrpHOByubgd+MUEODU1lYaGhsjj8YQE7PF42B5+MQFOSUnh/T1QkB56KWKz2djvnwNjtdfV1dHl5aUK6vT0lLa2tvh0FSiwr62tDataRAUY0zo5OUmPj48qqOXlZerp6aHd3V3VM9hPTEyElRYRA6P2QrExaMnIyAjbTU9Paz7HZqLE+CfAmM7m5mbNxXZ+fk6tra2UkJBA/f399PT0pLKBH/xDTYuIgTGdS0tL9PLyooJZWVnhUof6XF9fT3t7eyob+C0uLoacFhEBYxotFgtdXFxoTvfg4KD/hGaxWGhqakrTDjOBrTqUtIgIGNPY2dmpOdXoREtLi79sCYJA3d3d9Pz8rLKFf1dXV0hpEREwzgLr6+v0+vqqgpibm6OCggJOB0y3wWCg6upqLnGBAv+NjQ0yGo3fC1xcXKy7s83OzvJiampq4v+NjY3U3t7OZw0teXh4oJKSku8FHhgYIK/XqwlwdnZGR0dH/jOx0+mk4+Njurq60rRHHMQLlsdfBs7IyCC73c4nr2iIz+fjeIj7LcBVVVW6o/tV8Xq9HDfqwJmZmTQ+Ph610VUE8cbGxjh+1ICV2ovz7Pv7O2nV1IODA9rf39dUu93OV6SbmxuVL+IhLq5ZerkcNjB6j1dFeoJKgNqbmJjIJS1QDQYDwwwPD+vGQHy9UQ4LGA3l5OTQwsKCZkPYLGpqaoLWU6PRyFB6KTU/P8/taI1y2MDYDG5vb3UbKioqCnrtEUWRKioqaHt7WzPO3d0dFRYWRgYM56ysLOro6PDnm6KKtLW1cVkKVkslSeI8VdLiYywlHlIL7QXGCgsYB5SZmRm6vr7mDUBRXNsPDw+psrIy5EulyWTi2wZ8P8aCIj7a0ToQhb3o0Ovs7GxNDVb0zRqbj14stBO1OqzcEAI1HFjzF2P9vm41f7OKvy+0zb8jTJ+mxI/7imT7ad/p7n/Ql9C/Vxg0XU97MbMAAAAASUVORK5CYII="><span>出生点</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="ip" data-group="details" checked><span class="switch" aria-hidden="true"></span></label>
+          <label><img width="22" height="22" alt="" src="data:image/png;base64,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"><span>指南针</span><input type="checkbox" role="switch" class="layer-item-toggle" data-layer-item="cmp" data-group="details" checked><span class="switch" aria-hidden="true"></span></label></div></details>
+    </section>
+
+    <aside id="annotations-panel" class="annotations-panel" aria-labelledby="annotations-title" data-no-gesture hidden>
+      <header class="annotation-heading"><button id="annotation-back" class="icon-button" type="button" aria-label="返回上级标注菜单" hidden>‹</button><strong id="annotations-title">标注图标库</strong><button id="annotation-settings-toggle" class="drawing-text-button" type="button" aria-expanded="false" aria-controls="annotation-settings">放置选项</button><button id="annotations-close" class="icon-button" type="button" aria-label="收起标注面板">×</button></header>
+      <div class="annotation-quick-row" id="annotation-quick-row" role="group" aria-label="标注快捷操作"><button id="annotation-red-point" type="button" aria-label="红点标记" title="点地图添加红点，两窗同步"><span class="marker-icon" aria-hidden="true"></span><strong>红点标记</strong><span class="red-point-hint">点图添加 · 双窗同步</span></button><label class="annotation-continuous-toggle" title="开启后选图标保持图库展开，便于连续放置和更换图标"><input id="annotation-continuous" type="checkbox" role="switch" aria-label="连续标注，选图标后保持图库展开"><span class="switch" aria-hidden="true"></span><span>连续标注</span></label></div>
+      <div id="annotation-library" class="annotation-library">
+        <nav id="annotation-tabs" class="annotation-tabs" aria-label="标注分类"><button type="button" data-category="recent">最近</button><button type="button" data-category="operator">干员</button><button type="button" data-category="ability">专属技能</button><button type="button" data-category="equipment">通用装备</button></nav>
+        <div class="annotation-filter-row"><input id="annotation-search" class="annotation-search" type="search" placeholder="名称、俗称或缩写" aria-label="搜索干员、技能或装备" autocomplete="off" spellcheck="false"><div id="annotation-sides" class="annotation-sides" role="group" aria-label="原始阵营"><button type="button" data-side="attack" aria-label="进攻方">攻</button><button type="button" data-side="defense" aria-label="防守方">守</button></div></div>
+        <section id="annotation-settings" class="annotation-settings" aria-label="放置设置和快捷功能" hidden>
+          <div class="annotation-placement-controls">
+            <label class="annotation-field"><span>放置干员</span><select id="annotation-owner" aria-label="通用装备放置干员"><option value="">未指定</option></select></label>
+            <div class="annotation-shortcuts"><button id="annotation-export" type="button">导出楼层图片</button><button id="annotation-global-settings" type="button">全局设置</button></div>
+          </div>
+          <div class="annotation-size-control" role="group" aria-label="本次放置大小"><span class="annotation-size-heading">本次放置大小<output id="annotation-size-value" for="annotation-size">25.0 px</output></span><input id="annotation-size" type="range" min="1" max="96" step="any" value="25" aria-label="本次放置大小，当前屏幕像素" aria-describedby="annotation-size-hint"><span class="annotation-size-adjust"><button id="annotation-size-decrease" type="button" aria-label="本次放置大小减小 1 像素">−</button><input id="annotation-size-number" type="number" min="0" step="any" value="25" inputmode="decimal" aria-label="输入本次放置大小，当前屏幕像素"><span>px</span><button id="annotation-size-increase" type="button" aria-label="本次放置大小增大 1 像素">+</button></span>
+            <p id="annotation-size-hint" class="annotation-note annotation-size-hint">仅影响接下来放置的图标；已放置图标可长按单独调整。所有图标随地图缩放。</p>
+          </div>
+        </section>
+        <p id="annotation-library-note" class="annotation-note annotation-library-note">选图标后点地图放置；开启“连续标注”可保持图库展开。</p>
+        <div id="annotation-items" class="annotation-items" aria-label="可用图标"></div>
+        <p id="annotation-empty" class="annotation-note" hidden>没有找到图标，试试中文或英文名称。</p>
+      </div>
+      <form id="annotation-property-form" class="annotation-property-form" hidden>
+        <div class="annotation-property-actions"><button class="primary-button" id="annotation-properties-save" type="submit">保存属性</button><button class="drawing-text-button" id="annotation-properties-cancel" type="button">取消</button></div>
+        <p id="annotation-properties-preview-note" class="annotation-note">修改会预览；取消或关闭会还原。点“保存属性”保留，大小立即保存。</p>
+        <p id="annotation-property-name" class="annotation-property-name"></p>
+        <label class="annotation-field"><span>放置干员</span><select id="annotation-property-owner" aria-label="修改放置干员"></select></label>
+        <label class="annotation-field"><span>干员颜色</span><input id="annotation-owner-color" type="color" value="#94a3b8" aria-label="此干员全部装备的颜色"></label>
+        <p class="annotation-note">色框表示放置干员；改色会更新该干员在本地图的所有标注。</p>
+        <label class="annotation-field"><span>当前控制方</span><select id="annotation-controller"><option value="attack">进攻方</option><option value="defense">防守方</option></select></label>
+        <button id="annotation-restore-owner" class="drawing-text-button" type="button">恢复原控制方</button>
+        <label class="annotation-field"><span>工作状态</span><select id="annotation-condition"><option value="normal">正常</option><option value="jammed">受干扰</option><option value="destroyed">已摧毁</option></select></label>
+        <label class="annotation-field"><span>变化来源</span><input id="annotation-source" type="text" maxlength="80" placeholder="例如 Mozzie、Brava"></label>
+        <label class="annotation-field"><span>查看权限</span><select id="annotation-access"><option value="none">未标记</option><option value="attack">进攻方可查看</option><option value="defense">防守方可查看</option><option value="both">双方可查看</option></select></label>
+        <div class="annotation-size-control" role="group" aria-label="所选图标大小"><span class="annotation-size-heading">所选图标大小<output id="annotation-property-size-value" for="annotation-property-size">25.0 px</output></span><input id="annotation-property-size" type="range" min="1" max="96" step="any" value="25" aria-label="所选图标大小，当前屏幕像素" aria-describedby="annotation-property-size-hint"><span class="annotation-size-adjust"><button id="annotation-property-size-decrease" type="button" aria-label="所选图标减小 1 像素">−</button><input id="annotation-property-size-number" type="number" min="0" step="any" value="25" inputmode="decimal" aria-label="输入所选图标大小，当前屏幕像素"><span>px</span><button id="annotation-property-size-increase" type="button" aria-label="所选图标增大 1 像素">+</button></span><small id="annotation-property-size-hint">仅调整此图标，立即生效；随地图缩放，无需保存属性。</small></div>
+        <label class="annotation-field"><span>备注</span><input id="annotation-note" type="text" maxlength="160" placeholder="选中时查看，不常驻地图"></label>
+        <p id="annotation-properties-error" class="annotation-note" role="status"></p>
+      </form>
+    </aside>
+
+    <div id="export-dialog" class="updates-backdrop" hidden>
+      <section class="updates-sheet export-sheet" role="dialog" aria-modal="true" aria-labelledby="export-title">
+        <header class="updates-heading"><div><h1 id="export-title">分享地图 · 导出楼层图片</h1><p id="export-map-name"></p></div><button class="icon-button" id="export-close" type="button" aria-label="关闭楼层导出">×</button></header>
+        <div class="updates-content">
+          <p class="annotation-note">每层一张完整图片，包含红点、图标、工事和笔迹。</p>
+          <fieldset id="export-floor-list" class="export-floor-list"><legend>选择楼层</legend></fieldset>
+          <div class="export-select-actions"><button id="export-current" class="drawing-text-button" type="button">仅当前楼层</button><button id="export-all" class="drawing-text-button" type="button">全选</button><button id="export-none" class="drawing-text-button" type="button">取消全选</button></div>
+          <label class="export-resolution">图片清晰度<select id="export-resolution"><option value="4096">清晰 · 长边 4096 像素</option><option value="6144">超清 · 长边 6144 像素（更占内存）</option></select></label>
+          <details class="export-info"><summary>图片信息</summary><p id="export-dimensions" class="annotation-note"></p><p class="annotation-note">图片细节取决于原地图素材。</p></details>
+          <p class="annotation-note">同层双视图采用左侧／上方笔迹。</p>
+          <p id="export-status" class="update-status" role="status" aria-live="polite">图片保存到相册的 Pictures/R6Maps。</p>
+          <div id="export-progress" hidden><progress id="export-progress-bar" max="1" value="0" aria-label="已保存楼层"></progress><span id="export-progress-label"></span></div>
+          <ul id="export-results" class="export-results" hidden></ul>
+        </div>
+        <div class="updates-actions"><button id="export-retry-4k" type="button" hidden>以4K重试未完成楼层</button><button id="export-cancel" type="button" hidden>取消导出</button><button id="export-start" class="primary-button" type="button">导出到相册</button></div>
+      </section>
+    </div>
+
+    <div class="picker-backdrop" id="map-picker" hidden>
+      <section class="map-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+        <div class="picker-heading"><div><h1 id="picker-title">选择地图</h1><p id="picker-count">29 张离线地图</p></div><button class="icon-button" id="close-picker" type="button" aria-label="关闭地图选择"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <label class="map-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="map-search" type="search" placeholder="中文、拼音或英文缩写" aria-label="搜索地图" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <div id="map-library-filters" data-selection="all" role="group" aria-label="地图筛选">
+          <button type="button" data-map-filter="ranked" aria-pressed="false">排位</button>
+          <button type="button" data-map-filter="standard" aria-pressed="false">标准</button>
+          <button type="button" data-map-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-map-filter="favorites" aria-pressed="false">收藏</button>
+          <button type="button" data-map-filter="recent" aria-label="最近5张" aria-pressed="false">最近</button>
+        </div>
+        <p id="map-library-status" role="status"></p>
+        <div class="map-grid" id="map-grid"></div><p class="empty-search" id="empty-search" hidden>没有找到这张地图，试试英文名称。</p><button id="map-search-all" class="drawing-text-button" type="button" hidden>在全部地图搜索</button>
+        <div class="picker-footnote">已有地图可离线使用，资料更新需联网。来源与网站地址见全局设置底部。</div>
+      </section>
+    </div>
+    <div class="updates-backdrop" id="plan-dialog" hidden>
+      <section class="updates-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-title">
+        <header class="updates-heading"><div><h1 id="plan-title">战术方案</h1><p id="plan-map"></p></div><button class="icon-button" id="plan-close" type="button" aria-label="关闭战术方案">×</button></header>
+        <div class="updates-content plan-content">
+          <div id="plan-list" role="group" aria-label="选择方案"></div>
+          <p id="plan-status" role="status" aria-live="polite"></p>
+          <div id="plan-row-actions" role="group" aria-label="方案操作" hidden>
+            <button id="plan-rename" type="button">重命名</button><button id="plan-copy" type="button">复制</button>
+            <button id="plan-share" type="button">分享</button><button id="plan-export" type="button">导出</button>
+            <button id="plan-delete" type="button">删除</button>
+          </div>
+          <div class="updates-actions" id="plan-actions">
+            <button class="primary-button" id="plan-new" type="button">新建方案</button>
+            <button id="plan-import" type="button">导入方案</button>
+          </div>
+          <div id="plan-delete-review" role="group" aria-labelledby="plan-delete-message" hidden>
+            <p id="plan-delete-message"></p>
+            <div class="updates-actions"><button id="plan-delete-cancel" type="button">取消</button><button id="plan-delete-confirm" type="button">确认删除</button></div>
+          </div>
+          <form id="plan-form" hidden>
+            <section id="plan-map-preview" aria-label="只读方案地图预览" hidden>
+              <div class="plan-preview-controls">
+                <label for="plan-preview-floor">预览楼层</label><select id="plan-preview-floor"></select>
+                <button id="plan-preview-fit" type="button" aria-label="预览适屏">适屏</button>
+              </div>
+              <div id="plan-preview-figure" role="img" aria-label="方案地图" aria-description="单指拖动，双指缩放">
+                <div id="plan-preview-camera"></div>
+              </div>
+              <p id="plan-preview-status" role="status" aria-live="polite"></p>
+            </section>
+            <div class="plan-form-fields">
+              <p id="plan-file-summary" hidden></p>
+              <label for="plan-site">点位</label><input id="plan-site" type="text" maxlength="32" placeholder="如 2F 办公室" required>
+              <label for="plan-name">方案名</label><input id="plan-name" type="text" maxlength="32" placeholder="如 防守布置" required>
+              <div class="updates-actions"><button id="plan-cancel" type="button">取消</button><button class="primary-button" id="plan-save" type="submit">保存方案</button></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+    <div class="updates-backdrop" id="global-settings-dialog" hidden>
+      <section class="updates-sheet global-settings-sheet" role="dialog" aria-modal="true" aria-labelledby="global-settings-title">
+        <header class="updates-heading"><div><h1 id="global-settings-title">全局设置</h1></div><button class="icon-button" id="global-settings-close" type="button" aria-label="关闭全局设置">×</button></header>
+        <div class="updates-content">
+          <label class="settings-row"><span><strong>屏幕方向</strong><small>自动跟随手机，或固定使用一种方向</small></span><select id="settings-orientation" aria-label="默认屏幕方向"><option value="auto">自动</option><option value="landscape">横屏</option><option value="portrait">竖屏</option></select></label>
+          <section class="settings-size-control" aria-labelledby="settings-size-title"><strong id="settings-size-title">图标默认大小</strong>
+            <input id="settings-icon-size" type="range" min="1" max="128" step="1" value="25" aria-label="全局图标默认大小">
+            <span class="settings-size-value"><input id="settings-icon-size-number" type="number" min="1" max="128" step="1" value="25" inputmode="numeric" aria-label="输入全局图标默认像素"><span aria-hidden="true">px</span></span><p class="settings-note">只影响新放置的图标，已有大小不变。</p></section>
+          <section class="settings-pen" role="group" aria-labelledby="settings-pen-title"><p class="settings-note" id="settings-pen-title" data-pen-copy="sectionTitle"></p>
+            <label class="settings-row"><span><strong data-pen-copy="penModeLabel"></strong><small id="settings-pen-mode-hint" data-pen-copy="penModeHint"></small></span><select id="settings-pen-mode" aria-label="手写笔绘画输入" aria-describedby="settings-pen-mode-hint"></select></label>
+            <label class="settings-row"><span><strong data-pen-copy="antiTouchLabel"></strong><small data-pen-copy="antiTouchHint"></small></span><select id="settings-pen-anti-touch" aria-label="手写笔防误触档位"></select></label>
+            <label class="settings-row"><span><strong data-pen-copy="doubleTapLabel"></strong><small data-pen-copy="doubleTapHint"></small></span><select id="settings-pen-double-tap" aria-label="手写笔双击笔尖切换"></select></label>
+          </section>
+          <div class="settings-links">
+            <button class="update-entry" id="update-open" type="button"><span>资料更新</span><span id="update-badge">检查与设置</span></button>
+            <button class="update-entry" id="help-open" type="button" aria-haspopup="dialog" aria-controls="help-dialog"><span>操作说明</span><span>基础操作速查</span></button>
+            <button class="update-entry" id="backup-entry" type="button" aria-haspopup="dialog" aria-controls="backup-dialog"><span>战术备份与恢复</span><span>可继续编辑</span></button>
+          </div>
+          <details id="icon-label-editor"><summary>图标中文名</summary>
+            <div class="icon-label-fields">
+              <label for="icon-label-filter">搜索图标</label><input id="icon-label-filter" type="search" placeholder="中文、英文或本机名称" autocomplete="off">
+              <label class="icon-label-check"><input id="icon-label-untranslated" type="checkbox">只看未有中文名的图标</label>
+              <label for="icon-label-select">干员、技能与道具</label><select id="icon-label-select" disabled></select>
+              <p id="icon-label-source" class="settings-note"></p>
+              <label for="icon-label-name">本机显示名</label><input id="icon-label-name" type="text" maxlength="80" autocomplete="off" placeholder="输入译名或常用名称" disabled>
+              <div class="icon-label-actions"><button type="button" id="icon-label-save" disabled>保存名称</button><button type="button" id="icon-label-reset" disabled>恢复来源名称</button></div>
+              <p id="icon-label-status" class="settings-note" role="status" aria-live="polite"></p>
+            </div>
+          </details>
+          <p id="settings-status" class="settings-note" role="status" aria-live="polite"></p>
+          <details id="map-center-advanced"><summary>当前地图高级设置</summary><p id="settings-map-center-name"></p><p id="settings-map-center-status" role="status"></p><button class="settings-navigation" id="map-center-edit" type="button" disabled>设置复位与旋转中心</button><button id="map-center-reset" type="button" disabled>恢复自动中心</button>
+            <fieldset id="map-version-panel" hidden>
+              <legend>底图版本</legend>
+              <p id="map-version-status" class="settings-note" role="status"></p>
+              <p class="settings-note">两版共用笔迹、图标和红点。切换会保留相对位置，地图改建后可以回到上一版查看原来的位置。</p>
+              <button type="button" class="settings-row-action" id="map-version-switch">使用上一版底图</button>
+            </fieldset>
+            <details id="callout-editor"><summary>报点中文名</summary>
+              <label for="callout-filter">搜索报点</label><input id="callout-filter" type="search" placeholder="中文或英文名称" autocomplete="off">
+              <label for="callout-select">当前地图的报点</label><select id="callout-select" disabled></select>
+              <label for="callout-name">本机译名</label><input id="callout-name" type="text" maxlength="160" disabled>
+              <button id="callout-save" type="button" disabled>保存译名</button><button id="callout-reset" type="button" disabled>恢复自动译名</button>
+              <p id="callout-status" role="status"></p>
+            </details>
+          </details>
+          <details id="diagnostics-advanced"><summary>诊断与测试</summary><p class="settings-note">仅排查问题时使用，默认不记录。</p><p class="settings-note" data-pen-copy="sectionNote"></p><button class="settings-row-action settings-navigation" id="pen-test-open" type="button" aria-haspopup="dialog" aria-controls="pen-test-dialog">输入诊断</button></details>
+          <p class="offline-note">现有资料可离线使用。更新需联网，失败不影响已有资料。</p>
+          <section class="source-attribution" aria-labelledby="sources-title"><h2 id="sources-title">数据来源与致谢</h2>
+            <p>地图、干员与道具资料：R6 Calls。Tom Clancy’s Rainbow Six Siege 及相关游戏素材、商标权益归 Ubisoft 等原权利人所有。</p>
+            <div class="source-row"><div>R6 Calls<span class="source-url">https://www.r6calls.com/</span></div><button type="button" data-copy-source="https://www.r6calls.com/" aria-label="复制R6 Calls网址">复制</button></div>
+            <div class="source-row"><div>Ubisoft · Rainbow Six Siege<span class="source-url">https://www.ubisoft.com/en-us/game/rainbow-six/siege</span></div><button type="button" data-copy-source="https://www.ubisoft.com/en-us/game/rainbow-six/siege" aria-label="复制Ubisoft游戏官网网址">复制</button></div>
+            <div class="source-row"><div>字体：LXGW 975圆体 · OFL 1.1<span class="source-url">https://github.com/lxgw/975Yuan</span></div><button type="button" data-copy-source="https://github.com/lxgw/975Yuan" aria-label="复制字体来源网址">复制</button></div>
+            <p>本应用为非官方战术辅助工具，与上述网站及权利人无隶属或背书关系。来源说明不代表已取得素材再分发授权，请遵守相关使用条款。网址可长按复制，在浏览器访问。</p>
+          </section>
+        </div>
+      </section>
+    </div>
+    <div class="updates-backdrop help-backdrop" id="help-dialog" hidden>
+      <section class="updates-sheet help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <header class="updates-heading"><div><h1 id="help-title">操作速查</h1></div><button id="help-close" class="icon-button" type="button" aria-label="关闭使用说明">×</button></header>
+        <div class="updates-content help-content">
+          <button id="task-guide-open" type="button" aria-expanded="false" aria-controls="task-guide">三步上手：选图 → 标点 → 导出</button><section id="task-guide" hidden></section>
+          <div class="help-reading-options"><label for="help-text-scale">阅读字号<select id="help-text-scale" aria-describedby="help-reading-status"><option value="100">标准 · 100%</option><option value="125">大字 · 125%</option><option value="150">更大 · 150%</option></select></label><span id="help-reading-status" role="status" aria-live="polite"></span></div>
+          <section class="help-basics" aria-labelledby="help-basics-title"><h2 id="help-basics-title">常用操作</h2>
+            <dl class="help-quick-list">
+              <div><dt>选图／楼层</dt><dd>点地图名，用收藏、最近或拼音缩写找图；底部换楼层。全局设置可选屏幕方向。</dd></div>
+              <div><dt>移动／缩放</dt><dd>单指拖动；双指缩放、旋转。浏览时双击放大。</dd></div>
+              <div><dt>找回地图</dt><dd>“复位”回室内中心（竖屏在缩放键旁）；“适屏”恢复正向整图。</dd></div>
+              <div><dt>双视图</dt><dd>点“对照”选两层：横屏左右、竖屏上下；视角同步。</dd></div>
+              <div><dt>放图标／红点</dt><dd>“标注”选图标再点地图；开启“连续标注”可保持图库展开。红点选“红点标记”。</dd></div>
+              <div><dt>改图标</dt><dd>长按拖动。画笔中先点“完成”。改好属性后点“保存属性”。</dd></div>
+              <div><dt>画笔</dt><dd>单指画；底栏选色、橡皮、撤销／前进、清除。双指仍看图。</dd></div>
+              <div><dt>查找报点</dt><dd>点顶栏放大镜，选结果跳层定位。</dd></div>
+              <div><dt>导出图片</dt><dd>顶栏“分享地图”可选“仅当前楼层”，存入相册（默认4K，可选6K）。</dd></div>
+              <div><dt>更新资料</dt><dd>全局设置 → 资料更新 → 检查更新 → 下载更新；可开启启动检查。</dd></div>
+            </dl>
+            <p class="help-save-note">笔迹和标注自动保存，失败点“重试保存”。返回键先关面板。</p>
+          </section>
+          <p class="help-save-note" id="help-pen-note" data-pen-copy="helpText"></p>
+          <details class="help-detail"><summary>保存与双视图</summary><p>红点两窗、跨楼层同步；图标同楼层同步。不同楼层笔迹独立；同层两窗笔迹可不同，以横屏左侧／竖屏上方保存，交换后优先级一起交换。切换横竖屏保留视角和编辑状态；重开保留最终结果，撤销／前进步骤不保留。红点编辑时点空白添加、点红点删除。</p></details>
+          <details class="help-detail"><summary>图标大小与属性</summary><p>长按只选中，不弹窗；高亮表示正在编辑。每个图标尺寸独立，滑条立即保存；本次放置大小只影响之后放置。其他属性实时预览，点“保存属性”保留，取消或关闭会还原。铁墙、木板点两端放置。</p></details>
+          <details class="help-detail"><summary>直线、箭头和空心图形怎么画</summary><p>画笔底栏选工具。直线和箭头先点起点，再点终点。点颜色可选常用色或自定义颜色。矩形和梯形点两个对角，圆形点圆心和圆周，三角形点三个顶点，扇形点圆心、起始半径、结束方向（短弧≤180°）。双指或“取消图形”可放弃未完成形状。橡皮擦除整笔／整个图形。</p></details>
+          <details class="help-detail"><summary>导出、备份与更新</summary><p>整层图片存入 Pictures/R6Maps，6K失败可改4K。「方案」可分享，导入前可切层预览。全局设置 → 战术备份与恢复：选图保存，预览文件后合并或覆盖。覆盖替换所列楼层、共享红点与配色；不含撤销步骤。资料更新先检查再勾选下载。普通分批查图，深度查全库。关面板后任务继续；“取消任务”可停止。失败保留旧资料。</p></details>
+        </div>
+      </section>
+    </div>
+    <div class="updates-backdrop" id="backup-dialog" hidden>
+      <section class="updates-sheet backup-sheet" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+        <header class="updates-heading"><div><h1 id="backup-title">战术备份与恢复</h1><p>备份所选地图的全部方案、可编辑资料及本机图标中文名</p></div><button class="icon-button" id="backup-close" type="button" aria-label="关闭或取消战术文件操作">×</button></header>
+        <div class="updates-content">
+          <div class="backup-selection-actions" role="group" aria-label="备份地图范围"><button id="backup-current" type="button">当前地图</button><button id="backup-all" type="button">全部地图</button><button id="backup-none" type="button">取消全选</button><span id="backup-selection-count" role="status" aria-live="polite">已选 0 张地图</span></div>
+          <fieldset id="backup-map-list" class="export-floor-list" aria-label="选择备份地图"><legend>选择备份地图</legend></fieldset>
+          <p id="backup-history" class="annotation-note" role="status">尚无成功备份记录；备份时可选择保存位置。</p>
+          <p class="annotation-note">同层双视图以横屏左侧／竖屏上方笔迹保存；不含撤销步骤、未保存属性和地图图片。恢复前需安装对应地图与图标。</p>
+          <p id="backup-preview" class="backup-preview"></p>
+          <label class="backup-mode">恢复方式<select id="backup-mode"><option value="merge">合并：同编号保留本机版本</option><option value="replace">覆盖：替换所含楼层、共享红点与配色</option></select></label>
+          <p id="backup-status" class="update-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="updates-actions"><button id="backup-download" type="button" hidden>保存到下载</button><button id="backup-save" type="button">保存备份文件</button><button id="backup-open-file" type="button">选择备份文件</button><button id="backup-apply" class="primary-button" type="button" disabled>确认恢复</button><button id="backup-preview-retry" class="primary-button" type="button" hidden>重试核对</button></div>
+      </section>
+    </div>
+    <div class="updates-backdrop" id="updates-dialog" hidden>
+      <section class="updates-sheet" role="dialog" aria-modal="true" aria-labelledby="updates-title">
+        <div class="updates-heading"><div><h1 id="updates-title">资料更新</h1><p>地图 · 干员 · 技能与通用道具，已下载资料可离线使用</p></div><button class="icon-button" id="updates-close" type="button" aria-label="关闭资料更新"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="updates-content">
+          <label class="update-setting"><span><strong>启动时自动检查</strong><small id="update-mode-description">仅手动检查，不会在启动时联网</small></span><input id="update-auto" type="checkbox" role="switch" aria-label="启动时自动检查地图和图标资料更新"><span class="switch" aria-hidden="true"></span></label>
+          <p class="update-status" id="update-status" role="status" aria-live="polite">检查地图、干员与道具图标是否更新。</p>
+          <p class="update-last" id="update-last-checked">尚未检查</p>
+          <p class="update-resource-state" id="update-map-state" role="status"></p>
+          <p class="update-resource-state" id="update-icon-state" role="status"></p>
+          <details class="icon-update-details" id="update-icon-details" hidden><summary>图标更新明细</summary><div class="icon-update-changes" id="update-icon-changes"></div></details>
+          <details class="icon-update-details" id="update-icon-history" hidden><summary>最近一次图标更新</summary><time id="update-icon-history-time"></time><div class="icon-update-changes" id="update-icon-history-changes"></div></details>
+          <p class="update-resource-state" id="update-callout-state" role="status"></p>
+          <p class="update-progress" id="update-progress" hidden></p>
+          <div id="update-selection" class="update-selection" role="group" aria-label="快速选择待下载资料" hidden>
+            <label><input id="update-select-all" type="checkbox" aria-controls="update-list">全选</label>
+            <button id="update-only-map" class="drawing-text-button" type="button" aria-controls="update-list">只选当前地图</button>
+            <button id="update-only-callouts" class="drawing-text-button" type="button" aria-controls="update-list">只选中文报点</button>
+          </div>
+          <ul class="update-list" id="update-list" aria-label="可更新地图、图标与中文报点" hidden></ul>
+          <p class="update-flow-note">更新可选，失败不影响已有离线资料。勾选需要的资料再下载。普通检查优先核对近期变动的头像，其他图标分批轮查。想一次核对全部图片，可点“深度检查图片”。关闭面板后任务继续，点“取消任务”停止。</p>
+        </div>
+        <div class="updates-actions"><button type="button" id="update-check">检查更新</button><button type="button" id="update-deep" disabled>深度检查图片</button><button type="button" id="update-cancel" hidden>取消任务</button><button type="button" id="update-install" class="primary-button" disabled>下载更新</button></div>
+      </section>
+    </div>
+    <div class="pen-test-overlay" id="shortcut-dialog" hidden>
+      <section class="pen-test-panel shortcut-panel" role="dialog" aria-modal="true" aria-labelledby="shortcut-title">
+        <header class="pen-test-head"><h1 id="shortcut-title">键盘快捷键</h1><button id="shortcut-close" class="icon-button" type="button" aria-label="关闭快捷键">×</button></header>
+        <dl class="shortcut-list">
+          <div><dt>Ctrl + Z</dt><dd>撤销当前工具操作（Mac 键盘为 ⌘Z）</dd></div>
+          <div><dt>Ctrl + Shift + Z 或 Ctrl + Y</dt><dd>重做</dd></div>
+          <div><dt>P</dt><dd>画笔</dd></div>
+          <div><dt>/ 或 Ctrl + F（⌘F）</dt><dd>查找地图报点，上下键选择，回车定位</dd></div>
+          <div><dt>E</dt><dd>橡皮</dd></div>
+          <div><dt>V</dt><dd>退出编辑，回到浏览</dd></div>
+          <div><dt>+ / −</dt><dd>放大 / 缩小</dd></div>
+          <div><dt>F 或 0</dt><dd>地图适屏</dd></div>
+          <div><dt>方向键</dt><dd>平移地图</dd></div>
+          <div><dt>Ctrl + S</dt><dd>立即保存</dd></div>
+          <div><dt>Esc</dt><dd>关闭面板 / 退出画笔</dd></div>
+          <div><dt>?</dt><dd>打开这张表</dd></div>
+        </dl>
+        <p class="pen-test-status">仅在连接键盘时显示此入口；触摸操作不受影响。</p>
+      </section>
+    </div>
+    <div class="pen-test-overlay" id="pen-test-dialog" hidden>
+      <section class="pen-test-panel" role="dialog" aria-modal="true" aria-labelledby="pen-test-title">
+        <header class="pen-test-head"><h1 id="pen-test-title">笔测试记录</h1><button id="pen-test-close" class="icon-button" type="button" aria-label="关闭笔测试记录">×</button></header>
+        <p id="pen-test-summary" class="pen-test-summary"></p>
+        <pre id="pen-test-log" class="pen-test-log" tabindex="0" aria-label="笔事件日志"></pre>
+        <div class="pen-test-actions"><button id="pen-test-record" type="button" aria-pressed="false">开始记录</button><button id="pen-test-copy" type="button">复制测试报告</button><button id="pen-test-clear" type="button">清空记录</button></div>
+        <p id="pen-test-status" class="pen-test-status" role="status" aria-live="polite">开始记录后可关闭本页进行操作，再回来停止并复制。3分钟自动停止，后台时停止。</p>
+      </section>
+    </div>
+  </div>
+  <script src="bootstrap.js"></script>
+  <script src="startup-ui.js"></script>
+  <script src="map-data.js"></script>
+  <script src="map-callouts.js"></script>
+  <script src="callout-editor.js"></script>
+  <script src="update-http.js"></script>
+  <script src="update-task.js"></script>
+  <script src="map-updates.js"></script>
+  <script src="gestures.js"></script>
+  <script src="map-drawings.js"></script>
+  <script src="annotation-catalog.js"></script>
+  <script src="icon-labels.js"></script>
+  <script src="catalog-updates.js"></script>
+  <script src="resource-updates.js"></script>
+  <script src="map-annotations.js"></script>
+  <script src="map-focus.js"></script>
+  <script src="map-center-settings.js"></script>
+  <script src="map-engine.js"></script>
+  <script src="map-export.js"></script>
+  <script src="annotations-ui.js"></script>
+  <script src="export-ui.js"></script>
+  <script src="updates-ui.js"></script>
+  <script src="tactical-backup.js"></script>
+  <script src="backup-ui.js"></script>
+  <script src="ui-layout.js"></script>
+  <script src="global-settings.js"></script>
+  <script src="map-center-ui.js"></script>
+  <script src="usability-ui.js"></script>
+  <script src="clear-feedback.js"></script>
+  <script src="map-library.js"></script>
+  <script src="reading-options.js"></script>
+  <script src="task-guide.js"></script>
+  <script src="app.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,72 @@
+@font-face{font-family:R6Display;src:url("fonts/r6-display.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:R6TacticalRounded;src:url("fonts/r6-rounded-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:R6TacticalRounded;src:url("fonts/r6-rounded-semibold.woff2") format("woff2");font-weight:600 900;font-display:swap}
+body,button,input,select,textarea{font-family:R6TacticalRounded,"Microsoft YaHei",system-ui,sans-serif}
+.app-mark{background:transparent;padding:0;border:0;border-radius:8px;box-shadow:none;overflow:hidden;flex-shrink:0}
+.app-mark img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Coarse geometry stays in the workspace styles. The splash uses local art and compositor motion. */
+.startup-screen{
+  position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;overflow:hidden;padding:24px;text-align:center;pointer-events:auto;
+  color:#fff;background-color:var(--bg);background-image:var(--hud-grain),var(--hud-ember),var(--hud-blue)
+}
+.startup-screen::after{
+  content:"";position:absolute;pointer-events:none
+}
+.startup-screen::after{
+  inset:clamp(10px,3vmin,30px);border:1px solid #909eb733;
+  background:
+    linear-gradient(var(--hud-signal),var(--hud-signal)) left top/33px 2px,
+    linear-gradient(var(--hud-etch),var(--hud-etch)) right bottom/33px 2px;
+  background-repeat:no-repeat
+}
+.startup-emblem{
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  width:88px;height:88px;border:1px solid var(--hud-edge);
+  background:linear-gradient(var(--hud-etch),var(--hud-etch)) left bottom/26px 2px no-repeat,var(--hud-smoke);
+  animation:startup-reveal 480ms cubic-bezier(.2,.75,.25,1) both
+}
+.startup-icon{width:64px;height:64px}
+.startup-emblem::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,transparent 30%,#ffffff12 48%,#fff3 50%,transparent 68%);
+  animation:startup-scan 640ms 120ms ease-out both
+}
+.startup-screen strong{
+  position:relative;display:grid;gap:5px;justify-items:center;
+  animation:startup-reveal 460ms 90ms both
+}
+.startup-wordmark{
+  font:800 clamp(40px,13vmin,70px)/.92 R6Display,"Roboto Condensed",sans-serif-condensed,sans-serif;
+  letter-spacing:.065em;white-space:nowrap
+}
+.startup-name{font-size:15px;font-weight:650;letter-spacing:.18em;color:#e5ebf4}
+.startup-screen p,.startup-offline{position:relative;color:#c0cbd8;margin:0}
+.startup-screen p{font-size:13px;animation:startup-reveal 420ms 155ms both}
+.startup-offline{font-size:11px;line-height:1.5}
+.startup-track{
+  position:relative;width:120px;height:2px;margin-top:5px;overflow:hidden;background:#c4d3ea2e
+}
+.startup-track::after{
+  content:"";display:block;width:32px;height:2px;background:var(--hud-action);
+  animation:startup-track 1250ms 230ms ease-in-out infinite alternate
+}
+.startup-screen.startup-leaving{pointer-events:none;opacity:0;transition:opacity .24s ease}
+@keyframes startup-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes startup-scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes startup-track{to{transform:translateX(88px)}}
+@media(prefers-reduced-motion:reduce){
+  .startup-emblem,.startup-emblem::after,.startup-screen strong,.startup-screen p,.startup-track::after{animation:none}
+  .startup-emblem::after{display:none}
+  .startup-screen.startup-leaving{transition:none}
+}
+
+/* Shared angular surfaces for confirmations, selectors and editing actions. */
+#app :is(.updates-heading,.annotation-heading,.picker-heading){
+  box-shadow:inset 0 -1px 0 #c0cce51f
+}
+#app :is(.updates-heading,.annotation-heading,.picker-heading) :is(h1,strong){
+  letter-spacing:.04em
+}
+#app :is(.updates-actions,.annotations-panel,.picker-backdrop) :is(button,select,input){border-radius:var(--hud-corner)}

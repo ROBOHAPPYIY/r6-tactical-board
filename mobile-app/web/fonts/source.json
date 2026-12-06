@@ -1,0 +1,36 @@
+{
+  "family": "R6TacticalRounded",
+  "upstream": "LXGW 975 Yuan SC",
+  "url": "https://github.com/lxgw/975Yuan",
+  "commit": "37b753f408b25d3ab3d25cbddb5dd9dacca0289a",
+  "license": "SIL Open Font License 1.1; modified UI subsets renamed R6TacticalRounded",
+  "tool": "fonttools[woff]==4.67.0",
+  "scope": "Offline UI subset; future names fall back to system fonts. No map SVG data or text coordinates are changed.",
+  "files": [
+    {
+      "file": "r6-rounded-regular.woff2",
+      "sourceFile": "LXGW975YuanSC-400W.ttf",
+      "sourceSha256": "d14f5a453a221525f0db4887412712cbc03a84d0dc44ce2d22d51d1c136ed9a1",
+      "sha256": "d99be6167833ab64f2476c82e48b206188f0e02572503aaffc298b4db38d1a99",
+      "glyphCodepoints": 1215,
+      "missingCodepoints": []
+    },
+    {
+      "file": "r6-rounded-semibold.woff2",
+      "sourceFile": "LXGW975YuanSC-500W.ttf",
+      "sourceSha256": "f2ab724d799497b9eafed501528fbc15ba6987769b767ab450ee28f7b81bb4d8",
+      "sha256": "9c9c7e845e04174a28c1c348311b226fe96449cf085249c83b805d972638c93d",
+      "glyphCodepoints": 1215,
+      "missingCodepoints": []
+    }
+  ],
+  "display": {
+    "family": "Barlow Condensed",
+    "weight": 800,
+    "subset": "latin",
+    "file": "r6-display.woff2",
+    "sha256": "2515494e8cc2ca07c86ea78766cfa104b796aa6ed5d66821c01d51dbb0b52bce",
+    "source": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2",
+    "license": "OFL-Barlow.txt"
+  }
+}

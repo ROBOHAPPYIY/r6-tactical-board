@@ -1,0 +1,265 @@
+/* v18: physical orientation selects this layout, not the keyboard viewport. */
+.portrait-pen-label{display:none}
+#portrait-nav,#portrait-more-button,#portrait-more-panel{display:none}
+#app .portrait-hint{display:none!important}
+#app.portrait-ui{
+  background-color:#07080a;
+  --portrait-nav-size:64px;
+  --portrait-nav-height:var(--portrait-nav-size);
+  --portrait-floor-height:52px;
+  --portrait-note-height:0px;
+  --portrait-warning-height:0px;
+  --portrait-retry-height:0px;
+  --portrait-footer-fallback:calc(var(--portrait-floor-height) + var(--portrait-note-height) + var(--portrait-warning-height) + var(--portrait-retry-height));
+  --portrait-sheet-height:50vh;
+  --portrait-surface:var(--glass-surface);
+  --portrait-rim:#ffffff26;
+  --portrait-glint:inset 0 .5px 0 #ffffff38;
+  --portrait-active:var(--hud-active);
+  --portrait-ink:#f5f5f7;
+  --portrait-secondary:#c4c4cc;
+  --top:52px;
+  --map-toolbar-end:var(--top);
+  --bottom:52px
+}
+#app.portrait-ui.portrait-priority{--portrait-note-height:25px}
+#app.portrait-ui:is(.portrait-editor-row,.annotations-panel-open){--portrait-nav-height:0px}
+#app:not(.portrait-ui) .portrait-exit-cancel{display:none}
+#app.portrait-ui.portrait-save-warning{--portrait-warning-height:44px}
+#app.portrait-ui.portrait-drawing-retry{--portrait-retry-height:44px}
+.portrait-ui .topbar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  height:calc(52px + var(--safe-top));
+  padding:calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) 0 calc(10px + var(--safe-left));
+  gap:6px;background:none;border:0;box-shadow:none;pointer-events:none
+}
+.portrait-ui .topbar::after{display:none}
+
+.portrait-ui .map-switch{width:100%;max-width:none;min-width:0;gap:6px;overflow:hidden;justify-content:flex-start}
+.portrait-ui .app-mark{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:11px}
+.portrait-ui .map-heading{flex:1 1 0%;min-width:0;max-width:100%;gap:2px;overflow:hidden;justify-content:center;align-items:stretch;text-align:left}
+.portrait-ui .map-switch>svg{width:13px;height:13px;flex:none}
+.portrait-ui .top-actions{display:none}
+.portrait-ui #portrait-more-button{
+  display:flex;flex:none;align-items:center;justify-content:center;
+  width:44px;height:44px;min-width:44px;padding:0;border:1px solid #475867;
+  border-radius:8px;background:#ffffff08;font-size:12px
+}
+.portrait-ui :is(#callout-search-open,#export-open,#global-settings-open){display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;justify-self:end}
+.portrait-ui #portrait-more-button[aria-expanded="true"]{background:#502d36;border-color:#c86774;color:#ffd3d8}
+.portrait-ui #portrait-more-panel{
+  display:block;position:absolute;z-index:45;
+  top:calc(var(--map-toolbar-end) + var(--safe-top) + var(--map-popover-gap));right:calc(8px + var(--safe-right));
+  width:288px;max-width:calc(100% - 16px);padding:9px;
+  border:1px solid var(--line);border-radius:8px;background:var(--surface);
+  box-shadow:none
+}
+.portrait-ui #portrait-more-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.portrait-ui #portrait-more-actions>button{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:auto;height:48px;min-width:44px;padding:0 9px;
+  border:1px solid #ffffff16;border-radius:6px;background:#ffffff07;font-size:12px
+}
+.portrait-ui #portrait-more-actions>button svg{display:block;width:20px;height:20px}
+.portrait-ui #hide-controls::after{content:"全屏"}
+.portrait-ui .map-stage{
+  inset:0;background-color:transparent;
+  flex-direction:column;
+  transition:none!important
+}
+.portrait-ui .map-pane{flex:1 1 0;min-height:0;width:100%;height:auto;transition:none!important}
+.portrait-ui .map-pane+#right-pane{border-left:0;border-top:1px solid #607080}
+/* Labels belong to each pane, which is already inside the native safe area.
+   The app selector also beats the legacy #right-pane offset in mobile.css. */
+#app.portrait-ui .floor-badge{top:7px;left:8px;max-width:calc(100% - 16px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:11px;line-height:1.3;border-radius:999px;padding:5px 8px}
+.portrait-ui .gesture-hint{bottom:calc(var(--portrait-nav-height) + var(--portrait-footer-height,var(--portrait-footer-fallback)) + var(--safe-bottom) + 16px);font-size:10px;max-width:calc(100% - 20px)}
+.portrait-ui .bottombar{
+  bottom:calc(var(--portrait-nav-height) + 8px + var(--safe-bottom));height:auto;min-height:52px;
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:4px;
+  padding:0 calc(12px + var(--safe-right)) 0 calc(12px + var(--safe-left));
+  background:none;border:0;box-shadow:none;pointer-events:none
+}
+.portrait-ui .bottombar>:not([hidden]){pointer-events:auto}
+.portrait-ui :is(#floor-chips,#compare-floors){
+  max-width:100%;grid-column:1;grid-row:1
+}
+.portrait-ui #floor-chips{width:max-content}
+.portrait-ui #compare-floors{width:100%;max-width:360px}
+.portrait-ui #swap-floors svg{transform:rotate(90deg)}
+.portrait-ui #view-actions{grid-column:2;grid-row:1;display:flex;gap:0;padding-left:3px;height:44px;min-width:132px}
+.portrait-ui #view-actions .icon-button{width:44px;min-width:44px}
+.portrait-ui #view-actions #recenter-map{width:44px;min-width:44px;padding:0;flex:none;flex-direction:column;gap:0}
+.portrait-ui #view-actions #recenter-map svg{display:block;width:18px;height:18px}
+.portrait-ui #view-actions #recenter-map span{display:block;font-size:10px;line-height:12px}
+.portrait-ui #view-actions .fit-button{display:none}
+.portrait-ui #portrait-nav{
+  position:absolute;z-index:24;left:calc(10px + var(--safe-left));right:calc(10px + var(--safe-right));
+  bottom:calc(8px + var(--safe-bottom));height:52px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0
+}
+#app.portrait-ui #portrait-nav>button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  position:relative;width:100%;min-width:44px;height:52px;
+  padding:0 2px;font-size:11px;font-weight:550;line-height:1.2
+}
+
+.portrait-ui #portrait-nav>button svg{display:block;width:21px;height:21px}
+.portrait-ui #portrait-nav .portrait-pen-label{display:block}
+.portrait-ui #portrait-nav .marker-icon{width:14px;height:14px;margin:4px}
+#app.portrait-ui .drawing-toolbar{
+  grid-column:1;grid-row:1;display:flex;align-items:center;gap:2px;
+  width:max-content;max-width:100%;min-width:0;height:52px;margin:0;padding:3px;
+  overflow:hidden;touch-action:auto
+}
+#app.portrait-ui .editor-tool-list>*{flex:0 0 auto;max-width:none}
+.portrait-ui #pen-mode-toggle .icon-pen{display:none}
+.portrait-ui #pen-mode-toggle .icon-finger{display:block}
+.portrait-ui #pen-mode-toggle[aria-pressed="true"] .icon-pen{display:block}
+.portrait-ui #pen-mode-toggle[aria-pressed="true"] .icon-finger{display:none}
+.portrait-ui #drawing-palette-panel{top:auto;bottom:calc(var(--portrait-nav-height) + var(--portrait-footer-height,var(--portrait-footer-fallback)) + var(--safe-bottom) + 16px);width:270px}
+
+/* A browse-mode long press may continue straight into a drag. Hold the old
+   footer geometry until that pointerup has committed its icon movement. */
+.portrait-ui.portrait-defer-annotation-tools #annotation-toolbar{display:none!important}
+.portrait-ui.portrait-defer-annotation-tools .bottombar{height:var(--portrait-footer-height,var(--portrait-footer-fallback));overflow:hidden}
+.portrait-ui #marker-tools{grid-column:1/-1;width:100%;max-width:380px;margin:0}
+.portrait-ui #marker-tools .marker-hint{display:none}
+.portrait-ui .drawing-priority-badge{grid-column:1/-1;justify-self:start;margin-top:3px;min-height:22px;font-size:10px;padding:2px 6px}
+.portrait-ui #save-status{grid-column:1/-1;max-width:none;width:100%;height:44px}
+.portrait-ui #save-status>span{flex:1;white-space:normal;line-height:1.3}
+.portrait-ui #drawing-retry{grid-column:1/-1;justify-self:start;max-width:100%}
+.portrait-ui .annotations-panel{
+  top:auto;left:0;right:0;bottom:calc(var(--portrait-nav-height) + var(--safe-bottom));
+  width:100%;height:var(--portrait-sheet-height);
+  max-height:calc(100vh - 52px - var(--safe-top) - var(--portrait-nav-height) - var(--safe-bottom));
+  max-height:calc(100dvh - 52px - var(--safe-top) - var(--portrait-nav-height) - var(--safe-bottom));
+  border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;
+  padding:6px calc(10px + var(--safe-right)) 7px calc(10px + var(--safe-left));
+  box-shadow:none
+}
+.portrait-ui.annotations-panel-open .map-stage{right:0;bottom:calc(var(--portrait-sheet-actual-height,var(--portrait-sheet-height)) + var(--portrait-nav-height) + var(--safe-bottom))}
+.portrait-ui.annotations-panel-open .bottombar{visibility:hidden;pointer-events:none}
+.portrait-ui .annotation-heading{min-height:44px;gap:6px}
+.portrait-ui .annotation-heading strong{font-size:14px}
+.portrait-ui .annotation-heading button{flex:none;min-width:44px;min-height:44px}
+.portrait-ui .annotation-library,.portrait-ui .annotation-property-form{min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-top:56px;padding-bottom:10px}
+.portrait-ui .annotation-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.portrait-ui .annotation-tabs button{min-height:44px;font-size:11px;padding:0 4px}
+.portrait-ui .annotation-filter-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px}
+.portrait-ui .annotation-filter-row .annotation-search{width:100%;min-width:0;margin:0}
+.portrait-ui .annotation-filter-row .annotation-sides{width:auto;margin:0}
+.portrait-ui .annotation-search{min-height:44px;font-size:14px}
+.portrait-ui .annotation-property-form>label{min-height:44px}
+.portrait-ui :is(.annotation-settings,.annotation-property-form) :is(.annotation-field input,.annotation-field select,.annotation-size-adjust input){font-size:14px}
+.portrait-ui .annotation-property-actions{top:0;min-height:52px;z-index:4;padding:4px 0}
+.portrait-ui .annotation-property-actions .primary-button,.portrait-ui .annotation-property-actions .drawing-text-button{min-height:44px;margin:0}
+#app.portrait-ui .annotation-quick-row{flex:none}
+#app.portrait-ui[data-annotation-panel-mode="library"] .annotations-panel{
+  height:calc(var(--portrait-sheet-height) + var(--portrait-nav-size))
+}
+#app.portrait-ui:is(.portrait-drawing,.portrait-annotations:not(.annotations-panel-open)) .bottombar{
+  padding-inline:calc(2px + var(--safe-left)) calc(2px + var(--safe-right))
+}
+#app.portrait-ui :is(#annotation-toolbar,#drawing-toolbar){width:100%}
+#app.portrait-ui :is(#annotation-tools-scroll,#drawing-tools-scroll){flex:1 1 0;scroll-snap-type:x mandatory}
+#app.portrait-ui #drawing-tools-scroll>:is(.drawing-primary-tools,.drawing-secondary-tools){
+  flex:0 0 100%;scroll-snap-align:start
+}
+#app.portrait-ui #drawing-tools-scroll>.drawing-primary-tools{min-width:308px}
+#app.portrait-ui #drawing-tools-scroll .drawing-primary-tools>*{flex:1 0 auto}
+#app.portrait-ui #annotation-tools-scroll>:is(.annotation-primary-tools,.annotation-secondary-tools){
+  flex:0 0 100%;scroll-snap-align:start
+}
+#app.portrait-ui #annotation-tools-scroll>.annotation-primary-tools{min-width:308px}
+#app.portrait-ui #annotation-toolbar .annotation-primary-tools>button{flex:1 0 44px}
+#app.portrait-ui #annotation-toolbar .annotation-clear-detail{display:none}
+@media(max-height:560px){
+  #app.portrait-ui[data-annotation-panel-mode="library"] .annotations-panel{
+    height:min(calc(320px + var(--portrait-nav-size)),calc(100% - 96px - var(--safe-top) - var(--safe-bottom)))
+  }
+}
+.portrait-ui .floating-panel{top:calc(59px + var(--safe-top));right:calc(8px + var(--safe-right));width:340px;max-width:calc(100% - 16px);max-height:calc(100vh - 80px - var(--safe-top) - var(--safe-bottom));max-height:calc(100dvh - 80px - var(--safe-top) - var(--safe-bottom));overflow:auto;border-radius:8px}
+.portrait-ui .picker-backdrop,.portrait-ui .updates-backdrop{align-items:flex-end;justify-content:center;padding:calc(12px + var(--safe-top)) 0 0;background:#070d16aa}
+.portrait-ui .map-picker,.portrait-ui .updates-sheet{
+  width:100%;max-width:100%;height:auto;max-height:100%;
+  padding:12px calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;
+  box-shadow:none
+}
+.portrait-ui .map-picker{height:100%}
+.portrait-ui .picker-heading,.portrait-ui .updates-heading{min-height:48px;gap:8px}
+.portrait-ui .picker-heading h1,.portrait-ui .updates-heading h1{font-size:17px}
+.portrait-ui .map-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.portrait-ui .updates-content{padding:5px 0 8px;overscroll-behavior:contain}
+.portrait-ui .updates-actions{flex:none;position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;background:var(--surface)}
+.portrait-ui .updates-actions>button{flex:1;min-height:44px;min-width:120px;font-size:12px;border-radius:6px}
+.portrait-ui .help-quick-list{grid-template-columns:1fr;gap:9px}
+.portrait-ui .annotations-panel:not([hidden]),.portrait-ui .picker-backdrop:not([hidden])>.map-picker,.portrait-ui .updates-backdrop:not([hidden])>.updates-sheet{animation:portrait-sheet-arrive .18s ease-out}
+@keyframes portrait-sheet-arrive{from{opacity:.4;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.portrait-ui.controls-hidden .map-stage{inset:0}
+.portrait-ui.controls-hidden #portrait-nav{transform:translateY(110%);visibility:hidden;pointer-events:none}
+.portrait-ui.controls-hidden #portrait-more-panel{display:none}
+.portrait-ui .reveal-controls{top:calc(10px + var(--safe-top));right:calc(10px + var(--safe-right));min-width:44px;min-height:44px;border-radius:8px}
+/* Fade/translate chrome briefly; map geometry never eases between hit regions. */
+.ui-layout-switching .topbar,.ui-layout-switching .bottombar,.ui-layout-switching #portrait-nav{animation:portrait-chrome-arrive .18s ease-out both}
+@keyframes portrait-chrome-arrive{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@supports(height:min(50vh,430px)){
+  #app.portrait-ui{--portrait-sheet-height:min(50vh,430px,calc(100vh - 52px - var(--safe-top) - var(--portrait-nav-height) - var(--safe-bottom)))}
+}
+@supports(height:min(50dvh,430px)){
+  #app.portrait-ui{--portrait-sheet-height:min(50dvh,430px,calc(100dvh - 52px - var(--safe-top) - var(--portrait-nav-height) - var(--safe-bottom)))}
+}
+@media(prefers-reduced-motion:reduce){
+  .ui-layout-switching .topbar,.ui-layout-switching .bottombar,.ui-layout-switching #portrait-nav{animation:none!important;transition:none!important}
+}
+@media(max-width:359px){
+  .portrait-ui .bottombar{padding-left:2px;padding-right:2px;column-gap:1px}
+  .portrait-ui .drawing-toolbar{gap:3px}
+  .portrait-ui .annotation-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:375px){.portrait-ui .map-switch .app-mark{display:none}}
+
+/* Portrait map chrome. Opaque graduated surfaces keep camera drags on the compositor. */
+#app.portrait-ui :is(#floor-chips,#compare-floors,.drawing-toolbar,#marker-tools){
+  border:1px solid var(--hud-edge);border-radius:var(--hud-corner);background:var(--portrait-surface);
+  box-shadow:var(--portrait-glint);color:var(--portrait-ink);pointer-events:auto
+}
+#app.portrait-ui .map-switch{height:44px;width:max-content;max-width:100%}
+#app.portrait-ui .map-heading{flex:1 1 auto}
+#app.portrait-ui .map-heading>span{color:var(--portrait-secondary)}
+#app.portrait-ui .topbar button:active,#app.portrait-ui .topbar button[aria-expanded="true"]{background:var(--portrait-active)}
+#app.portrait-ui .map-stage:not(.split) .floor-badge{display:none}
+#app.portrait-ui .map-pane{border-radius:0}
+#app.portrait-ui #portrait-more-panel{border-radius:var(--hud-corner);background:var(--hud-frame);color:var(--portrait-ink);max-height:calc(100% - 76px - var(--safe-top) - var(--safe-bottom));overflow:auto}
+#app.portrait-ui #portrait-more-panel #view-actions{
+  justify-content:center;width:max-content;height:46px;padding:0;margin:8px auto 0
+}
+#app.portrait-ui #portrait-more-panel #hide-controls{grid-column:1/-1}
+#app.portrait-ui #portrait-more-panel #fit-map span{display:inline}
+#app.portrait-ui #portrait-more-panel :is(#compare-floors,#floor-chips){margin:6px auto 0}
+#app.portrait-ui #portrait-more-panel button{border-radius:var(--hud-corner)}
+#app.portrait-ui .annotations-panel,#app.portrait-ui .updates-sheet,#app.portrait-ui .map-picker{border-radius:0}
+#app.portrait-ui .floating-panel{border-radius:20px}
+/* The viewport ends above the thumb controls even after restoring a zoomed map. */
+#app.portrait-ui:not(.controls-hidden):not(.annotations-panel-open):not(.map-center-editing) .map-stage:not(.split){
+  box-sizing:border-box;
+  padding-bottom:calc(var(--portrait-nav-height) + var(--portrait-footer-height,var(--portrait-footer-fallback)) + 12px + var(--safe-bottom))
+}
+#app.portrait-ui .map-stage.split{
+  top:calc(58px + var(--safe-top));
+  bottom:calc(var(--portrait-nav-height) + var(--portrait-footer-height,var(--portrait-footer-fallback)) + 12px + var(--safe-bottom))
+}
+#app.portrait-ui .map-stage.split .gesture-hint{bottom:4px}
+#app.portrait-ui.annotations-panel-open .map-stage{bottom:calc(var(--portrait-sheet-actual-height,var(--portrait-sheet-height)) + var(--portrait-nav-height) + var(--safe-bottom))}
+#app.portrait-ui.controls-hidden .map-stage{inset:0}
+#app.portrait-ui.controls-hidden .gesture-hint{bottom:10px}
+@media (min-aspect-ratio:3/4){
+  #app.portrait-ui:not(.controls-hidden):not(.annotations-panel-open):not(.map-center-editing) .map-stage:not(.split){padding-bottom:0}
+  #app.portrait-ui:not(.controls-hidden):not(.annotations-panel-open):not(.map-center-editing) .map-stage{
+    top:calc(58px + var(--safe-top));
+    bottom:calc(var(--portrait-nav-height) + var(--portrait-footer-height,var(--portrait-footer-fallback)) + 12px + var(--safe-bottom))
+  }
+}
+@media (prefers-reduced-transparency:reduce){
+  #app.portrait-ui{--portrait-surface:var(--hud-frame)}
+}

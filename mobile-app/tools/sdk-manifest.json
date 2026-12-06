@@ -1,0 +1,21 @@
+{
+  "source": "https://dl.google.com/android/repository/repository2-1.xml",
+  "downloadedAt": "2026-10-21",
+  "platform": {
+    "package": "platforms;android-35",
+    "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+    "bytes": 64273788,
+    "sha1": "0bb560a90a7a2cbd0dd8348224d518b638fe7949",
+    "local": "sdk/platforms/android-35"
+  },
+  "buildTools": {
+    "package": "build-tools;35.0.0",
+    "url": "https://dl.google.com/android/repository/build-tools_r35_windows.zip",
+    "bytes": 59878107,
+    "sha1": "af059bb67cf7786f45ee0db85e2d24985df1b4b6",
+    "local": "sdk/build-tools/android-15"
+  },
+  "localRuntime": "JetBrains Runtime 25.0.2 (existing local installation)",
+  "checksumVerified": true,
+  "globalSystemSettingsModified": false
+}

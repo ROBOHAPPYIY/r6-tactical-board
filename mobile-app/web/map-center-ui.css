@@ -1,0 +1,31 @@
+/* Custom center is an explicit, temporary map mode; map coordinates stay unchanged. */
+#map-center-advanced{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;background:none}
+#map-center-advanced>summary{min-height:44px;padding:12px 0;font-size:13px;cursor:pointer}
+#map-center-advanced[open]>summary{border-bottom:1px solid var(--line)}
+#settings-map-center-name{font-size:13px;margin:10px 0 4px}
+#settings-map-center-status{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 8px}
+#map-center-edit,#map-center-reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 6px 10px 0;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font-size:12px}
+#app.map-center-editing{--map-center-footer-height:64px;--map-center-warning-height:0px}
+#app.map-center-editing.portrait-save-warning{--map-center-warning-height:44px}
+#app.map-center-editing .map-stage{bottom:calc(var(--map-center-footer-height) + var(--map-center-warning-height) + var(--safe-bottom));transition:none!important}
+#app.map-center-editing .bottombar{display:block;height:calc(var(--map-center-footer-height) + var(--map-center-warning-height));padding:8px calc(8px + var(--safe-right)) 8px calc(8px + var(--safe-left));visibility:visible;pointer-events:auto;transform:none}
+#app.map-center-editing #drawing-toolbar,#app.map-center-editing #annotation-toolbar,#app.map-center-editing #marker-tools,#app.map-center-editing #drawing-priority-badge,#app.map-center-editing #floor-chips,#app.map-center-editing #compare-floors,#app.map-center-editing #view-actions,#app.map-center-editing #drawing-retry,#app.map-center-editing .gesture-hint{display:none!important}
+#app.map-center-editing #save-status:not([hidden]){width:100%;max-width:none;height:44px;margin:0 0 4px}
+#map-center-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;min-height:44px}
+#map-center-hint{min-width:0;font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#map-center-save,#map-center-cancel{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--text);font-size:12px;white-space:nowrap}
+#map-center-save{background:#813e4b;border-color:#c66c7d;color:#fff}
+#map-center-save:disabled{opacity:.45}
+#app.map-center-editing.portrait-ui .map-stage{bottom:calc(var(--map-center-footer-height) + var(--map-center-warning-height) + var(--portrait-nav-height,62px) + var(--safe-bottom))}
+#app.map-center-editing.controls-hidden .bottombar{bottom:var(--safe-bottom)}
+#app.map-center-editing.controls-hidden .map-stage{bottom:calc(var(--map-center-footer-height) + var(--map-center-warning-height) + var(--safe-bottom))}
+.map-center-preview{position:absolute;z-index:9;width:28px;height:28px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#d9465955;box-shadow:0 0 0 2px #18212e,0 2px 7px #0008;transform:translate(-50%,-50%);pointer-events:none}
+.map-center-preview::before,.map-center-preview::after{content:"";position:absolute;left:50%;top:50%;background:#fff;box-shadow:0 0 0 1px #18212e;transform:translate(-50%,-50%)}
+.map-center-preview::before{width:36px;height:2px}
+.map-center-preview::after{height:36px;width:2px}
+@media(max-width:480px){
+  #app.map-center-editing{--map-center-footer-height:96px}
+  #map-center-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:30px 44px;gap:4px 8px}
+  #map-center-hint{grid-column:1/-1;max-height:30px;white-space:normal;font-size:11px}
+  #map-center-save,#map-center-cancel{width:100%}
+}

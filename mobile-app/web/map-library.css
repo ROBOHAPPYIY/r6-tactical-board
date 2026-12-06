@@ -1,0 +1,56 @@
+/* Shortcut controls belong to the picker; they reserve no map-stage space. */
+#map-library-filters{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;isolation:isolate;
+  flex:none;padding:3px;margin:0 0 8px;border-radius:var(--hud-corner);background:#10151d
+}
+#map-library-filters::before{
+  content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/5);
+  border-radius:2px;background:var(--hud-active);box-shadow:inset 0 -2px 0 var(--hud-signal);pointer-events:none
+}
+#map-library-filters[data-selection="standard"]::before{transform:translateX(100%)}
+#map-library-filters[data-selection="all"]::before{transform:translateX(200%)}
+#map-library-filters[data-selection="favorites"]::before{transform:translateX(300%)}
+#map-library-filters[data-selection="recent"]::before{transform:translateX(400%)}
+#map-library-filters button{
+  position:relative;min-height:44px;min-width:44px;padding:0 3px;border:0;border-radius:2px;
+  color:#bebec7;background:transparent;font-size:13px;white-space:nowrap
+}
+#map-library-filters button[aria-pressed="true"]{color:#fff;font-weight:650}
+#map-library-status{min-height:0;margin:0 0 7px;color:var(--muted);font-size:11px;line-height:1.5}
+#map-library-status:empty{display:none}
+.map-card-wrap{position:relative;min-width:0}
+.map-card-wrap .map-card{width:100%;height:100%;display:block}
+.map-favorite-button{
+  position:absolute;z-index:3;bottom:1px;right:1px;width:44px;height:44px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:#c1c1cb;
+  font-size:17px;line-height:1;display:grid;place-items:center
+}
+.map-favorite-button[aria-pressed="true"]{color:#ffe0a1}
+.map-favorite-button:active{background:#ffffff14}
+#map-picker .map-card-copy{padding:0 44px 0 8px;min-height:44px;justify-content:center}
+#map-picker .map-card-copy strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-favorite-button:focus-visible,#map-library-filters button:focus-visible{outline:2px solid #f3d29e;outline-offset:2px}
+
+#app #map-picker .map-picker{background:var(--hud-frame)}
+#map-picker .picker-heading h1{color:#f5f5f7;font-size:21px;line-height:1.2}
+#map-picker .picker-heading p,#map-library-status{color:#c0c0ca}
+#map-picker .map-search{border:1px solid #ffffff2c;border-radius:var(--hud-corner);background:#1a2431}
+#map-picker .map-search:focus-within{border-color:#c8c8d3}
+#map-picker .map-search input::placeholder{color:#b0b0bb}
+#map-picker .map-card-wrap{border-radius:var(--hud-corner)}
+#map-picker .map-card{display:flex;flex-direction:column;justify-content:flex-end;border-radius:inherit;border-color:var(--hud-edge);background:#1c2530}
+#map-picker .map-card[aria-pressed="true"]{border-color:var(--hud-action);box-shadow:inset 0 -2px 0 var(--hud-signal)}
+#map-picker .map-card img{height:calc(100% - 44px);opacity:1}
+#map-picker .map-card::after{bottom:44px;background:linear-gradient(0deg,#12121566,transparent 45%);border-radius:inherit}
+#map-picker .map-card-copy{gap:0;align-self:stretch}
+#map-picker .map-card-copy strong{color:#f6f6f8;font-size:14px}
+#map-picker .map-card-copy>span{color:#c1c1cb;font-size:10px}
+#map-picker .picker-footnote{background:var(--hud-frame);color:#c5cbd4;border-top:1px solid #ffffff20}
+@media (min-height:500px){
+  #map-picker .map-card{min-height:118px}
+}
+@media (prefers-reduced-motion:no-preference){
+  #map-library-filters::before{transition:transform 170ms cubic-bezier(.2,.8,.2,1)}
+  .drawing-toolbar:not([hidden])>.editor-tool-list{animation:editor-tools-in 140ms ease-out}
+}
+@keyframes editor-tools-in{from{opacity:.6}to{opacity:1}}

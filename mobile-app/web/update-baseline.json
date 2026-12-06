@@ -1,0 +1,1763 @@
+{
+  "sourceVersion": "2026-10-21-5",
+  "thumbnailStamps": {"bank":"2026-12-01_0054_206K","bartlett":"2026-12-01_0054_139K","border":"2026-12-01_0054_192K","casino":"2026-12-01_0054_80K","chalet":"2026-12-01_0054_186K","closequarters":"2026-12-01_0054_98K","club":"2026-12-01_0054_210K","coastline":"2026-12-01_0054_205K","consulate":"2026-12-01_0054_38K","district":"2026-12-01_0054_95K","emerald":"2026-12-01_0054_57K","favela":"2026-12-01_0054_207K","fortress":"2026-12-01_0054_169K","hereford":"2026-12-01_0054_156K","house":"2026-12-01_0054_167K","kafe":"2026-12-01_0054_167K","kanal":"2026-12-01_0054_134K","labs":"2026-12-01_0054_84K","lair":"2026-12-01_0054_57K","oregon":"2026-12-01_0054_170K","outback":"2026-12-01_0054_186K","plane":"2026-12-01_0054_142K","skyscraper":"2026-12-01_0054_149K","stadiumalpha":"2026-12-01_0054_73K","stadiumbravo":"2026-12-01_0054_97K","themepark":"2026-12-01_0054_163K","tower":"2026-12-01_0054_164K","villa":"2026-12-01_0054_176K","yacht":"2026-12-01_0054_139K"},
+  "maps": [
+    {
+      "id": "bank",
+      "name": "Bank",
+      "revision": 11,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "银行",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1013.354,
+        570.012
+      ],
+      "indoorFocus": {
+        "center": [
+          0.62583,
+          0.584848
+        ],
+        "bounds": [
+          0.457858,
+          0.327078,
+          0.335944,
+          0.515539
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1013.354,
+        570.012
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2172532,
+      "svgAssetSha256": "8c6f81ebbc37b32a6c2d113fd768c2a9d20679b9aee25942a7645220fd548f5a",
+      "svgSha256": "b39f65adf817c23397362fcc4bdbc93569b11092b4515fcbe36ef18a4b961cab"
+    },
+    {
+      "id": "bartlett",
+      "name": "Bartlett University",
+      "revision": 0,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "巴特雷特大学",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1563.688,
+        879.575
+      ],
+      "indoorFocus": {
+        "center": [
+          0.616639,
+          0.539449
+        ],
+        "bounds": [
+          0.513762,
+          0.407294,
+          0.205753,
+          0.26431
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1563.688,
+        879.575
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2476508,
+      "svgAssetSha256": "b73d10dcada822da28496fd9d516e023f46e716b66e71bc719cc6ff4ecb3016a",
+      "svgSha256": "9997bbd14e4f3f172cd4f7901279d018c638134a1e5d938e887db72b166749f4"
+    },
+    {
+      "id": "border",
+      "name": "Border",
+      "revision": 9,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "边境",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1640.417,
+        922.734
+      ],
+      "indoorFocus": {
+        "center": [
+          0.646908,
+          0.441835
+        ],
+        "bounds": [
+          0.542177,
+          0.27935,
+          0.209462,
+          0.32497
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1640.417,
+        922.734
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 3223101,
+      "svgAssetSha256": "cfb7d9a268284a56078c324cdfc2341578ca1870ec76eb0c53ab65ff1497c016",
+      "svgSha256": "95d081de1c7d6bb79cf349deebac4192d2bf23146c109db531c160a135bee942"
+    },
+    {
+      "id": "chalet",
+      "name": "Chalet",
+      "revision": 9,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "木屋",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1575.741,
+        886.354
+      ],
+      "indoorFocus": {
+        "center": [
+          0.603806,
+          0.629652
+        ],
+        "bounds": [
+          0.500373,
+          0.445174,
+          0.206865,
+          0.368955
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1575.741,
+        886.354
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2356772,
+      "svgAssetSha256": "9f8ebf83fec96b5be54c247cfa4c2397fbf6cab85466ce23cb08a91570cdfb2c",
+      "svgSha256": "fac56ec1ce28be04879a41be0f4f96d23fa3b64e3e10c5efbf2eb89931b1cece"
+    },
+    {
+      "id": "closequarters",
+      "name": "Close Quarters",
+      "revision": 2,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 2,
+      "scaleFactor": 2,
+      "nameZh": "近距离战斗",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1805,
+        1015.313
+      ],
+      "indoorFocus": {
+        "center": [
+          0.61952,
+          0.546433
+        ],
+        "bounds": [
+          0.483783,
+          0.250399,
+          0.271473,
+          0.592067
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1805,
+        1015.313
+      ],
+      "svgFloorIds": [
+        1,
+        2
+      ],
+      "svgBytes": 5881628,
+      "svgAssetSha256": "ea625de9c1f4c6673fcbfbdf81e5e8ad70b87089cce31597d84cc04c5b348065",
+      "svgSha256": "e58266b5d3a19ca23fc154d2f4c3e486763165c5fc36533df03343824d6aab2b"
+    },
+    {
+      "id": "club",
+      "name": "Club House",
+      "revision": 6,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "俱乐部会所",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1447.271,
+        814.09
+      ],
+      "indoorFocus": {
+        "center": [
+          0.651615,
+          0.494441
+        ],
+        "bounds": [
+          0.545582,
+          0.306805,
+          0.212066,
+          0.375272
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1447.271,
+        814.09
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2056048,
+      "svgAssetSha256": "ddbb17a1d19519a2a079f0e7e7be95a246504ea62ffabf9e2a5be5061a612f71",
+      "svgSha256": "6f8b6efe7e5ee2845e08e807dcbad9b487698f4ade266ee3c7b906ec743dba76"
+    },
+    {
+      "id": "coastline",
+      "name": "Coastline",
+      "revision": 5,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "海岸线",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1648.354,
+        927.199
+      ],
+      "indoorFocus": {
+        "center": [
+          0.626645,
+          0.575757
+        ],
+        "bounds": [
+          0.52916,
+          0.419952,
+          0.19497,
+          0.31161
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1648.354,
+        927.199
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2383606,
+      "svgAssetSha256": "8aada830e6f980865317934bf909e53362ce068534b7893477c5541d57437e38",
+      "svgSha256": "71c919a599a794cf5669392831dd9b6ee552dc76a4ee27721d4280332c1e896a"
+    },
+    {
+      "id": "casino",
+      "name": "Calypso Casino",
+      "revision": 4,
+      "minFloorNumber": -1,
+      "maxFloorNumber": 5,
+      "scaleFactor": 2,
+      "nameZh": "卡利普索赌场",
+      "floors": [
+        {
+          "id": -1,
+          "label": "B2"
+        },
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "4F"
+        },
+        {
+          "id": 5,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        935.164,
+        526.03
+      ],
+      "indoorFocus": {
+        "center": [
+          0.624276,
+          0.57109
+        ],
+        "bounds": [
+          0.469986,
+          0.235098,
+          0.30858,
+          0.671984
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        935.164,
+        526.03
+      ],
+      "svgFloorIds": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "svgBytes": 2363469,
+      "svgAssetSha256": "d5488a64a70a466dc3f6d9c30827051e8220e263f8c2bbd3a6cab387925fc2d0",
+      "svgSha256": "4ee607b783c166a8979b9618516b0975f71ec2086949c6cf591f46f2963ec1fc"
+    },
+    {
+      "id": "consulate",
+      "name": "Consulate",
+      "revision": 8,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "领事馆",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1508.59,
+        848.786
+      ],
+      "indoorFocus": {
+        "center": [
+          0.600151,
+          0.622908
+        ],
+        "bounds": [
+          0.48276,
+          0.474114,
+          0.234781,
+          0.297588
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1508.59,
+        848.786
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2487302,
+      "svgAssetSha256": "94cb8b7d5d4cc04d7f0b501045e538f1d234aea3a6c6cdbb1d6a92e7a8cda4a6",
+      "svgSha256": "81c50cb070b2b6132cd12917da5c61918dc7c69f9bbe91c4b70b5cbcd7a54ed2"
+    },
+    {
+      "id": "district",
+      "name": "District",
+      "revision": 0,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 1,
+      "scaleFactor": 2,
+      "nameZh": "战区",
+      "floors": [
+        {
+          "id": 1,
+          "label": "全图"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        677.333,
+        381
+      ],
+      "indoorFocus": {
+        "center": [
+          0.5,
+          0.5
+        ],
+        "bounds": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "method": "flat-map-canvas"
+      },
+      "viewBox": [
+        0,
+        0,
+        677.333,
+        381
+      ],
+      "svgFloorIds": [],
+      "svgBytes": 490322,
+      "svgAssetSha256": "b071addbfb90edf38bdad87041250b732c46797883a3a6b1123e756485eeeed5",
+      "svgSha256": "806597fbd8ecd53209f9ba16831c9b56ef303d69ae06cf77ca581a31726e3403"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Plains",
+      "revision": 7,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "翡翠原",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        2010.833,
+        1131.094
+      ],
+      "indoorFocus": {
+        "center": [
+          0.606974,
+          0.568811
+        ],
+        "bounds": [
+          0.518202,
+          0.435322,
+          0.177544,
+          0.266978
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        2010.833,
+        1131.094
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 3878716,
+      "svgAssetSha256": "76711dc5ec53a90669e529788bd89a5ee8d7f3c22afdee46aa14794b05ed65fa",
+      "svgSha256": "7545c6bcc3be9357f086fadea24ae07343c72088e8009e16f4c35d64f7e32331"
+    },
+    {
+      "id": "favela",
+      "name": "Favela",
+      "revision": 3,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 4,
+      "scaleFactor": 2,
+      "nameZh": "贫民窟",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1389.527,
+        781.812
+      ],
+      "indoorFocus": {
+        "center": [
+          0.623428,
+          0.637363
+        ],
+        "bounds": [
+          0.497883,
+          0.411973,
+          0.25109,
+          0.450779
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1389.527,
+        781.812
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "svgBytes": 4852971,
+      "svgAssetSha256": "d4cd83052ab693e8587edb7e0e4c54166bc20ebcaa612bd4d450f819c243d5fa",
+      "svgSha256": "45d5830b3b8fbac5aae08e20873e7fb920945e3fb99c1ab260b97e6dbf6fbb5b"
+    },
+    {
+      "id": "fortress",
+      "name": "Fortress",
+      "revision": 9,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 5,
+      "scaleFactor": 2,
+      "nameZh": "要塞",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "4F"
+        },
+        {
+          "id": 5,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1766.445,
+        993.625
+      ],
+      "indoorFocus": {
+        "center": [
+          0.567297,
+          0.596948
+        ],
+        "bounds": [
+          0.471835,
+          0.428658,
+          0.190923,
+          0.336579
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1766.445,
+        993.625
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "svgBytes": 3922588,
+      "svgAssetSha256": "88b61742fd50208366b26f0924fab29d09bd59073e483bfc3bbb1d361efdec67",
+      "svgSha256": "bb5391b6a5cb414af13445ab8195a3fec74bebe299fa391df8587e4ccd2cd95d"
+    },
+    {
+      "id": "hereford",
+      "name": "Hereford Base",
+      "revision": 4,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 4,
+      "scaleFactor": 1,
+      "nameZh": "赫里福基地",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        2328.798,
+        1310.152
+      ],
+      "indoorFocus": {
+        "center": [
+          0.638632,
+          0.722438
+        ],
+        "bounds": [
+          0.566526,
+          0.58969,
+          0.144213,
+          0.265495
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        2328.798,
+        1310.152
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "svgBytes": 3264724,
+      "svgAssetSha256": "972d50b8455993d80c0d628099510598b5832d68cdcb943bbab90c656af9aafb",
+      "svgSha256": "67113c9f8f57d96806040db71f224b4036af1dc8ed2698a4ff1c7f7f474a44b3"
+    },
+    {
+      "id": "house",
+      "name": "House",
+      "revision": 6,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 1,
+      "nameZh": "芝加哥豪宅",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        2661.708,
+        1497.211
+      ],
+      "indoorFocus": {
+        "center": [
+          0.607389,
+          0.565908
+        ],
+        "bounds": [
+          0.548608,
+          0.456932,
+          0.117561,
+          0.217951
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        2661.708,
+        1497.211
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2286636,
+      "svgAssetSha256": "7221a34134db95a541f6d174b4b170b0d1a3cf7114e388a5814c65f02e297ea3",
+      "svgSha256": "070ab834bf667021a81d0ca6bd3e578e13b83b95e80ec04e5420e32c19970c89"
+    },
+    {
+      "id": "kafe",
+      "name": "Kafe Dostoyevsky",
+      "revision": 5,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 4,
+      "scaleFactor": 2,
+      "nameZh": "杜斯妥也夫斯基咖啡馆",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1985.036,
+        1117.22
+      ],
+      "indoorFocus": {
+        "center": [
+          0.654408,
+          0.561092
+        ],
+        "bounds": [
+          0.572656,
+          0.462093,
+          0.163503,
+          0.197997
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1985.036,
+        1117.22
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "svgBytes": 2364805,
+      "svgAssetSha256": "f60c57a55f837d920e9b2c08c1891affd80e7448e71eedd9d1b7ae54ee74b88f",
+      "svgSha256": "54e1aedc855c6393710f747d278fc483910c0fefaa02647ffcd406d321173898"
+    },
+    {
+      "id": "kanal",
+      "name": "Kanal",
+      "revision": 4,
+      "minFloorNumber": -1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "运河",
+      "floors": [
+        {
+          "id": -1,
+          "label": "B2"
+        },
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1535.048,
+        863.668
+      ],
+      "indoorFocus": {
+        "center": [
+          0.637463,
+          0.536244
+        ],
+        "bounds": [
+          0.520717,
+          0.41881,
+          0.233492,
+          0.234867
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1535.048,
+        863.668
+      ],
+      "svgFloorIds": [
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2125117,
+      "svgAssetSha256": "0ae9656d9d4d49b07f709ef2b05bd793ffd102c960fd284bc7c4dc295964d104",
+      "svgSha256": "cfca77a1d24671f771b578f083b8e320c939ec95b35fd3929cdee15a2bf94b99"
+    },
+    {
+      "id": "lair",
+      "name": "Lair",
+      "revision": 8,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "虎穴狼巢",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        852.281,
+        479.408
+      ],
+      "indoorFocus": {
+        "center": [
+          0.599822,
+          0.565018
+        ],
+        "bounds": [
+          0.420387,
+          0.229465,
+          0.35887,
+          0.671105
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        852.281,
+        479.408
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 3704562,
+      "svgAssetSha256": "2fc1d296ec878e7e022b63b6e1009c29225a6c0cd72d116b0d657bf538ece533",
+      "svgSha256": "117cce1f3758f42a79b5da1ce7a215dbdb88d816802d5f981246caafc9c84f02"
+    },
+    {
+      "id": "labs",
+      "name": "Nighthaven Labs",
+      "revision": 6,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "永夜安港实验室",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1666.875,
+        937.617
+      ],
+      "indoorFocus": {
+        "center": [
+          0.67455,
+          0.617685
+        ],
+        "bounds": [
+          0.572856,
+          0.362986,
+          0.203387,
+          0.509398
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1666.875,
+        937.617
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2345141,
+      "svgAssetSha256": "269cfd40a5fff3a7e2edbc87c34a5f64f71da516ebb73a401d0c8c61ff3be37e",
+      "svgSha256": "6e255376d84b9c21dc5488e016f143e646e905ff3ae255e9161b9af89b25c66d"
+    },
+    {
+      "id": "oregon",
+      "name": "Oregon",
+      "revision": 5,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 4,
+      "scaleFactor": 2,
+      "nameZh": "俄勒冈乡间屋宅",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1310.152,
+        737.164
+      ],
+      "indoorFocus": {
+        "center": [
+          0.609251,
+          0.584331
+        ],
+        "bounds": [
+          0.471387,
+          0.407981,
+          0.275727,
+          0.352699
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1310.152,
+        737.164
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "svgBytes": 1983790,
+      "svgAssetSha256": "5f3219a139c2d5bb8f653dd8d0965875d850165907e3c5a9e9c7cb366551dafc",
+      "svgSha256": "b6ad878e512bd93c48ff64209d2b0d831d429969cf220b1bb146a942ba940879"
+    },
+    {
+      "id": "outback",
+      "name": "Outback",
+      "revision": 5,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "荒漠服务站",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1367.896,
+        769.441
+      ],
+      "indoorFocus": {
+        "center": [
+          0.612906,
+          0.505007
+        ],
+        "bounds": [
+          0.529992,
+          0.374797,
+          0.165828,
+          0.26042
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1367.896,
+        769.441
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 3734435,
+      "svgAssetSha256": "fc3d8f83f54be2c6a01f6461a082b1ed568e0886225e59de23539c2fd4b63d5e",
+      "svgSha256": "59ab11400bd995a3dd0d1267092c5ba48dc699dd4b50bf2fe3f6ce323f185cd7"
+    },
+    {
+      "id": "plane",
+      "name": "Presidential Plane",
+      "revision": 5,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 4,
+      "scaleFactor": 2,
+      "nameZh": "总统专机",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        806.979,
+        453.926
+      ],
+      "indoorFocus": {
+        "center": [
+          0.58443,
+          0.597081
+        ],
+        "bounds": [
+          0.384211,
+          0.280773,
+          0.400437,
+          0.632616
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        806.979,
+        453.926
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "svgBytes": 2216034,
+      "svgAssetSha256": "9d6227764b0c0b739dae6759ebae644664e1008ecc0b7a05ca0da1f54c87ed71",
+      "svgSha256": "6a6a75bf3d5caec639b6e3083fbe8324e9fbe5963a402e2f99b1625254e6b389"
+    },
+    {
+      "id": "skyscraper",
+      "name": "Skyscraper",
+      "revision": 6,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "摩天大楼",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        881.063,
+        495.598
+      ],
+      "indoorFocus": {
+        "center": [
+          0.678982,
+          0.537698
+        ],
+        "bounds": [
+          0.521625,
+          0.297458,
+          0.314714,
+          0.48048
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        881.063,
+        495.598
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 1057815,
+      "svgAssetSha256": "4e5c93b0b38fe7f4428e8b77505874b9ec25b7e493f4f75ab0ccf94e77927cf7",
+      "svgSha256": "36da586654ca8cd67ae42e22ff813c9e4d2f83f8c72c0fc075fb028441f8d787"
+    },
+    {
+      "id": "stadiumalpha",
+      "name": "Stadium Alpha",
+      "revision": 2,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "竞技场 (2020)",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1240,
+        697.5
+      ],
+      "indoorFocus": {
+        "center": [
+          0.59857,
+          0.611863
+        ],
+        "bounds": [
+          0.47652,
+          0.383253,
+          0.244099,
+          0.45722
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1240,
+        697.5
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 2690775,
+      "svgAssetSha256": "4c846b48202bc409169c69f30109788d328f2a7da328553a7394ac295eaf2d4b",
+      "svgSha256": "0ba379e6f22aa3179f5fac44c06d96ed855d791bbedab1841e1e2aeb4c812007"
+    },
+    {
+      "id": "stadiumbravo",
+      "name": "Stadium Bravo",
+      "revision": 5,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "B号竞技场",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1265.173,
+        711.863
+      ],
+      "indoorFocus": {
+        "center": [
+          0.615902,
+          0.602861
+        ],
+        "bounds": [
+          0.48206,
+          0.405624,
+          0.267684,
+          0.394473
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1265.173,
+        711.863
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 1361674,
+      "svgAssetSha256": "05618694f21c9fa371bddeaa0ce62c109ca8724eafe0d94538c490346919d9f8",
+      "svgSha256": "7c801c93772b2f2ca550c3983868b432fc6debb132edcfdd5a671a06a21c1682"
+    },
+    {
+      "id": "themepark",
+      "name": "Theme Park",
+      "revision": 6,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "主题公园",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1912.938,
+        1076.027
+      ],
+      "indoorFocus": {
+        "center": [
+          0.63858,
+          0.551745
+        ],
+        "bounds": [
+          0.550613,
+          0.447324,
+          0.175933,
+          0.208842
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1912.938,
+        1076.027
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 3912325,
+      "svgAssetSha256": "186655030eb64df22958a9a63ad8f7c78a692c113cab3ec327c00cb2bf03dde8",
+      "svgSha256": "958015bcbfac00c17c622258252243b21f13ab2610483971309495dc44bbd51f"
+    },
+    {
+      "id": "tower",
+      "name": "Tower",
+      "revision": 2,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 5,
+      "scaleFactor": 2,
+      "nameZh": "塔楼",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "4F"
+        },
+        {
+          "id": 5,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        568.854,
+        319.98
+      ],
+      "indoorFocus": {
+        "center": [
+          0.622256,
+          0.579891
+        ],
+        "bounds": [
+          0.306039,
+          0.163698,
+          0.632433,
+          0.832386
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        568.854,
+        319.98
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "svgBytes": 2296244,
+      "svgAssetSha256": "f787e4bebfd378fc91c63929ca06f7856629dacc273e692adcf7f4ccd011d053",
+      "svgSha256": "98806a2c3479e91fa7a30ed157553fc064a2cd8719ea542b1917b23f78e363e0"
+    },
+    {
+      "id": "villa",
+      "name": "Villa",
+      "revision": 8,
+      "minFloorNumber": 0,
+      "maxFloorNumber": 3,
+      "scaleFactor": 2,
+      "nameZh": "庄园",
+      "floors": [
+        {
+          "id": 0,
+          "label": "B1"
+        },
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        1246.188,
+        700.98
+      ],
+      "indoorFocus": {
+        "center": [
+          0.624047,
+          0.455831
+        ],
+        "bounds": [
+          0.529213,
+          0.243454,
+          0.189667,
+          0.424754
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        1246.188,
+        700.98
+      ],
+      "svgFloorIds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "svgBytes": 3432107,
+      "svgAssetSha256": "c3cbfab91116e324daaab4f9f47bd99e82cbada7d7f6b3551852c21730cc4400",
+      "svgSha256": "997dda546ba116bedb5d0c4c67bf3bc74258d0b1bcae1300002ccd84a0a781a9"
+    },
+    {
+      "id": "yacht",
+      "name": "Yacht",
+      "revision": 4,
+      "minFloorNumber": 1,
+      "maxFloorNumber": 5,
+      "scaleFactor": 2,
+      "nameZh": "游艇",
+      "floors": [
+        {
+          "id": 1,
+          "label": "1F"
+        },
+        {
+          "id": 2,
+          "label": "2F"
+        },
+        {
+          "id": 3,
+          "label": "3F"
+        },
+        {
+          "id": 4,
+          "label": "4F"
+        },
+        {
+          "id": 5,
+          "label": "屋顶"
+        }
+      ],
+      "builtinViewBox": [
+        0,
+        0,
+        664.633,
+        373.856
+      ],
+      "indoorFocus": {
+        "center": [
+          0.600834,
+          0.546102
+        ],
+        "bounds": [
+          0.342287,
+          0.440417,
+          0.517095,
+          0.21137
+        ],
+        "method": "union-nonroof-floor-pic-alpha64-projection005"
+      },
+      "viewBox": [
+        0,
+        0,
+        664.633,
+        373.856
+      ],
+      "svgFloorIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "svgBytes": 1419946,
+      "svgAssetSha256": "8098753bd21a73f265f7fb38d542c77a4fbfff1c278c01447869f434ef08d313",
+      "svgSha256": "dd88a3a9205b83df62faab30593dd1742b7f8b5721afb3d01245cd2a083baf42"
+    }
+  ]
+}

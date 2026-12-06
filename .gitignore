@@ -1,0 +1,12 @@
+mobile-app/android/build/
+mobile-app/android/signing/
+mobile-app/tools/sdk/
+mobile-app/tools/downloads/
+*.p12
+*.jks
+*.keystore
+keystore-password.txt
+local.properties
+.env
+.env.*
+*.apk

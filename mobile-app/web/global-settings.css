@@ -1,0 +1,59 @@
+/* Rarely changed preferences share a dedicated screen, outside the map. */
+#callout-editor{margin-top:12px;min-width:0}
+#icon-label-editor .icon-label-fields{display:grid;gap:6px;min-width:0;padding:6px 0 10px}
+#icon-label-editor .icon-label-fields>label{font-size:14px}
+#icon-label-editor :is(input[type="text"],input[type="search"],select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:6px 10px;font:inherit;color:var(--text);background:#11171d;border:1px solid rgba(255,255,255,.22);border-radius:0}
+#icon-label-editor .icon-label-check{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+#icon-label-editor .icon-label-check input{margin:0;accent-color:#f0442c}
+#icon-label-editor .icon-label-actions{display:flex;flex-wrap:wrap;gap:8px}
+#icon-label-editor .icon-label-fields select{max-width:100%}
+#icon-label-editor .icon-label-actions button{min-height:44px;padding:6px 12px;font:inherit;color:var(--text);background:var(--annotation-control-fill,#171b21);border:1px solid var(--annotation-control-edge,rgba(255,255,255,.18));border-radius:0}
+#icon-label-editor .icon-label-actions button:disabled{opacity:.5}
+#icon-label-editor p{margin:0;overflow-wrap:anywhere}
+#callout-editor label{display:block;margin-top:8px;font-size:13px}
+#callout-editor select,#callout-editor input{display:block;width:100%;min-width:0;min-height:44px;margin:4px 0 8px;padding:0 8px;color:var(--text);border:1px solid var(--line);border-radius:var(--v-radius-1);background:var(--surface);font:inherit}
+#global-settings-dialog .global-settings-sheet{width:600px;max-width:100%;width:min(600px,100%);max-height:100%;display:flex;flex-direction:column}
+#global-settings-dialog .updates-content{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;overscroll-behavior:contain}
+#global-settings-dialog .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+#global-settings-dialog .settings-row>span{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+#global-settings-dialog .settings-row small{font-size:11px;line-height:1.5;color:var(--muted);font-weight:400}
+#global-settings-dialog select{min-height:44px;max-width:48%;min-width:112px;padding:0 10px;border:1px solid var(--line);border-radius:var(--v-radius-1);background:var(--surface);color:var(--text);font-size:13px}
+#global-settings-dialog .settings-size-control{display:grid;grid-template-columns:minmax(0,1fr) 86px;align-items:center;gap:10px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+#settings-size-title{grid-column:1/-1;font-size:13px}
+#global-settings-dialog input[type="range"]{width:100%;min-width:0;min-height:44px;accent-color:var(--accent)}
+#global-settings-dialog .settings-size-value{
+  display:flex;align-items:center;min-height:44px;padding-right:10px;
+  border:1px solid var(--line);border-radius:var(--v-radius-1);background:var(--surface);color:var(--muted);font-size:12px
+}
+#global-settings-dialog .settings-size-value:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+#global-settings-dialog .settings-size-value input{
+  flex:1;width:0;min-width:0;min-height:44px;padding:0 4px 0 8px;border:0;outline:none;background:transparent;
+  color:var(--text);text-align:center;font-size:14px;font-variant-numeric:tabular-nums;appearance:textfield
+}
+#global-settings-dialog .settings-size-value input::-webkit-inner-spin-button{appearance:none}
+#global-settings-dialog .settings-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+#global-settings-dialog .settings-links{display:flex;flex-direction:column;gap:0}
+#global-settings-dialog .settings-links .update-entry{
+  margin:0;min-height:48px;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:0 6px 0 2px
+}
+#global-settings-dialog .settings-links .update-entry>span:last-child{margin-left:auto}
+#global-settings-dialog .settings-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+#global-settings-dialog details>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;list-style:none;cursor:pointer
+}
+#global-settings-dialog details>summary::-webkit-details-marker{display:none}
+#global-settings-dialog :is(.settings-links .update-entry,.settings-navigation,details>summary)::after{
+  content:"";flex:none;width:8px;height:8px;margin-right:3px;color:var(--muted);
+  border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(var(--settings-arrow-angle,45deg))
+}
+#global-settings-dialog details[open]>summary{--settings-arrow-angle:135deg}
+#global-settings-dialog #diagnostics-advanced [data-pen-copy="sectionNote"]{margin-top:8px}
+#global-settings-dialog #settings-status{min-height:34px;margin:0;color:var(--muted);font-size:12px;line-height:1.5;white-space:normal}
+#global-settings-dialog #settings-status:empty{display:none}
+#global-settings-dialog #settings-status.has-error{color:#ffb5bf}
+.portrait-ui #global-settings-dialog .global-settings-sheet{width:100%;max-width:100%}
+@media(max-width:359px){
+  #global-settings-dialog .settings-row{gap:8px;padding:9px}
+  #global-settings-dialog select{min-width:100px;padding:0 7px}
+  #global-settings-dialog .settings-size-control{grid-template-columns:minmax(0,1fr) 80px;gap:7px;padding:10px}
+}

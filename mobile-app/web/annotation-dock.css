@@ -1,0 +1,409 @@
+/* A low horizontal library preserves both pane widths. Filters/options expand
+   only on demand; manual folding keeps a strip of 44px targets plus borders.
+   Portrait and the tall properties form keep their established layouts. */
+#app:not(.portrait-ui){--annotation-dock-height:112px}
+#app:not(.portrait-ui)[data-annotation-library-expanded="true"]{--annotation-dock-height:170px}
+#app:not(.portrait-ui)[data-annotation-library-collapsed="true"]{--annotation-dock-height:46px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotations-panel{
+  top:auto;left:0;right:0;bottom:calc(var(--bottom) + var(--safe-bottom));
+  width:100%;height:var(--annotation-dock-height);max-height:calc(100% - var(--top) - var(--bottom) - var(--safe-top) - var(--safe-bottom));
+  display:grid;grid-template-columns:minmax(270px,1fr) minmax(240px,.9fr);grid-template-rows:44px minmax(0,1fr);gap:0 8px;
+  padding:0 calc(8px + var(--safe-right)) 2px calc(8px + var(--safe-left));
+  border:var(--v-edge-1) solid var(--v-dock-edge);border-left:0;border-right:0;border-radius:var(--v-radius-2) var(--v-radius-2) 0 0;
+  box-shadow:var(--v-shadow-dock);animation:r6-dock-in 160ms var(--ui-ease);touch-action:auto
+}
+#app:not(.portrait-ui).annotations-panel-open[data-annotation-panel-mode="library"] .map-stage{
+  right:0;bottom:calc(var(--bottom) + var(--safe-bottom) + var(--annotation-dock-height));transition:none!important
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-heading{grid-column:1;grid-row:1;min-width:0;border-bottom:0}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-heading strong{font-size:12px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-heading #annotation-settings-toggle{font-size:10px;padding:0 3px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-quick-row{
+  grid-column:2;grid-row:1;min-width:0;min-height:44px;padding:0;margin:0;border-bottom:0;gap:6px
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-quick-row>button,#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-continuous-toggle{min-height:44px;max-height:44px;padding:0 8px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-library{
+  grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px 14px;
+  min-width:0;min-height:0;gap:2px 8px;padding:4px 0 0;overflow:hidden
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-tabs,#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-filter-row{display:none}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-items{
+  grid-column:1/-1;grid-row:1;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:44px;grid-auto-columns:112px;
+  align-content:start;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;padding:0;min-width:0;min-height:0;touch-action:pan-x
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-card{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:1fr;align-items:center;justify-content:start;gap:5px;min-width:0;min-height:44px;height:44px;padding:4px 5px;text-align:left}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-card img{width:26px;height:26px;grid-column:1;grid-row:1;object-fit:contain}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-card span{grid-column:2;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-card small{display:none}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-search-result>span{align-self:start;line-height:16px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-search-result .annotation-result-meta{display:block;grid-column:2;grid-row:1;align-self:end;font-size:9px;line-height:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-library-note{grid-column:1/-1;grid-row:2;margin:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;line-height:14px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] #annotation-empty{grid-column:1/-1;grid-row:1;align-self:center;margin:0}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-expanded="true"] .annotation-library{grid-template-columns:minmax(240px,34%) minmax(0,1fr);grid-template-rows:44px 44px minmax(0,1fr);gap:4px 8px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-expanded="true"] .annotation-tabs{display:flex;grid-column:1;grid-row:1;min-width:0;gap:3px;margin:0}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-tabs button{padding:0 3px;font-size:10px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-expanded="true"] .annotation-filter-row{display:flex;grid-column:1;grid-row:2;min-width:0;flex-wrap:nowrap;gap:4px;margin:0}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-filter-row .annotation-search{flex:1 1 0%;flex-basis:0%;width:100%;margin:0;min-height:44px;font-size:12px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-filter-row .annotation-sides{width:auto;flex:none}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-filter-row .annotation-sides button{flex:none}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-expanded="true"] .annotation-items{grid-column:2;grid-row:1/span 2;grid-template-rows:repeat(2,44px)}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-expanded="true"] .annotation-library-note{grid-row:3;line-height:18px}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-expanded="true"] #annotation-empty{grid-column:2;grid-row:1/span 2}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-options-open="true"] .annotation-library{
+  grid-template-columns:minmax(330px,56%) minmax(0,1fr)
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-settings{
+  grid-column:1;grid-row:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;
+  align-items:start;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:0 6px 2px 2px;border:0
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-settings .annotation-field{
+  grid-template-columns:minmax(0,1fr);gap:4px;border:0
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-settings .annotation-shortcuts{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-settings .annotation-shortcuts button{
+  padding-inline:4px;font-size:11px
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-settings .annotation-size-control{
+  padding-top:0
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotation-settings .annotation-size-hint{
+  margin-top:10px
+}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-options-open="true"] .annotation-tabs,#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-options-open="true"] .annotation-filter-row{display:none}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-collapsed="true"] .annotations-panel{padding-bottom:0;border-radius:var(--v-radius-3) var(--v-radius-3) 0 0}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"][data-annotation-library-collapsed="true"] .annotation-library{display:none}
+#annotation-library-collapse,#annotation-library-filters{flex:none;min-width:44px;min-height:44px;padding:0 4px;font-size:11px}
+#app #annotation-library-filters[aria-expanded="true"]{background:var(--hud-selected-rail),var(--hud-active);color:#fff}
+.portrait-ui #annotation-library-collapse,.portrait-ui #annotation-library-filters{display:none!important}
+@keyframes r6-dock-in{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotations-panel{animation:none!important}}
+
+/* The toolbar containers leave gaps available for map gestures. */
+#app:not(.portrait-ui) .topbar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(16px,2.4vw,24px);
+  top:calc(var(--safe-top) + var(--map-toolbar-inset));height:var(--map-toolbar-height);padding:0 calc(10px + var(--safe-right)) 0 calc(10px + var(--safe-left))
+}
+#app:not(.portrait-ui) :is(.topbar,.bottombar){background:none;border:0;box-shadow:none;pointer-events:none}
+#app .topbar::after{display:none}
+#app:not(.portrait-ui) :is(#floor-chips,#compare-floors,.drawing-toolbar,#marker-tools){
+  pointer-events:auto;border:1px solid var(--hud-edge);border-radius:var(--hud-corner);background:var(--glass-surface);box-shadow:var(--glass-glint)
+}
+#app:not(.portrait-ui) .map-switch{
+  width:100%;max-width:310px;min-width:0;height:46px;overflow:hidden
+}
+#app:not(.portrait-ui) .map-heading{flex:1 1 auto;overflow:hidden}
+#app:not(.portrait-ui) :is(.top-actions,.system-actions,.zoom-controls){
+  display:flex;align-items:center;justify-content:center;gap:0;min-width:0
+}
+#app:not(.portrait-ui) .top-actions>button{
+  flex:0 0 auto;min-width:44px;width:auto;height:44px;padding:0 9px;white-space:nowrap
+}
+#app:not(.portrait-ui) #rotation-panel{top:auto;bottom:calc(65px + var(--safe-bottom))}
+#app:not(.portrait-ui) .topbar .portrait-pen-label{display:inline}
+#app:not(.portrait-ui) .bottombar{
+  bottom:calc(8px + var(--safe-bottom));height:auto;min-height:46px;
+  padding:0 calc(10px + var(--safe-right)) 0 calc(10px + var(--safe-left));gap:8px
+}
+#app:not(.portrait-ui) .bottombar>:not([hidden]){pointer-events:auto}
+#app:not(.portrait-ui) :is(#floor-chips,#compare-floors){flex:0 1 auto;max-width:100%}
+#app:not(.portrait-ui) #compare-floors{width:350px}
+#app .floor-chip{position:relative;isolation:isolate}
+#app .floor-indicator{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#app .floor-chip[data-has-markup="true"]::after{content:"";display:inline-block;vertical-align:middle;margin-left:3px;width:5px;height:5px;border-radius:50%;background:#ff7887}
+#app .map-stage:not(.split) .floor-badge{display:none}
+#app:not(.portrait-ui) .map-stage.split .floor-badge{top:calc(57px + var(--safe-top));border-radius:2px;background:var(--hud-frame)}
+#app:not(.portrait-ui) .map-pane{border-radius:0}
+#app:not(.portrait-ui) #view-actions{
+  margin-left:auto;margin-right:54px;display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;box-shadow:none
+}
+#app:not(.portrait-ui) .zoom-controls{order:-1}
+#app:not(.portrait-ui) #recenter-map{position:absolute;right:calc(10px + var(--safe-right));width:46px;height:46px;min-width:46px;padding:0;display:grid;place-items:center}
+#app:not(.portrait-ui) #recenter-map span,#app:not(.portrait-ui) #fit-map svg{display:none}
+#app:not(.portrait-ui) #fit-map span{display:inline}
+#app:not(.portrait-ui) .drawing-toolbar{
+  min-width:0;max-width:calc(100% - 112px);width:max-content;flex:0 1 auto;height:52px;margin:0 auto;padding:3px 5px;gap:3px;
+  overflow:auto hidden;scroll-padding-inline:6px 55px;touch-action:pan-x
+}
+#app:not(.portrait-ui) #marker-tools{
+  flex:0 1 auto;
+  width:458px;max-width:calc(100% - 112px);margin:0 auto
+}
+@media(max-width:650px){
+  #app:not(.portrait-ui) #marker-tools{width:288px}
+}
+#app:not(.portrait-ui) .drawing-toolbar{overflow:hidden;touch-action:auto}
+#app:not(.portrait-ui) #drawing-toolbar{width:680px}
+#app:not(.portrait-ui) #drawing-tools-scroll{flex:1 1 0}
+@media(max-width:760px){
+  #app:not(.portrait-ui) #drawing-tools-scroll{scroll-snap-type:x mandatory}
+  #app:not(.portrait-ui) #drawing-tools-scroll>:is(.drawing-primary-tools,.drawing-secondary-tools){
+    flex:0 0 100%;scroll-snap-align:start
+  }
+  #app:not(.portrait-ui) #drawing-tools-scroll>.drawing-primary-tools{min-width:308px}
+  #app:not(.portrait-ui) #drawing-tools-scroll .drawing-primary-tools>*{flex:1 0 auto}
+}
+#app:not(.portrait-ui) .gesture-hint{bottom:calc(65px + var(--safe-bottom))}
+#app .bottombar :is(#save-status,#drawing-retry,#map-center-toolbar){background:#252529;border-radius:16px}
+#app #marker-button .marker-count[data-total]{
+  display:inline-flex;flex:none;align-items:center;justify-content:center;gap:3px;
+  width:auto;min-width:22px;height:17px;padding:0 4px;border:0;
+  color:#fff;background:var(--annotation-control-fill);white-space:nowrap;font-variant-numeric:tabular-nums
+}
+#app #marker-button .marker-count[data-total] .annotation-count-chip{display:none}
+#app #marker-button .marker-count[data-total]::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--hud-signal)}
+#app #marker-button .marker-count[data-total]::after{content:attr(data-total)}
+#app #marker-button>.marker-icon{display:none}
+#app #marker-button .marker-count[data-total="0"]{display:none}
+#app #marker-button .marker-count[data-total="0"]+.marker-icon{
+  display:block;order:-1;width:17px;height:17px;margin:0;
+  color:currentColor;background:none;border:0;border-radius:0;box-shadow:none
+}
+#app.portrait-ui .topbar .system-actions{
+  display:grid;grid-column:2/-1;grid-template-columns:repeat(4,minmax(44px,1fr));
+  height:44px
+}
+#app.portrait-ui #view-actions .zoom-controls{display:flex;align-items:center;order:-1}
+#app :is(.annotations-panel,.map-picker,.updates-sheet,.pen-test-panel){border-radius:6px;background:var(--glass-surface);border-color:var(--hud-edge);box-shadow:var(--glass-glint),0 6px 18px #0006}
+#app:not(.portrait-ui)[data-annotation-panel-mode="library"] .annotations-panel{bottom:calc(66px + var(--safe-bottom));border-radius:6px}
+#app:not(.portrait-ui).annotations-panel-open[data-annotation-panel-mode="library"] .map-stage{bottom:calc(66px + var(--safe-bottom) + var(--annotation-dock-height))}
+#app:not(.portrait-ui).annotations-panel-open:not([data-annotation-panel-mode="library"]) .annotations-panel{top:calc(58px + var(--safe-top));bottom:calc(66px + var(--safe-bottom))}
+#app .switch{border-color:#77777e;background:#525257}
+#app input:checked+.switch{border-color:#66bc82;background:#347649}
+#app .switch::after{background:#f5f5f7}
+@media (max-width:700px){
+  #app:not(.portrait-ui) .topbar{gap:10px}
+  #app:not(.portrait-ui) .top-actions>button{padding-inline:4px}
+  #app:not(.portrait-ui) .topbar .portrait-pen-label{display:none}
+}
+@media (prefers-reduced-transparency:reduce){#app{--glass-surface:var(--hud-frame)}}
+
+#map-compass{
+  position:absolute;z-index:3;right:calc(14px + var(--safe-right));top:calc(62px + var(--safe-top));
+  width:38px;height:38px;visibility:hidden;pointer-events:none
+}
+#app.has-map-compass:not(.controls-hidden):not(.portrait-ui) #map-compass{visibility:visible}
+#app.has-map-compass:not(.controls-hidden):not(.portrait-ui) .map-canvas g[id$="-bg-cmp"]{opacity:0}
+
+@supports (backdrop-filter:blur(12px)){
+  @media (prefers-reduced-transparency:no-preference){
+    #app:not(.android-webview) .updates-sheet{
+      background:var(--hud-smoke)
+    }
+  }
+}
+
+#app.map-center-editing:not(.portrait-ui) #recenter-map{display:none}
+
+/* Etched controls. Paint stays outside the map and leaves the hit regions intact. */
+#app :is(.map-switch,.top-actions,.system-actions,#portrait-nav,#floor-chips,#compare-floors,#view-actions,
+  #recenter-map,.zoom-controls,.drawing-toolbar,#marker-tools,.floating-panel,#portrait-more-panel,
+  .annotations-panel,.map-picker,.updates-sheet,.pen-test-panel,.map-card-wrap,.map-card,.map-search,
+  #map-library-filters,.switch,.floor-badge,.gesture-hint,.map-card-current,.map-card-availability,
+  .marker-count,.settings-size-value,.settings-row,.update-entry,.plan-sheet,#plan-preview-figure),
+#app :is(.topbar,.bottombar,#portrait-nav,.floating-panel,#portrait-more-panel,.annotations-panel,
+  .map-picker,.updates-sheet,.pen-test-panel) :is(button,input,select,textarea,.switch),#app .switch::after{
+  border-radius:0!important;
+  box-shadow:none!important
+}
+#app :is(.annotations-panel,.updates-sheet,.pen-test-panel){
+  background:var(--hud-smoke);border-color:var(--hud-edge);backdrop-filter:none
+}
+#app .floating-panel,#app.portrait-ui #portrait-more-panel{
+  background:var(--hud-popover);border-color:var(--hud-edge);backdrop-filter:none
+}
+#app #map-picker .map-picker{background:var(--hud-smoke);border-color:var(--hud-edge)}
+#app #map-picker .picker-footnote{background:var(--hud-frame)}
+#app .floor-indicator{
+  border-radius:0;box-shadow:none;
+  background:var(--hud-selected-rail),var(--hud-active)
+}
+#app #map-library-filters::before{
+  border-radius:0;box-shadow:none;
+  background:linear-gradient(var(--hud-signal),var(--hud-signal)) center bottom/22px 2px no-repeat,var(--hud-active)
+}
+#app :is(#floor-chips,#compare-floors){
+  min-height:52px;gap:0;padding:3px 0;
+  border:1px solid var(--annotation-control-edge);
+  background:var(--hud-smoke);box-shadow:none
+}
+#app :is(#floor-chips .floor-chip,#compare-floors .floor-select,#compare-floors button){
+  min-height:44px;height:auto;padding:4px 7px;
+  color:#fff;background:var(--annotation-control-fill);
+  border:0;border-inline-end:1px solid var(--annotation-control-edge);box-shadow:none;
+  font-size:11px;line-height:1.3
+}
+#app #compare-floors button{
+  width:44px;min-width:44px;padding:0
+}
+#app :is(#floor-chips,#compare-floors)>:last-child{border-inline-end:0}
+#app #floor-chips .floor-chip:is([aria-pressed="true"],:active),
+#app #compare-floors button:not(:disabled):is([aria-pressed="true"],:active){
+  background:var(--hud-selected-rail),var(--annotation-control-fill)
+}
+#app #floor-chips[data-sliding] .floor-chip[aria-pressed="true"]{background:none}
+#app :is(#floor-chips,#compare-floors) button:disabled,
+#app #compare-floors .floor-select:has(select:disabled){color:#a7abb0;opacity:.7}
+#app :is(#floor-chips,#compare-floors) button:focus-visible,
+#app #compare-floors .floor-select:focus-within{outline:2px solid var(--v-accent);outline-offset:-2px}
+#app #topbar :is(.map-switch,.system-actions,.top-actions),
+#app #portrait-nav{
+  border:0;outline:1px solid var(--annotation-control-edge);outline-offset:-1px;
+  background:var(--hud-smoke);color:#fff
+}
+#app #topbar :is(.map-switch,.system-actions,.top-actions){pointer-events:auto}
+#app :is(#topbar .top-actions,#portrait-nav)>button{border:0;background:none;color:#fff}
+#app.portrait-ui #portrait-nav>button:not(:disabled)[aria-pressed="true"]{
+  background:linear-gradient(var(--hud-etch),var(--hud-etch)) left bottom/100% 2px no-repeat,var(--annotation-control-fill)
+}
+#app #topbar .top-actions>button:not(:disabled)[aria-pressed="true"],
+#app :is(#topbar .top-actions,#portrait-nav)>button:not(:disabled):is(:active,[aria-expanded="true"]){
+  background:var(--hud-selected-rail),var(--annotation-control-fill)
+}
+#app #topbar .map-switch{gap:5px;padding:0 5px}
+#app #topbar .map-switch>svg{width:12px;height:12px;flex:none}
+#app #topbar .map-heading{gap:0}
+#app #topbar .map-heading>:is(strong,span){
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  max-width:100%;overflow:hidden;white-space:normal;overflow-wrap:anywhere
+}
+#app #topbar .map-heading>strong{font-size:13px;line-height:13px;text-wrap:balance}
+#app #topbar .map-heading>span{color:#c4c7cc;font-size:9px;line-height:9px}
+#app #topbar .system-actions>button{
+  width:44px;min-width:44px;height:44px;padding:0;border:0;
+  background:none;color:#fff
+}
+#app.portrait-ui #topbar .system-actions>button{width:100%}
+#app :is(#topbar .system-actions,#topbar .top-actions,#portrait-nav)>button:not(:first-child){
+  border-inline-start:1px solid var(--annotation-control-edge)
+}
+#app #topbar :is(.map-switch,.system-actions>button):not(:disabled):is(:active,[aria-expanded="true"]){
+  background:var(--hud-selected-rail),linear-gradient(var(--annotation-control-fill),var(--annotation-control-fill)),var(--hud-smoke)
+}
+#app #topbar :is(.map-switch,.system-actions>button,.top-actions>button):focus-visible,
+#app #portrait-nav>button:focus-visible{
+  outline:2px solid var(--hud-etch);outline-offset:-2px
+}
+#app .updates-actions .primary-button{--etch:var(--hud-etch)}
+#app .updates-actions .primary-button{font-weight:750;border:1px solid var(--hud-edge);color:#fff;
+  background:linear-gradient(var(--etch),var(--etch)) center bottom/21px 2px no-repeat,var(--hud-smoke)}
+#app:not(.portrait-ui) :is(#zoom-controls,#recenter-map),
+#app.portrait-ui #portrait-more-panel #view-actions,
+#app #rotation-panel .rotation-actions{
+  border:1px solid var(--annotation-control-edge);
+  background:var(--hud-smoke);box-shadow:none
+}
+#app #rotation-panel{border-color:var(--annotation-control-edge)}
+#app #zoom-controls>button,#app #recenter-map,
+#app #portrait-more-actions>:is(#fit-map,#rotation-button),
+#app #rotation-panel .rotation-actions>button{
+  min-width:44px;min-height:44px;
+  background:var(--annotation-control-fill);color:#fff;
+  font-size:11px;white-space:nowrap;box-shadow:none
+}
+#app #zoom-controls>button,#app #rotation-panel .rotation-actions>button{
+  border:0;padding:0
+}
+#app #portrait-more-actions>:is(#fit-map,#rotation-button){border-color:var(--annotation-control-edge)}
+#app #zoom-controls>button:not(:last-child),
+#app #rotation-panel .rotation-actions>button:not(:last-child){
+  border-inline-end:1px solid var(--annotation-control-edge)
+}
+#app.portrait-ui #view-actions #recenter-map{border-inline-start:1px solid var(--annotation-control-edge)}
+#app:not(.portrait-ui) #zoom-controls>button{width:44px}
+#app:not(.portrait-ui) #zoom-controls #rotation-button{width:64px}
+#app #rotation-button{gap:4px}
+#app #rotation-button svg{display:block;width:16px;height:16px;flex:none}
+#app #angle-label,#app #rotation-value{
+  min-width:4ch;
+  flex:none;color:#fff;white-space:nowrap;text-align:center;
+  font-size:11px;font-variant-numeric:tabular-nums
+}
+#app #rotation-value{font-size:13px;text-align:end}
+#app #rotation-panel>p{color:#c6cbd2}
+#app :is(#zoom-controls>button,#recenter-map,#portrait-more-actions>#fit-map,#portrait-more-actions>#rotation-button,#rotation-panel .rotation-actions>button):not(:disabled):is(:active,[aria-expanded="true"]){
+  background:var(--hud-selected-rail),var(--annotation-control-fill)
+}
+#app :is(#zoom-controls>button,#recenter-map,#portrait-more-actions>#fit-map,#portrait-more-actions>#rotation-button,#rotation-panel .rotation-actions>button):disabled{
+  color:#a7abb0;opacity:.7
+}
+#app :is(#zoom-controls>button,#recenter-map,#portrait-more-actions>#fit-map,#portrait-more-actions>#rotation-button,#rotation-panel .rotation-actions>button):focus-visible{
+  outline-offset:-2px
+}
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools){
+  gap:0;padding:3px 0;
+  border:1px solid var(--annotation-control-edge);
+  background:var(--hud-smoke);box-shadow:none
+}
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools) :is(button,select){
+  position:static;min-width:44px;height:44px;padding:0 4px;
+  color:#fff;background:var(--annotation-control-fill);
+  border:0;border-inline-end:1px solid var(--annotation-control-edge);box-shadow:none;
+  font-size:11px;white-space:nowrap
+}
+#app #bottombar #annotation-toolbar #annotation-pane{
+  width:88px;padding-inline:6px
+}
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools) button:disabled{
+  color:#a7abb0;opacity:.7
+}
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools) button:not(:disabled):is(:active,[aria-pressed="true"],[aria-expanded="true"]),
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools) :is(#annotation-done,#drawing-done,#marker-done){
+  background:var(--hud-selected-rail),var(--annotation-control-fill)
+}
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools) :is(button,select):focus-visible{
+  outline-offset:-2px
+}
+#app #bottombar :is(#annotation-toolbar,#drawing-toolbar,#marker-tools) :is(#annotation-done,#drawing-done,#marker-done){
+  width:44px;flex:none;margin:0;padding:0;border:0;font-weight:750;
+  border-inline-start:1px solid var(--annotation-control-edge)
+}
+#app #bottombar #drawing-toolbar #drawing-shape{width:84px;padding-inline:3px}
+#app #bottombar #drawing-toolbar #drawing-width{width:48px;padding-inline:3px;font-variant-numeric:tabular-nums}
+#app #bottombar #drawing-toolbar #drawing-pane{width:74px}
+#app #bottombar #drawing-toolbar :is(#drawing-exit-cancel,#drawing-shape-cancel){padding-inline:2px}
+#app #drawing-palette-panel{background:var(--hud-popover);border-color:var(--annotation-control-edge)}
+#app #drawing-palette-panel :is(.drawing-swatches button,input[type="color"]){
+  background:var(--annotation-control-fill);border:1px solid var(--annotation-control-edge);border-radius:0
+}
+#app #drawing-palette-panel .drawing-swatches button:is([aria-pressed="true"],:active){
+  background:var(--hud-selected-rail),var(--annotation-control-fill)
+}
+#app .updates-actions .primary-button{--etch:var(--hud-signal)}
+#app .updates-actions .primary-button:disabled{--etch:#9ea7b666;color:#acb6c3}
+#app .updates-actions .primary-button:active{background-color:#26313e}
+#app #map-picker .map-card[aria-pressed="true"]{border-color:#edf1fa8a}
+#app input:checked+.switch{
+  background:#dce4ef;border-color:#dce4ef
+}
+#app input:checked+.switch::after{background:#18212f}
+/* Keep the switch drawing smaller than its label and native input. */
+#app :is(.layers-panel,.annotation-quick-row) .switch{
+  flex:none;width:32px;height:14px;border:1px solid transparent;
+  background:rgba(255,255,255,.10)
+}
+#app :is(.layers-panel,.annotation-quick-row) .switch::after{
+  top:2px;left:2px;width:8px;height:8px;background:#798392;transform:none
+}
+#app :is(.layers-panel,.annotation-quick-row) input:checked+.switch{
+  background:#17212d;border-color:var(--hud-signal)
+}
+#app :is(.layers-panel,.annotation-quick-row) input:checked+.switch::after{
+  background:var(--hud-etch);transform:translateX(18px)
+}
+#app :is(.updates-sheet,.floating-panel) input[type="range"]{accent-color:#dce4ef}
+#app .layers-panel label,#app .settings-row>span>strong{
+  color:#fff;font-weight:650
+}
+#app :is(.layer-options label,.settings-row,.settings-size-control){border-bottom-color:var(--hud-edge)}
+#app :is(.settings-row select,.settings-size-value){
+  color:#c9d3e0;background:transparent;border-color:var(--hud-edge)
+}
+#app :is(.settings-size-value input,#angle-label,#rotation-value,#drawing-width,#left-floor,#right-floor,
+  #plan-preview-floor,.floor-chip,.floor-badge){
+  font-family:var(--hud-mono);font-variant-numeric:tabular-nums
+}
+@media(prefers-reduced-transparency:reduce){
+  #app{--hud-smoke:#111a26;--hud-popover:#0d141e}
+}

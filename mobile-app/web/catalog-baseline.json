@@ -1,0 +1,2269 @@
+{
+  "version": 1,
+  "revision": "294658430a89002d7e69402f285e12c5b5fad546349e20d96e565e787920f032",
+  "descriptors": {
+    "version": 1,
+    "operators": [
+      {
+        "id": "op-striker",
+        "name": "Striker",
+        "nameZh": "突击手",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Striker.png"
+      },
+      {
+        "id": "op-sledge",
+        "name": "Sledge",
+        "nameZh": "大锤",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Sledge.png"
+      },
+      {
+        "id": "op-thatcher",
+        "name": "Thatcher",
+        "nameZh": "撒切尔",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Thatcher.png"
+      },
+      {
+        "id": "op-ash",
+        "name": "Ash",
+        "nameZh": "艾什",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Ash.png"
+      },
+      {
+        "id": "op-thermite",
+        "name": "Thermite",
+        "nameZh": "热切",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Thermite.png"
+      },
+      {
+        "id": "op-twitch",
+        "name": "Twitch",
+        "nameZh": "电车",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Twitch.png"
+      },
+      {
+        "id": "op-montagne",
+        "name": "Montagne",
+        "nameZh": "大盾",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Montagne.png"
+      },
+      {
+        "id": "op-glaz",
+        "name": "Glaz",
+        "nameZh": "格拉兹",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Glaz.png"
+      },
+      {
+        "id": "op-fuze",
+        "name": "Fuze",
+        "nameZh": "咚咚咚",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Fuze.png"
+      },
+      {
+        "id": "op-blitz",
+        "name": "Blitz",
+        "nameZh": "闪盾",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Blitz.png"
+      },
+      {
+        "id": "op-iq",
+        "name": "IQ",
+        "nameZh": "智商",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/IQ.png"
+      },
+      {
+        "id": "op-buck",
+        "name": "Buck",
+        "nameZh": "巴克",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Buck.png"
+      },
+      {
+        "id": "op-blackbeard",
+        "name": "Blackbeard",
+        "nameZh": "黑胡子",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Blackbeard.png"
+      },
+      {
+        "id": "op-capitao",
+        "name": "Capitão",
+        "nameZh": "巴西队长",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Capit%C3%A3o.png"
+      },
+      {
+        "id": "op-hibana",
+        "name": "Hibana",
+        "nameZh": "火花",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Hibana.png"
+      },
+      {
+        "id": "op-jackal",
+        "name": "Jackal",
+        "nameZh": "豺狼",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Jackal.png"
+      },
+      {
+        "id": "op-ying",
+        "name": "Ying",
+        "nameZh": "莹",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Ying.png"
+      },
+      {
+        "id": "op-zofia",
+        "name": "Zofia",
+        "nameZh": "索菲亚",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Zofia.png"
+      },
+      {
+        "id": "op-dokkaebi",
+        "name": "Dokkaebi",
+        "nameZh": "多凯比",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Dokkaebi.png"
+      },
+      {
+        "id": "op-lion",
+        "name": "Lion",
+        "nameZh": "狮子",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Lion.png"
+      },
+      {
+        "id": "op-finka",
+        "name": "Finka",
+        "nameZh": "芬卡",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Finka.png"
+      },
+      {
+        "id": "op-maverick",
+        "name": "Maverick",
+        "nameZh": "小马",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Maverick.png"
+      },
+      {
+        "id": "op-nomad",
+        "name": "Nomad",
+        "nameZh": "游牧",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Nomad.png"
+      },
+      {
+        "id": "op-gridlock",
+        "name": "Gridlock",
+        "nameZh": "网格",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Gridlock.png"
+      },
+      {
+        "id": "op-nokk",
+        "name": "Nøkk",
+        "nameZh": "诺克",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/N%C3%B8kk.png"
+      },
+      {
+        "id": "op-amaru",
+        "name": "Amaru",
+        "nameZh": "阿玛鲁",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Amaru.png"
+      },
+      {
+        "id": "op-kali",
+        "name": "Kali",
+        "nameZh": "咖喱",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Kali.png"
+      },
+      {
+        "id": "op-iana",
+        "name": "Iana",
+        "nameZh": "双子星",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Iana.png"
+      },
+      {
+        "id": "op-ace",
+        "name": "Ace",
+        "nameZh": "艾斯",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Ace.png"
+      },
+      {
+        "id": "op-zero",
+        "name": "Zero",
+        "nameZh": "零",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Zero.png"
+      },
+      {
+        "id": "op-flores",
+        "name": "Flores",
+        "nameZh": "花车",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Flores.png"
+      },
+      {
+        "id": "op-osa",
+        "name": "Osa",
+        "nameZh": "奥莎",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Osa.png"
+      },
+      {
+        "id": "op-sens",
+        "name": "Sens",
+        "nameZh": "仙踪",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Sens.png"
+      },
+      {
+        "id": "op-grim",
+        "name": "Grim",
+        "nameZh": "格里姆",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Grim.png"
+      },
+      {
+        "id": "op-brava",
+        "name": "Brava",
+        "nameZh": "布拉瓦",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Brava.png"
+      },
+      {
+        "id": "op-ram",
+        "name": "Ram",
+        "nameZh": "公羊",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Ram.png"
+      },
+      {
+        "id": "op-deimos",
+        "name": "Deimos",
+        "nameZh": "戴莫斯",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Deimos.png"
+      },
+      {
+        "id": "op-rauora",
+        "name": "Rauora",
+        "nameZh": "劳拉",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Rauora.png"
+      },
+      {
+        "id": "op-solid-snake",
+        "name": "Solid Snake",
+        "nameZh": "固蛇",
+        "side": "attack",
+        "iconPath": "/img/strats/avatars/Solid%20Snake.png"
+      },
+      {
+        "id": "op-sentry",
+        "name": "Sentry",
+        "nameZh": "哨兵",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Sentry.png"
+      },
+      {
+        "id": "op-smoke",
+        "name": "Smoke",
+        "nameZh": "烟男",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Smoke.png"
+      },
+      {
+        "id": "op-mute",
+        "name": "Mute",
+        "nameZh": "干扰",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Mute.png"
+      },
+      {
+        "id": "op-castle",
+        "name": "Castle",
+        "nameZh": "城堡",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Castle.png"
+      },
+      {
+        "id": "op-pulse",
+        "name": "Pulse",
+        "nameZh": "心跳",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Pulse.png"
+      },
+      {
+        "id": "op-doc",
+        "name": "Doc",
+        "nameZh": "医生",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Doc.png"
+      },
+      {
+        "id": "op-rook",
+        "name": "Rook",
+        "nameZh": "护甲",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Rook.png"
+      },
+      {
+        "id": "op-kapkan",
+        "name": "Kapkan",
+        "nameZh": "诡雷",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Kapkan.png"
+      },
+      {
+        "id": "op-tachanka",
+        "name": "Tachanka",
+        "nameZh": "机枪哥",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Tachanka.png"
+      },
+      {
+        "id": "op-jager",
+        "name": "Jäger",
+        "nameZh": "耶格",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/J%C3%A4ger.png"
+      },
+      {
+        "id": "op-bandit",
+        "name": "Bandit",
+        "nameZh": "电箱",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Bandit.png"
+      },
+      {
+        "id": "op-frost",
+        "name": "Frost",
+        "nameZh": "夹子",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Frost.png"
+      },
+      {
+        "id": "op-valkyrie",
+        "name": "Valkyrie",
+        "nameZh": "黑眼",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Valkyrie.png"
+      },
+      {
+        "id": "op-caveira",
+        "name": "Caveira",
+        "nameZh": "女鬼",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Caveira.png"
+      },
+      {
+        "id": "op-echo",
+        "name": "Echo",
+        "nameZh": "回声",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Echo.png"
+      },
+      {
+        "id": "op-mira",
+        "name": "Mira",
+        "nameZh": "米拉",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Mira.png"
+      },
+      {
+        "id": "op-lesion",
+        "name": "Lesion",
+        "nameZh": "刘醒",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Lesion.png"
+      },
+      {
+        "id": "op-ela",
+        "name": "Ela",
+        "nameZh": "埃拉",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Ela.png"
+      },
+      {
+        "id": "op-vigil",
+        "name": "Vigil",
+        "nameZh": "男鬼",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Vigil.png"
+      },
+      {
+        "id": "op-maestro",
+        "name": "Maestro",
+        "nameZh": "邪眼",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Maestro.png"
+      },
+      {
+        "id": "op-alibi",
+        "name": "Alibi",
+        "nameZh": "棱镜",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Alibi.png"
+      },
+      {
+        "id": "op-clash",
+        "name": "Clash",
+        "nameZh": "电盾",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Clash.png"
+      },
+      {
+        "id": "op-kaid",
+        "name": "Kaid",
+        "nameZh": "电爪",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Kaid.png"
+      },
+      {
+        "id": "op-mozzie",
+        "name": "Mozzie",
+        "nameZh": "捕虫",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Mozzie.png"
+      },
+      {
+        "id": "op-warden",
+        "name": "Warden",
+        "nameZh": "眼镜",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Warden.png"
+      },
+      {
+        "id": "op-goyo",
+        "name": "Goyo",
+        "nameZh": "火山",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Goyo.png"
+      },
+      {
+        "id": "op-wamai",
+        "name": "Wamai",
+        "nameZh": "磁吸",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Wamai.png"
+      },
+      {
+        "id": "op-oryx",
+        "name": "Oryx",
+        "nameZh": "兽人",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Oryx.png"
+      },
+      {
+        "id": "op-melusi",
+        "name": "Melusi",
+        "nameZh": "女妖",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Melusi.png"
+      },
+      {
+        "id": "op-aruni",
+        "name": "Aruni",
+        "nameZh": "激光门",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Aruni.png"
+      },
+      {
+        "id": "op-thunderbird",
+        "name": "Thunderbird",
+        "nameZh": "雷鸟",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Thunderbird.png"
+      },
+      {
+        "id": "op-thorn",
+        "name": "Thorn",
+        "nameZh": "荆棘",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Thorn.png"
+      },
+      {
+        "id": "op-azami",
+        "name": "Azami",
+        "nameZh": "阿萨米",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Azami.png"
+      },
+      {
+        "id": "op-solis",
+        "name": "Solis",
+        "nameZh": "索利斯",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Solis.png"
+      },
+      {
+        "id": "op-fenrir",
+        "name": "Fenrir",
+        "nameZh": "芬里尔",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Fenrir.png"
+      },
+      {
+        "id": "op-tubarao",
+        "name": "Tubarão",
+        "nameZh": "图巴朗",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Tubar%C3%A3o.png"
+      },
+      {
+        "id": "op-skopos",
+        "name": "Skopós",
+        "nameZh": "斯科波斯",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Skop%C3%B3s.png"
+      },
+      {
+        "id": "op-denari",
+        "name": "Denari",
+        "nameZh": "代纳里",
+        "side": "defense",
+        "iconPath": "/img/strats/avatars/Denari.png"
+      }
+    ],
+    "items": [
+      {
+        "id": "operator-striker",
+        "name": "Striker",
+        "nameZh": "突击手",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-striker",
+        "iconPath": "/img/strats/avatars/Striker.png"
+      },
+      {
+        "id": "equipment-attack-breach-charge",
+        "name": "Breach Charge",
+        "nameZh": "爆破炸药",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Breach%20Charge.png"
+      },
+      {
+        "id": "equipment-attack-claymore",
+        "name": "Claymore",
+        "nameZh": "阔剑地雷",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Claymore.png"
+      },
+      {
+        "id": "equipment-attack-impact-emp-grenade",
+        "name": "Impact EMP Grenade",
+        "nameZh": "EMP冲击手雷",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Impact%20EMP%20Grenade.png"
+      },
+      {
+        "id": "equipment-attack-frag-grenade",
+        "name": "Frag Grenade",
+        "nameZh": "破片手雷",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Frag%20Grenade.png"
+      },
+      {
+        "id": "equipment-attack-hard-breach-charge",
+        "name": "Hard Breach Charge",
+        "nameZh": "硬突破炸药",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Hard%20Breach%20Charge.png"
+      },
+      {
+        "id": "equipment-attack-smoke-grenade",
+        "name": "Smoke Grenade",
+        "nameZh": "烟雾弹",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Smoke%20Grenade.png"
+      },
+      {
+        "id": "equipment-attack-stun-grenade",
+        "name": "Stun Grenade",
+        "nameZh": "闪光弹",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Stun%20Grenade.png"
+      },
+      {
+        "id": "operator-sledge",
+        "name": "Sledge",
+        "nameZh": "大锤",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-sledge",
+        "iconPath": "/img/strats/avatars/Sledge.png"
+      },
+      {
+        "id": "ability-sledge-breaching-hammer",
+        "name": "Breaching Hammer",
+        "nameZh": "Breaching Hammer",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-sledge",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Breaching%20Hammer.png"
+      },
+      {
+        "id": "operator-thatcher",
+        "name": "Thatcher",
+        "nameZh": "撒切尔",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-thatcher",
+        "iconPath": "/img/strats/avatars/Thatcher.png"
+      },
+      {
+        "id": "ability-thatcher-e-g-s-disruptor",
+        "name": "E.G.S. Disruptor",
+        "nameZh": "E.G.S. Disruptor",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-thatcher",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/E.G.S.%20Disruptor.png"
+      },
+      {
+        "id": "operator-ash",
+        "name": "Ash",
+        "nameZh": "艾什",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-ash",
+        "iconPath": "/img/strats/avatars/Ash.png"
+      },
+      {
+        "id": "ability-ash-breaching-round",
+        "name": "Breaching round",
+        "nameZh": "Breaching round",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-ash",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Breaching%20round.png"
+      },
+      {
+        "id": "operator-thermite",
+        "name": "Thermite",
+        "nameZh": "热切",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-thermite",
+        "iconPath": "/img/strats/avatars/Thermite.png"
+      },
+      {
+        "id": "ability-thermite-exothermic-charge",
+        "name": "Exothermic Charge",
+        "nameZh": "Exothermic Charge",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-thermite",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Exothermic%20Charge.png"
+      },
+      {
+        "id": "operator-twitch",
+        "name": "Twitch",
+        "nameZh": "电车",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-twitch",
+        "iconPath": "/img/strats/avatars/Twitch.png"
+      },
+      {
+        "id": "ability-twitch-shock-drone",
+        "name": "Shock Drone",
+        "nameZh": "Shock Drone",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-twitch",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Shock%20Drone.png"
+      },
+      {
+        "id": "operator-montagne",
+        "name": "Montagne",
+        "nameZh": "大盾",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-montagne",
+        "iconPath": "/img/strats/avatars/Montagne.png"
+      },
+      {
+        "id": "ability-montagne-le-roc-shield",
+        "name": "Le Roc Shield",
+        "nameZh": "Le Roc Shield",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-montagne",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Le%20Roc%20Shield.png"
+      },
+      {
+        "id": "ability-montagne-undeployed-shield",
+        "name": "Undeployed Shield",
+        "nameZh": "Undeployed Shield",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-montagne",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Undeployed%20Shield.png"
+      },
+      {
+        "id": "ability-montagne-deployed-shield",
+        "name": "Deployed Shield",
+        "nameZh": "Deployed Shield",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-montagne",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Deployed%20Shield.png"
+      },
+      {
+        "id": "operator-glaz",
+        "name": "Glaz",
+        "nameZh": "格拉兹",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-glaz",
+        "iconPath": "/img/strats/avatars/Glaz.png"
+      },
+      {
+        "id": "ability-glaz-flip-sight",
+        "name": "Flip Sight",
+        "nameZh": "Flip Sight",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-glaz",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Flip%20Sight.png"
+      },
+      {
+        "id": "operator-fuze",
+        "name": "Fuze",
+        "nameZh": "咚咚咚",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-fuze",
+        "iconPath": "/img/strats/avatars/Fuze.png"
+      },
+      {
+        "id": "ability-fuze-cluster-charge",
+        "name": "Cluster Charge",
+        "nameZh": "Cluster Charge",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-fuze",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Cluster%20Charge.png"
+      },
+      {
+        "id": "operator-blitz",
+        "name": "Blitz",
+        "nameZh": "闪盾",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-blitz",
+        "iconPath": "/img/strats/avatars/Blitz.png"
+      },
+      {
+        "id": "ability-blitz-g-52-tactical-shield",
+        "name": "G-52 Tactical Shield",
+        "nameZh": "G-52 Tactical Shield",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-blitz",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/G-52%20Tactical%20Shield.png"
+      },
+      {
+        "id": "operator-iq",
+        "name": "IQ",
+        "nameZh": "智商",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-iq",
+        "iconPath": "/img/strats/avatars/IQ.png"
+      },
+      {
+        "id": "ability-iq-electronics-detector",
+        "name": "Electronics Detector",
+        "nameZh": "Electronics Detector",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-iq",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Electronics%20Detector.png"
+      },
+      {
+        "id": "operator-buck",
+        "name": "Buck",
+        "nameZh": "巴克",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-buck",
+        "iconPath": "/img/strats/avatars/Buck.png"
+      },
+      {
+        "id": "ability-buck-skeleton-key",
+        "name": "Skeleton Key",
+        "nameZh": "Skeleton Key",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-buck",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Skeleton%20Key.png"
+      },
+      {
+        "id": "operator-blackbeard",
+        "name": "Blackbeard",
+        "nameZh": "黑胡子",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-blackbeard",
+        "iconPath": "/img/strats/avatars/Blackbeard.png"
+      },
+      {
+        "id": "ability-blackbeard-h-u-l-l-adaptable-shield",
+        "name": "H.U.L.L. Adaptable Shield",
+        "nameZh": "H.U.L.L. Adaptable Shield",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-blackbeard",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/H.U.L.L.%20Adaptable%20Shield.png"
+      },
+      {
+        "id": "operator-capitao",
+        "name": "Capitão",
+        "nameZh": "巴西队长",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-capitao",
+        "iconPath": "/img/strats/avatars/Capit%C3%A3o.png"
+      },
+      {
+        "id": "ability-capitao-tactical-crossbow",
+        "name": "Tactical Crossbow",
+        "nameZh": "Tactical Crossbow",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-capitao",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Tactical%20Crossbow.png"
+      },
+      {
+        "id": "ability-capitao-asphyxiating-bolts",
+        "name": "Asphyxiating Bolts",
+        "nameZh": "Asphyxiating Bolts",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-capitao",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Asphyxiating%20Bolts.png"
+      },
+      {
+        "id": "ability-capitao-micro-smoke-grenades",
+        "name": "Micro Smoke Grenades",
+        "nameZh": "Micro Smoke Grenades",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-capitao",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Micro%20Smoke%20Grenades.png"
+      },
+      {
+        "id": "operator-hibana",
+        "name": "Hibana",
+        "nameZh": "火花",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-hibana",
+        "iconPath": "/img/strats/avatars/Hibana.png"
+      },
+      {
+        "id": "ability-hibana-x-kairos",
+        "name": "X-Kairos",
+        "nameZh": "X-Kairos",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-hibana",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/X-Kairos.png"
+      },
+      {
+        "id": "ability-hibana-x-kairos-x-2",
+        "name": "X-Kairos x 2",
+        "nameZh": "X-Kairos x 2",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-hibana",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/X-Kairos%20x%202.png"
+      },
+      {
+        "id": "ability-hibana-x-kairos-x-4",
+        "name": "X-Kairos x 4",
+        "nameZh": "X-Kairos x 4",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-hibana",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/X-Kairos%20x%204.png"
+      },
+      {
+        "id": "ability-hibana-x-kairos-x-6",
+        "name": "X-Kairos x 6",
+        "nameZh": "X-Kairos x 6",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-hibana",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/X-Kairos%20x%206.png"
+      },
+      {
+        "id": "operator-jackal",
+        "name": "Jackal",
+        "nameZh": "豺狼",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-jackal",
+        "iconPath": "/img/strats/avatars/Jackal.png"
+      },
+      {
+        "id": "ability-jackal-eyenox-model-iii",
+        "name": "Eyenox Model III",
+        "nameZh": "Eyenox Model III",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-jackal",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Eyenox%20Model%20III.png"
+      },
+      {
+        "id": "operator-ying",
+        "name": "Ying",
+        "nameZh": "莹",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-ying",
+        "iconPath": "/img/strats/avatars/Ying.png"
+      },
+      {
+        "id": "ability-ying-candela",
+        "name": "Candela",
+        "nameZh": "Candela",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-ying",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Candela.png"
+      },
+      {
+        "id": "operator-zofia",
+        "name": "Zofia",
+        "nameZh": "索菲亚",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-zofia",
+        "iconPath": "/img/strats/avatars/Zofia.png"
+      },
+      {
+        "id": "ability-zofia-ks79-lifeline",
+        "name": "KS79 Lifeline",
+        "nameZh": "KS79 Lifeline",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-zofia",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/KS79%20Lifeline.png"
+      },
+      {
+        "id": "ability-zofia-impact-grenade",
+        "name": "Impact Grenade",
+        "nameZh": "冲击手雷",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-zofia",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Impact%20Grenade.png"
+      },
+      {
+        "id": "ability-zofia-concusion-grenade",
+        "name": "Concusion Grenade",
+        "nameZh": "Concusion Grenade",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-zofia",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Concusion%20Grenade.png"
+      },
+      {
+        "id": "operator-dokkaebi",
+        "name": "Dokkaebi",
+        "nameZh": "多凯比",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-dokkaebi",
+        "iconPath": "/img/strats/avatars/Dokkaebi.png"
+      },
+      {
+        "id": "ability-dokkaebi-jegeo-payload",
+        "name": "Jegeo Payload",
+        "nameZh": "Jegeo Payload",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-dokkaebi",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Jegeo%20Payload.png"
+      },
+      {
+        "id": "operator-lion",
+        "name": "Lion",
+        "nameZh": "狮子",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-lion",
+        "iconPath": "/img/strats/avatars/Lion.png"
+      },
+      {
+        "id": "ability-lion-ee-one-d",
+        "name": "EE-ONE-D",
+        "nameZh": "EE-ONE-D",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-lion",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/EE-ONE-D.png"
+      },
+      {
+        "id": "operator-finka",
+        "name": "Finka",
+        "nameZh": "芬卡",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-finka",
+        "iconPath": "/img/strats/avatars/Finka.png"
+      },
+      {
+        "id": "ability-finka-adrenal-surge",
+        "name": "Adrenal Surge",
+        "nameZh": "Adrenal Surge",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-finka",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Adrenal%20Surge.png"
+      },
+      {
+        "id": "operator-maverick",
+        "name": "Maverick",
+        "nameZh": "小马",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-maverick",
+        "iconPath": "/img/strats/avatars/Maverick.png"
+      },
+      {
+        "id": "ability-maverick-breaching-torch",
+        "name": "Breaching Torch",
+        "nameZh": "Breaching Torch",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-maverick",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Breaching%20Torch.png"
+      },
+      {
+        "id": "operator-nomad",
+        "name": "Nomad",
+        "nameZh": "游牧",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-nomad",
+        "iconPath": "/img/strats/avatars/Nomad.png"
+      },
+      {
+        "id": "ability-nomad-airjab-launcher",
+        "name": "Airjab Launcher",
+        "nameZh": "Airjab Launcher",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-nomad",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Airjab%20Launcher.png"
+      },
+      {
+        "id": "operator-gridlock",
+        "name": "Gridlock",
+        "nameZh": "网格",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-gridlock",
+        "iconPath": "/img/strats/avatars/Gridlock.png"
+      },
+      {
+        "id": "ability-gridlock-trax-stingers",
+        "name": "Trax Stingers",
+        "nameZh": "Trax Stingers",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-gridlock",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Trax%20Stingers.png"
+      },
+      {
+        "id": "operator-nokk",
+        "name": "Nøkk",
+        "nameZh": "诺克",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-nokk",
+        "iconPath": "/img/strats/avatars/N%C3%B8kk.png"
+      },
+      {
+        "id": "ability-nokk-hel-presence-reduction",
+        "name": "HEL Presence Reduction",
+        "nameZh": "HEL Presence Reduction",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-nokk",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/HEL%20Presence%20Reduction.png"
+      },
+      {
+        "id": "operator-amaru",
+        "name": "Amaru",
+        "nameZh": "阿玛鲁",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-amaru",
+        "iconPath": "/img/strats/avatars/Amaru.png"
+      },
+      {
+        "id": "ability-amaru-garra-hook",
+        "name": "Garra Hook",
+        "nameZh": "Garra Hook",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-amaru",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Garra%20Hook.png"
+      },
+      {
+        "id": "operator-kali",
+        "name": "Kali",
+        "nameZh": "咖喱",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-kali",
+        "iconPath": "/img/strats/avatars/Kali.png"
+      },
+      {
+        "id": "ability-kali-lv-explosive-lance",
+        "name": "LV Explosive Lance",
+        "nameZh": "LV Explosive Lance",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-kali",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/LV%20Explosive%20Lance.png"
+      },
+      {
+        "id": "operator-iana",
+        "name": "Iana",
+        "nameZh": "双子星",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-iana",
+        "iconPath": "/img/strats/avatars/Iana.png"
+      },
+      {
+        "id": "ability-iana-genmini-replicator",
+        "name": "Genmini Replicator",
+        "nameZh": "Genmini Replicator",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-iana",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Genmini%20Replicator.png"
+      },
+      {
+        "id": "operator-ace",
+        "name": "Ace",
+        "nameZh": "艾斯",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-ace",
+        "iconPath": "/img/strats/avatars/Ace.png"
+      },
+      {
+        "id": "ability-ace-s-e-l-m-a-aqua-breacher",
+        "name": "S.E.L.M.A. Aqua Breacher",
+        "nameZh": "S.E.L.M.A. Aqua Breacher",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-ace",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/S.E.L.M.A.%20Aqua%20Breacher.png"
+      },
+      {
+        "id": "operator-zero",
+        "name": "Zero",
+        "nameZh": "零",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-zero",
+        "iconPath": "/img/strats/avatars/Zero.png"
+      },
+      {
+        "id": "ability-zero-argus-launcher",
+        "name": "Argus Launcher",
+        "nameZh": "Argus Launcher",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-zero",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Argus%20Launcher.png"
+      },
+      {
+        "id": "operator-flores",
+        "name": "Flores",
+        "nameZh": "花车",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-flores",
+        "iconPath": "/img/strats/avatars/Flores.png"
+      },
+      {
+        "id": "ability-flores-rec-ratero-charge",
+        "name": "REC-Ratero Charge",
+        "nameZh": "REC-Ratero Charge",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-flores",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/REC-Ratero%20Charge.png"
+      },
+      {
+        "id": "operator-osa",
+        "name": "Osa",
+        "nameZh": "奥莎",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-osa",
+        "iconPath": "/img/strats/avatars/Osa.png"
+      },
+      {
+        "id": "ability-osa-talon-8-shield",
+        "name": "TALON-8 Shield",
+        "nameZh": "TALON-8 Shield",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-osa",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/TALON-8%20Shield.png"
+      },
+      {
+        "id": "operator-sens",
+        "name": "Sens",
+        "nameZh": "仙踪",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-sens",
+        "iconPath": "/img/strats/avatars/Sens.png"
+      },
+      {
+        "id": "ability-sens-r-o-u-projector-system",
+        "name": "R.O.U. Projector System",
+        "nameZh": "R.O.U. Projector System",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-sens",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/R.O.U.%20Projector%20System.png"
+      },
+      {
+        "id": "operator-grim",
+        "name": "Grim",
+        "nameZh": "格里姆",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-grim",
+        "iconPath": "/img/strats/avatars/Grim.png"
+      },
+      {
+        "id": "ability-grim-kawan-hive-launcher",
+        "name": "Kawan Hive Launcher",
+        "nameZh": "Kawan Hive Launcher",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-grim",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Kawan%20Hive%20Launcher.png"
+      },
+      {
+        "id": "ability-grim-sticky-canister",
+        "name": "Sticky Canister",
+        "nameZh": "Sticky Canister",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-grim",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Sticky%20Canister.png"
+      },
+      {
+        "id": "ability-grim-bouncing-canister",
+        "name": "Bouncing Canister",
+        "nameZh": "Bouncing Canister",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-grim",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Bouncing%20Canister.png"
+      },
+      {
+        "id": "operator-brava",
+        "name": "Brava",
+        "nameZh": "布拉瓦",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-brava",
+        "iconPath": "/img/strats/avatars/Brava.png"
+      },
+      {
+        "id": "ability-brava-kludge-drone",
+        "name": "Kludge Drone",
+        "nameZh": "Kludge Drone",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-brava",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Kludge%20Drone.png"
+      },
+      {
+        "id": "operator-ram",
+        "name": "Ram",
+        "nameZh": "公羊",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-ram",
+        "iconPath": "/img/strats/avatars/Ram.png"
+      },
+      {
+        "id": "ability-ram-bu-gi-auto-breacher",
+        "name": "BU-GI Auto-Breacher",
+        "nameZh": "BU-GI Auto-Breacher",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-ram",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/BU-GI%20Auto-Breacher.png"
+      },
+      {
+        "id": "operator-deimos",
+        "name": "Deimos",
+        "nameZh": "戴莫斯",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-deimos",
+        "iconPath": "/img/strats/avatars/Deimos.png"
+      },
+      {
+        "id": "ability-deimos-deathmark",
+        "name": "DeathMARK",
+        "nameZh": "DeathMARK",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-deimos",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/DeathMARK.png"
+      },
+      {
+        "id": "operator-rauora",
+        "name": "Rauora",
+        "nameZh": "劳拉",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-rauora",
+        "iconPath": "/img/strats/avatars/Rauora.png"
+      },
+      {
+        "id": "ability-rauora-d-o-m-panel-launcher",
+        "name": "D.O.M. Panel Launcher",
+        "nameZh": "D.O.M. Panel Launcher",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-rauora",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/D.O.M.%20Panel%20Launcher.png"
+      },
+      {
+        "id": "operator-solid-snake",
+        "name": "Solid Snake",
+        "nameZh": "固蛇",
+        "side": "attack",
+        "kind": "operator",
+        "operatorId": "op-solid-snake",
+        "iconPath": "/img/strats/avatars/Solid%20Snake.png"
+      },
+      {
+        "id": "ability-solid-snake-soliton-radar-mk-iii",
+        "name": "Soliton Radar MK III",
+        "nameZh": "Soliton Radar MK III",
+        "side": "attack",
+        "kind": "ability",
+        "operatorId": "op-solid-snake",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Soliton%20Radar%20MK%20III.png"
+      },
+      {
+        "id": "operator-sentry",
+        "name": "Sentry",
+        "nameZh": "哨兵",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-sentry",
+        "iconPath": "/img/strats/avatars/Sentry.png"
+      },
+      {
+        "id": "equipment-defense-barbed-wire",
+        "name": "Barbed Wire",
+        "nameZh": "铁丝网",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Barbed%20Wire.png"
+      },
+      {
+        "id": "equipment-defense-bulletproof-camera",
+        "name": "Bulletproof Camera",
+        "nameZh": "防弹摄像头",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Bulletproof%20Camera.png"
+      },
+      {
+        "id": "equipment-defense-deployable-shield",
+        "name": "Deployable Shield",
+        "nameZh": "机动护盾",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Deployable%20Shield.png"
+      },
+      {
+        "id": "equipment-defense-observation-blocker",
+        "name": "Observation Blocker",
+        "nameZh": "观测阻挡器",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Observation%20Blocker.png"
+      },
+      {
+        "id": "equipment-defense-impact-grenade",
+        "name": "Impact Grenade",
+        "nameZh": "冲击手雷",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Impact%20Grenade.png"
+      },
+      {
+        "id": "equipment-defense-nitro-cell",
+        "name": "Nitro Cell",
+        "nameZh": "C4炸药",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Nitro%20Cell.png"
+      },
+      {
+        "id": "equipment-defense-proximity-alarm",
+        "name": "Proximity Alarm",
+        "nameZh": "区域警报器",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/equipments/Proximity%20Alarm.png"
+      },
+      {
+        "id": "operator-smoke",
+        "name": "Smoke",
+        "nameZh": "烟男",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-smoke",
+        "iconPath": "/img/strats/avatars/Smoke.png"
+      },
+      {
+        "id": "ability-smoke-remote-gas-grenade",
+        "name": "Remote Gas Grenade",
+        "nameZh": "Remote Gas Grenade",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-smoke",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Remote%20Gas%20Grenade.png"
+      },
+      {
+        "id": "operator-mute",
+        "name": "Mute",
+        "nameZh": "干扰",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-mute",
+        "iconPath": "/img/strats/avatars/Mute.png"
+      },
+      {
+        "id": "ability-mute-signal-disruptor",
+        "name": "Signal Disruptor",
+        "nameZh": "Signal Disruptor",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-mute",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Signal%20Disruptor.png"
+      },
+      {
+        "id": "operator-castle",
+        "name": "Castle",
+        "nameZh": "城堡",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-castle",
+        "iconPath": "/img/strats/avatars/Castle.png"
+      },
+      {
+        "id": "ability-castle-armor-panel",
+        "name": "Armor Panel",
+        "nameZh": "Armor Panel",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-castle",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Armor%20Panel.png"
+      },
+      {
+        "id": "operator-pulse",
+        "name": "Pulse",
+        "nameZh": "心跳",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-pulse",
+        "iconPath": "/img/strats/avatars/Pulse.png"
+      },
+      {
+        "id": "ability-pulse-cardiac-sensor",
+        "name": "Cardiac Sensor",
+        "nameZh": "Cardiac Sensor",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-pulse",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Cardiac%20Sensor.png"
+      },
+      {
+        "id": "operator-doc",
+        "name": "Doc",
+        "nameZh": "医生",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-doc",
+        "iconPath": "/img/strats/avatars/Doc.png"
+      },
+      {
+        "id": "ability-doc-stim-pistol",
+        "name": "Stim Pistol",
+        "nameZh": "Stim Pistol",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-doc",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Stim%20Pistol.png"
+      },
+      {
+        "id": "operator-rook",
+        "name": "Rook",
+        "nameZh": "护甲",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-rook",
+        "iconPath": "/img/strats/avatars/Rook.png"
+      },
+      {
+        "id": "ability-rook-armor-pack",
+        "name": "Armor Pack",
+        "nameZh": "Armor Pack",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-rook",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Armor%20Pack.png"
+      },
+      {
+        "id": "operator-kapkan",
+        "name": "Kapkan",
+        "nameZh": "诡雷",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-kapkan",
+        "iconPath": "/img/strats/avatars/Kapkan.png"
+      },
+      {
+        "id": "ability-kapkan-entry-denial-device",
+        "name": "Entry Denial Device",
+        "nameZh": "Entry Denial Device",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-kapkan",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Entry%20Denial%20Device.png"
+      },
+      {
+        "id": "operator-tachanka",
+        "name": "Tachanka",
+        "nameZh": "机枪哥",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-tachanka",
+        "iconPath": "/img/strats/avatars/Tachanka.png"
+      },
+      {
+        "id": "ability-tachanka-shumikha-launcher",
+        "name": "Shumikha Launcher",
+        "nameZh": "Shumikha Launcher",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-tachanka",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Shumikha%20Launcher.png"
+      },
+      {
+        "id": "operator-jager",
+        "name": "Jäger",
+        "nameZh": "耶格",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-jager",
+        "iconPath": "/img/strats/avatars/J%C3%A4ger.png"
+      },
+      {
+        "id": "ability-jager-active-defense",
+        "name": "Active Defense",
+        "nameZh": "Active Defense",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-jager",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Active%20Defense.png"
+      },
+      {
+        "id": "operator-bandit",
+        "name": "Bandit",
+        "nameZh": "电箱",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-bandit",
+        "iconPath": "/img/strats/avatars/Bandit.png"
+      },
+      {
+        "id": "ability-bandit-shock-wire",
+        "name": "Shock Wire",
+        "nameZh": "Shock Wire",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-bandit",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Shock%20Wire.png"
+      },
+      {
+        "id": "operator-frost",
+        "name": "Frost",
+        "nameZh": "夹子",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-frost",
+        "iconPath": "/img/strats/avatars/Frost.png"
+      },
+      {
+        "id": "ability-frost-welcome-mat",
+        "name": "Welcome Mat",
+        "nameZh": "Welcome Mat",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-frost",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Welcome%20Mat.png"
+      },
+      {
+        "id": "operator-valkyrie",
+        "name": "Valkyrie",
+        "nameZh": "黑眼",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-valkyrie",
+        "iconPath": "/img/strats/avatars/Valkyrie.png"
+      },
+      {
+        "id": "ability-valkyrie-black-eye",
+        "name": "Black Eye",
+        "nameZh": "Black Eye",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-valkyrie",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Black%20Eye.png"
+      },
+      {
+        "id": "operator-caveira",
+        "name": "Caveira",
+        "nameZh": "女鬼",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-caveira",
+        "iconPath": "/img/strats/avatars/Caveira.png"
+      },
+      {
+        "id": "ability-caveira-silent-step",
+        "name": "Silent Step",
+        "nameZh": "Silent Step",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-caveira",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Silent%20Step.png"
+      },
+      {
+        "id": "operator-echo",
+        "name": "Echo",
+        "nameZh": "回声",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-echo",
+        "iconPath": "/img/strats/avatars/Echo.png"
+      },
+      {
+        "id": "ability-echo-yokai",
+        "name": "Yokai",
+        "nameZh": "Yokai",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-echo",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Yokai.png"
+      },
+      {
+        "id": "operator-mira",
+        "name": "Mira",
+        "nameZh": "米拉",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-mira",
+        "iconPath": "/img/strats/avatars/Mira.png"
+      },
+      {
+        "id": "ability-mira-black-mirror",
+        "name": "Black Mirror",
+        "nameZh": "Black Mirror",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-mira",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Black%20Mirror.png"
+      },
+      {
+        "id": "operator-lesion",
+        "name": "Lesion",
+        "nameZh": "刘醒",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-lesion",
+        "iconPath": "/img/strats/avatars/Lesion.png"
+      },
+      {
+        "id": "ability-lesion-gu",
+        "name": "Gu",
+        "nameZh": "Gu",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-lesion",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Gu.png"
+      },
+      {
+        "id": "operator-ela",
+        "name": "Ela",
+        "nameZh": "埃拉",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-ela",
+        "iconPath": "/img/strats/avatars/Ela.png"
+      },
+      {
+        "id": "ability-ela-grzmot-mine",
+        "name": "Grzmot Mine",
+        "nameZh": "Grzmot Mine",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-ela",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Grzmot%20Mine.png"
+      },
+      {
+        "id": "operator-vigil",
+        "name": "Vigil",
+        "nameZh": "男鬼",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-vigil",
+        "iconPath": "/img/strats/avatars/Vigil.png"
+      },
+      {
+        "id": "ability-vigil-erc-7",
+        "name": "ERC-7",
+        "nameZh": "ERC-7",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-vigil",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/ERC-7.png"
+      },
+      {
+        "id": "operator-maestro",
+        "name": "Maestro",
+        "nameZh": "邪眼",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-maestro",
+        "iconPath": "/img/strats/avatars/Maestro.png"
+      },
+      {
+        "id": "ability-maestro-evil-eye",
+        "name": "Evil Eye",
+        "nameZh": "Evil Eye",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-maestro",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Evil%20Eye.png"
+      },
+      {
+        "id": "operator-alibi",
+        "name": "Alibi",
+        "nameZh": "棱镜",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-alibi",
+        "iconPath": "/img/strats/avatars/Alibi.png"
+      },
+      {
+        "id": "ability-alibi-prisma",
+        "name": "Prisma",
+        "nameZh": "Prisma",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-alibi",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Prisma.png"
+      },
+      {
+        "id": "operator-clash",
+        "name": "Clash",
+        "nameZh": "电盾",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-clash",
+        "iconPath": "/img/strats/avatars/Clash.png"
+      },
+      {
+        "id": "ability-clash-cce-shield-mk2",
+        "name": "CCE Shield MK2",
+        "nameZh": "CCE Shield MK2",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-clash",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/CCE%20Shield%20MK2.png"
+      },
+      {
+        "id": "operator-kaid",
+        "name": "Kaid",
+        "nameZh": "电爪",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-kaid",
+        "iconPath": "/img/strats/avatars/Kaid.png"
+      },
+      {
+        "id": "ability-kaid-rtila-electroclaw",
+        "name": "Rtila Electroclaw",
+        "nameZh": "Rtila Electroclaw",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-kaid",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Rtila%20Electroclaw.png"
+      },
+      {
+        "id": "operator-mozzie",
+        "name": "Mozzie",
+        "nameZh": "捕虫",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-mozzie",
+        "iconPath": "/img/strats/avatars/Mozzie.png"
+      },
+      {
+        "id": "ability-mozzie-pest-launcher",
+        "name": "Pest Launcher",
+        "nameZh": "Pest Launcher",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-mozzie",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Pest%20Launcher.png"
+      },
+      {
+        "id": "operator-warden",
+        "name": "Warden",
+        "nameZh": "眼镜",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-warden",
+        "iconPath": "/img/strats/avatars/Warden.png"
+      },
+      {
+        "id": "ability-warden-glance-smart-glaces",
+        "name": "Glance Smart Glaces",
+        "nameZh": "Glance Smart Glaces",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-warden",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Glance%20Smart%20Glaces.png"
+      },
+      {
+        "id": "operator-goyo",
+        "name": "Goyo",
+        "nameZh": "火山",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-goyo",
+        "iconPath": "/img/strats/avatars/Goyo.png"
+      },
+      {
+        "id": "ability-goyo-volcan-shield",
+        "name": "Volcan Shield",
+        "nameZh": "Volcan Shield",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-goyo",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Volcan%20Shield.png"
+      },
+      {
+        "id": "operator-wamai",
+        "name": "Wamai",
+        "nameZh": "磁吸",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-wamai",
+        "iconPath": "/img/strats/avatars/Wamai.png"
+      },
+      {
+        "id": "ability-wamai-mag-net-system",
+        "name": "MAG-NET System",
+        "nameZh": "MAG-NET System",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-wamai",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/MAG-NET%20System.png"
+      },
+      {
+        "id": "operator-oryx",
+        "name": "Oryx",
+        "nameZh": "兽人",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-oryx",
+        "iconPath": "/img/strats/avatars/Oryx.png"
+      },
+      {
+        "id": "ability-oryx-remah-dash",
+        "name": "Remah Dash",
+        "nameZh": "Remah Dash",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-oryx",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Remah%20Dash.png"
+      },
+      {
+        "id": "operator-melusi",
+        "name": "Melusi",
+        "nameZh": "女妖",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-melusi",
+        "iconPath": "/img/strats/avatars/Melusi.png"
+      },
+      {
+        "id": "ability-melusi-banshee-sonic-defense",
+        "name": "Banshee Sonic Defense",
+        "nameZh": "Banshee Sonic Defense",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-melusi",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Banshee%20Sonic%20Defense.png"
+      },
+      {
+        "id": "operator-aruni",
+        "name": "Aruni",
+        "nameZh": "激光门",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-aruni",
+        "iconPath": "/img/strats/avatars/Aruni.png"
+      },
+      {
+        "id": "ability-aruni-surya-gate",
+        "name": "Surya Gate",
+        "nameZh": "Surya Gate",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-aruni",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Surya%20Gate.png"
+      },
+      {
+        "id": "operator-thunderbird",
+        "name": "Thunderbird",
+        "nameZh": "雷鸟",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-thunderbird",
+        "iconPath": "/img/strats/avatars/Thunderbird.png"
+      },
+      {
+        "id": "ability-thunderbird-kona-station",
+        "name": "Kona Station",
+        "nameZh": "Kona Station",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-thunderbird",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Kona%20Station.png"
+      },
+      {
+        "id": "operator-thorn",
+        "name": "Thorn",
+        "nameZh": "荆棘",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-thorn",
+        "iconPath": "/img/strats/avatars/Thorn.png"
+      },
+      {
+        "id": "ability-thorn-razorbloom-shell",
+        "name": "Razorbloom Shell",
+        "nameZh": "Razorbloom Shell",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-thorn",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Razorbloom%20Shell.png"
+      },
+      {
+        "id": "operator-azami",
+        "name": "Azami",
+        "nameZh": "阿萨米",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-azami",
+        "iconPath": "/img/strats/avatars/Azami.png"
+      },
+      {
+        "id": "ability-azami-kiba-barrier",
+        "name": "Kiba Barrier",
+        "nameZh": "Kiba Barrier",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-azami",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Kiba%20Barrier.png"
+      },
+      {
+        "id": "operator-solis",
+        "name": "Solis",
+        "nameZh": "索利斯",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-solis",
+        "iconPath": "/img/strats/avatars/Solis.png"
+      },
+      {
+        "id": "ability-solis-spec-io-electro-sensor",
+        "name": "SPEC-IO Electro-Sensor",
+        "nameZh": "SPEC-IO Electro-Sensor",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-solis",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/SPEC-IO%20Electro-Sensor.png"
+      },
+      {
+        "id": "operator-fenrir",
+        "name": "Fenrir",
+        "nameZh": "芬里尔",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-fenrir",
+        "iconPath": "/img/strats/avatars/Fenrir.png"
+      },
+      {
+        "id": "ability-fenrir-f-natt-dread-mine",
+        "name": "F-NATT Dread Mine",
+        "nameZh": "F-NATT Dread Mine",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-fenrir",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/F-NATT%20Dread%20Mine.png"
+      },
+      {
+        "id": "operator-tubarao",
+        "name": "Tubarão",
+        "nameZh": "图巴朗",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-tubarao",
+        "iconPath": "/img/strats/avatars/Tubar%C3%A3o.png"
+      },
+      {
+        "id": "ability-tubarao-zoto-canister",
+        "name": "ZOTO Canister",
+        "nameZh": "ZOTO Canister",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-tubarao",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/ZOTO%20Canister.png"
+      },
+      {
+        "id": "operator-skopos",
+        "name": "Skopós",
+        "nameZh": "斯科波斯",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-skopos",
+        "iconPath": "/img/strats/avatars/Skop%C3%B3s.png"
+      },
+      {
+        "id": "ability-skopos-robots",
+        "name": "Robots",
+        "nameZh": "Robots",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-skopos",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/Robots.png"
+      },
+      {
+        "id": "ability-skopos-colossus",
+        "name": "Colossus",
+        "nameZh": "Colossus",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-skopos",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Colossus.png"
+      },
+      {
+        "id": "ability-skopos-talos",
+        "name": "Talos",
+        "nameZh": "Talos",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-skopos",
+        "subAbility": true,
+        "iconPath": "/img/strats/subAbilities/Talos.png"
+      },
+      {
+        "id": "operator-denari",
+        "name": "Denari",
+        "nameZh": "代纳里",
+        "side": "defense",
+        "kind": "operator",
+        "operatorId": "op-denari",
+        "iconPath": "/img/strats/avatars/Denari.png"
+      },
+      {
+        "id": "ability-denari-t-r-i-p-connector",
+        "name": "T.R.I.P. Connector",
+        "nameZh": "T.R.I.P. Connector",
+        "side": "defense",
+        "kind": "ability",
+        "operatorId": "op-denari",
+        "subAbility": false,
+        "iconPath": "/img/strats/abilities/T.R.I.P.%20Connector.png"
+      },
+      {
+        "id": "equipment-attack-drone",
+        "name": "Drone",
+        "nameZh": "侦察小车",
+        "side": "attack",
+        "kind": "equipment",
+        "iconPath": "/img/strats/interactions/Drone.png"
+      },
+      {
+        "id": "equipment-defense-camera",
+        "name": "Watch Camera",
+        "nameZh": "监控摄像头",
+        "side": "defense",
+        "kind": "equipment",
+        "iconPath": "/img/strats/interactions/Watch%20Camera.png"
+      },
+      {
+        "id": "structure-reinforce",
+        "name": "Reinforce",
+        "nameZh": "加固铁墙",
+        "side": "defense",
+        "kind": "structure",
+        "structure": "reinforce",
+        "iconPath": "/img/strats/environment/Reinforce.png"
+      },
+      {
+        "id": "structure-barricade",
+        "name": "Barricade",
+        "nameZh": "门窗木板",
+        "side": "defense",
+        "kind": "structure",
+        "structure": "barricade",
+        "iconPath": "/img/strats/environment/Barricade.png"
+      }
+    ]
+  }
+}

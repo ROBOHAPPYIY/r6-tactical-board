@@ -1,0 +1,17 @@
+/* Lives inside the existing help sheet; adds no overlay to the map. */
+#task-guide-open { min-height:44px; }
+.task-guide { margin:0 0 16px; padding:14px; border:1px solid #526477; border-radius:8px; background:#1b2733; color:#f3f6fa; }
+.task-guide[hidden] { display:none; }
+.task-guide-heading,.task-guide-navigation { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.task-guide-heading > span { color:#d3e3f3; font-size:14px; }
+.task-guide h2 { margin:8px 0; font-size:1.2em; line-height:1.4; }
+.task-guide p { margin:8px 0; line-height:1.6; overflow-wrap:anywhere; }
+.task-guide button { min-height:44px; padding:8px 12px; border:1px solid #6f849a; border-radius:6px; background:#253749; color:#fff; font:inherit; cursor:pointer; }
+.task-guide button:disabled { opacity:.5; cursor:default; }
+.task-guide button:focus-visible { outline:3px solid #e3cf82; outline-offset:2px; }
+.task-guide h2:focus { outline:none; }
+.task-guide .primary-button { width:100%; margin:4px 0 12px; background:#8c2935; border-color:#d98189; }
+.task-guide-navigation > span { max-width:14em; color:#cbd6e2; font-size:.85em; text-align:center; line-height:1.5; }
+#task-guide-status:empty { display:none; }
+.portrait-ui .task-guide-navigation { flex-wrap:wrap; }
+.portrait-ui .task-guide-navigation > span { order:3; max-width:none; width:100%; }
