@@ -32,6 +32,8 @@
 }
 #global-settings-dialog .settings-size-value input::-webkit-inner-spin-button{appearance:none}
 #global-settings-dialog .settings-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.software-release { color: inherit; display: inline-block; padding: 12px 0; }
+.software-release[hidden] { display: none; }
 #global-settings-dialog .settings-links{display:flex;flex-direction:column;gap:0}
 #global-settings-dialog .settings-links .update-entry{
   margin:0;min-height:48px;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:0 6px 0 2px

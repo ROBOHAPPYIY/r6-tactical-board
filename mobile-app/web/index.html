@@ -313,6 +313,8 @@
           </section>
           <div class="settings-links">
             <button class="update-entry" id="update-open" type="button"><span>资料更新</span><span id="update-badge">检查与设置</span></button>
+            <button class="update-entry" id="software-check" type="button"><span>软件更新</span><span>检查 GitHub 新版</span></button>
+            <div><p id="software-status" class="settings-note" role="status" hidden></p><a id="software-release" class="software-release" href="https://github.com/ROBOHAPPYIY/r6-tactical-board/releases/latest" hidden>打开 GitHub 发布页</a></div>
             <button class="update-entry" id="help-open" type="button" aria-haspopup="dialog" aria-controls="help-dialog"><span>操作说明</span><span>基础操作速查</span></button>
             <button class="update-entry" id="backup-entry" type="button" aria-haspopup="dialog" aria-controls="backup-dialog"><span>战术备份与恢复</span><span>可继续编辑</span></button>
           </div>
@@ -478,6 +480,7 @@
   <script src="tactical-backup.js"></script>
   <script src="backup-ui.js"></script>
   <script src="ui-layout.js"></script>
+  <script src="software-updates.js"></script>
   <script src="global-settings.js"></script>
   <script src="map-center-ui.js"></script>
   <script src="usability-ui.js"></script>

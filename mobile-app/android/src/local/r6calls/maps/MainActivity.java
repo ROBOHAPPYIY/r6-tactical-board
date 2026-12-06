@@ -249,7 +249,7 @@ public final class MainActivity extends Activity {
                     || address.startsWith("blob:https://" + HOST + "/"))) return null;
             if (!local(uri) || !"GET".equals(request.getMethod())) return message(403, "Forbidden", "Offline content only");
             String requestPath = uri.getPath();
-            if (requestPath != null && (requestPath.startsWith("/api/maps/") || requestPath.startsWith("/api/catalog/"))) {
+            if (requestPath != null && (requestPath.startsWith("/api/maps/") || requestPath.startsWith("/api/catalog/") || requestPath.equals("/api/software/latest"))) {
                 // Only the bundled application may use the update endpoints.
                 // Android can omit these headers for same-origin subresources.
                 for (Map.Entry<String, String> header : request.getRequestHeaders().entrySet()) {
@@ -257,6 +257,7 @@ public final class MainActivity extends Activity {
                             && header.getValue() != null && !header.getValue().isEmpty()
                             && !local(Uri.parse(header.getValue()))) return message(403, "Forbidden", "Local app requests only");
                 }
+                if (requestPath.equals("/api/software/latest")) return SoftwareRelease.check(MainActivity.this);
                 return requestPath.startsWith("/api/catalog/") ? catalogUpdates.handle(uri, request.isForMainFrame()) : mapUpdates.handle(uri, request.isForMainFrame());
             }
             if (requestPath == null || !requestPath.startsWith("/assets/")) return message(404, "Not Found", "Asset not found");
@@ -277,6 +278,14 @@ public final class MainActivity extends Activity {
             } catch (IOException error) { return message(404, "Not Found", "Bundled asset missing"); }
         }
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            if (request.isForMainFrame() && request.hasGesture() && entry(Uri.parse(view.getUrl() == null ? "" : view.getUrl()))
+                    && SoftwareRelease.releasePage(request.getUrl().toString())) {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE)); }
+                catch (android.content.ActivityNotFoundException unavailable) {
+                    android.widget.Toast.makeText(MainActivity.this, "请安装可打开 GitHub 的浏览器", android.widget.Toast.LENGTH_LONG).show();
+                }
+                return true;
+            }
             return request.isForMainFrame() ? !entry(request.getUrl()) : true;
         }
         @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
