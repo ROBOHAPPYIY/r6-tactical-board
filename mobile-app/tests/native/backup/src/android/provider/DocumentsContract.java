@@ -1,0 +1,5 @@
+package android.provider;import android.content.ContentResolver;import android.net.Uri;public class DocumentsContract {public static final String EXTRA_INITIAL_URI="android.provider.extra.INITIAL_URI";public static Uri buildDocumentUri(String authority,String id){return Uri.parse("content://"+authority+"/document/"+id.replace(":","%3A"));}public static boolean isTreeUri(Uri uri){return uri.toString().contains("/tree/");}
+ public static String getTreeDocumentId(Uri uri){return uri.toString().split("/tree/")[1];}
+ public static Uri buildDocumentUriUsingTree(Uri tree,String id){return Uri.parse(tree.toString()+"/document/"+id);}
+ public static Uri createDocument(ContentResolver r,Uri parent,String mime,String name){return r.insert(parent,new android.content.ContentValues());}
+ public static boolean deleteDocument(ContentResolver r,Uri u){return r.delete(u,null,null)>0;}}

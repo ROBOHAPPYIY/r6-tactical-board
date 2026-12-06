@@ -1,0 +1,1297 @@
+{
+  "pass": true,
+  "operators": 77,
+  "items": 183,
+  "byKind": {
+    "operator": 77,
+    "equipment": 16,
+    "ability": 88,
+    "structure": 2
+  },
+  "assets": 183,
+  "vectorized": 106,
+  "missing": [],
+  "sourceAssets": [
+    {
+      "path": "img/strats/avatars/Striker.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "cb4adbde10d42abaa95fb0b71fe151a264a6c1f27411c66d8381fbb84d19f466",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/equipments/Breach Charge.png",
+      "width": 32,
+      "height": 48,
+      "sha256": "7ec99ed591c98d951bdfaf397f7be5aecc5e210af6e7ce78942304c4461addbc",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Claymore.png",
+      "width": 56,
+      "height": 53,
+      "sha256": "fc97aa2a699db5f19bad6fea03e1e6bf32000a5e6b9f99301e36285e4d970416",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Impact EMP Grenade.png",
+      "width": 84,
+      "height": 84,
+      "sha256": "b9d3328b9140a7811b1ef72f947def24a3d07f435412fee301398df7c2faa403",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Frag Grenade.png",
+      "width": 42,
+      "height": 48,
+      "sha256": "57a42e49612ebc9a6128d7a9bf9880d18ea5b36c78ad60401e04b9fad59425f5",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Hard Breach Charge.png",
+      "width": 96,
+      "height": 88,
+      "sha256": "9df54ed0ab4accaa3a65bf7be49a7038e2a1b24b05ed19b0c767bb84d586ab78",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Smoke Grenade.png",
+      "width": 32,
+      "height": 48,
+      "sha256": "635c60470d521fffcc3aff6ad6dbaa16260e469036e91c25c4eab082194364db",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Stun Grenade.png",
+      "width": 28,
+      "height": 52,
+      "sha256": "d1e19f32ed651893a0abe15290999ef326622141c6e4ce513723b974fd0448f4",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Sledge.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "091dc04c619dc90fd37489295953142b33c033a8bb4326054d2b3d218d923e11",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Breaching Hammer.png",
+      "width": 68,
+      "height": 80,
+      "sha256": "5ebabd553ae621769c646e284cec9171727ad7af7ab91a94aeb3becd66749801",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Thatcher.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "dc1d9ea52c4f8b7df4d9b05d33b18dd20a495a095824cd473bf720678f35f816",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/E.G.S. Disruptor.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "f4e54e965b33d49bf478bd21309d30865a73d6545c75a5a5d1a5401f9011a64b",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Ash.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "1c3ee1c4157dc76510199838d47d709b820e79f0c049d7109af3e5c20c3fcc3d",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Breaching round.png",
+      "width": 90,
+      "height": 80,
+      "sha256": "3f632f42d72610030e704d9eb26208e5aa111b6705a05b861df6b8a6f4879999",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Thermite.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "2125924f574a22690d89108cbcd9d1bee6b50e42e5bae4564dd99d720171a460",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Exothermic Charge.png",
+      "width": 56,
+      "height": 72,
+      "sha256": "17837351fff4ce2bfe947bc15478ac214fb523554dbab6e2de8823c8fb7ef3cb",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Twitch.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "4b8465aae637a2ec84dcaf2289ba04479a44f32a23d708607609d703231cf880",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Shock Drone.png",
+      "width": 84,
+      "height": 64,
+      "sha256": "580ec855d7a4f004a97b78aca5ad0df8a45408a2cd18cd94162c0e654d84c3bd",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Montagne.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "3692962035678113e679834d12a50558a99a2b9ca163430b9bdf5888b70db987",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Le Roc Shield.png",
+      "width": 64,
+      "height": 88,
+      "sha256": "1f1ef6a2170e60ce76ce5b6dcd0579b2120c4ac3660c69cda29ed10a4d47a161",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Undeployed Shield.png",
+      "width": 56,
+      "height": 80,
+      "sha256": "dae8e9f1a234d261af79ad5ed67cc1d32dea09e1f1ac0bda899e7b5d0c204c4b",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Deployed Shield.png",
+      "width": 64,
+      "height": 88,
+      "sha256": "1f1ef6a2170e60ce76ce5b6dcd0579b2120c4ac3660c69cda29ed10a4d47a161",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Glaz.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "946b4f3d2beacf0055394e6d81a717decb03806fe03684444eaf0744ac7874cc",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Flip Sight.png",
+      "width": 88,
+      "height": 76,
+      "sha256": "5474ae9364be64d4956d9f6f6f05de5c531c0df5b9ef2a402e1def00b0249808",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Fuze.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "e6a7222a0545dc482ac64afab5a80ea3460fa36a85d24b88b393ba207d295826",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Cluster Charge.png",
+      "width": 80,
+      "height": 82,
+      "sha256": "fa11d759b1ebc4da43d090801a409d9c5c5fad56a8fccef69924f8f33caa8ee6",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Blitz.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "714a775be62f2ed068d666d2802adfd848fee4e6f60e7822e96c2659dfde09cf",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/G-52 Tactical Shield.png",
+      "width": 56,
+      "height": 80,
+      "sha256": "f411e62055846462b54b20cc81d8fbc582ba8817561844c5f858c852865a9026",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/IQ.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "59eaead5e0bb44cc8af942002db348bdddac8f9fb791eaa6e6bd1f298400b0c1",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Electronics Detector.png",
+      "width": 92,
+      "height": 68,
+      "sha256": "e88310c8b45d26812bdfee1cac16d8e1b9a915af5f2bcd85907a6b673e1362dd",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Buck.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "31b9d6bd69e1a13d1433128f3d0929209bce00187ccf47857cfcea4a303c4714",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Skeleton Key.png",
+      "width": 78,
+      "height": 68,
+      "sha256": "23618377d78af8765bfc4796d339b7d15a6cc43a2e770e93200c6413cfe7c1aa",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Blackbeard.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "80e3b46375d89c7985a1632f4f9034f343f9b4bf89453cd98634fcc5a1d97124",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/H.U.L.L. Adaptable Shield.png",
+      "width": 80,
+      "height": 66,
+      "sha256": "67680d9323442f9f3ca5a2317fd4d4fd129170eb382597fe4942683ac65b7567",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Capitão.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "8e28ee4d63aa1b54e3d874afb98533734a84533fa759a4362acba759cf379ecb",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Tactical Crossbow.png",
+      "width": 80,
+      "height": 78,
+      "sha256": "22cf96713d48dd00c7c2704c6fcd1b27104a1125320545a5c275f5784b29da07",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Asphyxiating Bolts.png",
+      "width": 72,
+      "height": 73,
+      "sha256": "bbdbd19a4a57a882c901622afffa4d5118a13ba54e980605931d12888d08c2e2",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Micro Smoke Grenades.png",
+      "width": 72,
+      "height": 72,
+      "sha256": "f27e030d8f84f164fff6a417fcb22ffe4316f5c94288530a8de9bae922c028c4",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Hibana.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "3385fb455d5227d1af9999dcad533cba491e9f0104f4bde5531dbaa462284e35",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/X-Kairos.png",
+      "width": 84,
+      "height": 84,
+      "sha256": "1cdf53e1599d08d3086137f073172c0c13a34a32ba7923607369f5ba0a4c321e",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/X-Kairos x 2.png",
+      "width": 27,
+      "height": 58,
+      "sha256": "c2c002827af3fbd252a1003b1133e57ff4942afab34c090c74b7a842a1bd3b27",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/X-Kairos x 4.png",
+      "width": 53,
+      "height": 58,
+      "sha256": "f972ecd3a783ef4b52c03f965b3a7371e615acf622bc5a4623e9ddc2a9cb7665",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/X-Kairos x 6.png",
+      "width": 82,
+      "height": 58,
+      "sha256": "18fae8a7c70fce5b46f85fe790290cfa0846d9fa5408391e4e206ab157c3095a",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Jackal.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "1c7780fb1616662c4d094ac006f5e48563c2562ab0c6aa44ffd3b5f6b5daa533",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Eyenox Model III.png",
+      "width": 80,
+      "height": 88,
+      "sha256": "da04617cc44be37b852b900cc6f29dd2f505b6ad845dd0542dde415964fe356c",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Ying.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "c0c39f7abc24d1788f4932c6d7c58626a344e1bff49e7ba0688345b2efbd67b9",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Candela.png",
+      "width": 76,
+      "height": 84,
+      "sha256": "b107fe42ab6c15726e5ca072bf681ce006f755dc75fc0b49ee9a5b5a178626ba",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Zofia.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "56b38f06d199a5c6a1581109a7e7814a3e91a58d181afad9f6dda5188fc2b9af",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/KS79 Lifeline.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "317b611edd5e63789bf223136a46310a3a18b5366ef857481a10ec25505f2e55",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Impact Grenade.png",
+      "width": 80,
+      "height": 76,
+      "sha256": "96ea05efe39a7f0fb084ec3aa81df186657f3c6da37833401d06ec4073937d3f",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Concusion Grenade.png",
+      "width": 64,
+      "height": 60,
+      "sha256": "cc92862701062a3f92814b79551760c6477b815aef7c971ecd9854839d6ad136",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Dokkaebi.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "834853383550b754cb2ecd7226bcaeaacff2b76609770e6bdfb874f32b448618",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Jegeo Payload.png",
+      "width": 87,
+      "height": 78,
+      "sha256": "3cdd16f663b692ea48ee1934521176d7054cec3977ba23ce103d2fee7597de83",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Lion.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "1b19fc51e485fc0027fc8c1c607a0463bfdccb1f7a34067bb1a1536a22c7e671",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/EE-ONE-D.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "dcdb047588e915720e30340209809a444818292523d7f650583a2ce170c23089",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Finka.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "89666d47e2aa4746ac8282671d1999e1d5cf554d089ee34b3e8e7ec49067ee0b",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Adrenal Surge.png",
+      "width": 72,
+      "height": 64,
+      "sha256": "7e2f68b46476a6c4b23991dc132a9fb60d6878a3b725250e4fdd27c5ffa85f2d",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Maverick.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "008f85197c7bfe66bf3d15f3b930a454906176bf773e75792f210fa804808333",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Breaching Torch.png",
+      "width": 80,
+      "height": 72,
+      "sha256": "b01443e3e905c720dc47b05e352cb3ad947df5d9df4babbd1d3c5380a60071e1",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Nomad.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "7e8f47097786f23a76ca2fea142863af914bc7bbf57f761d016a2e2ac36030a3",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Airjab Launcher.png",
+      "width": 88,
+      "height": 88,
+      "sha256": "5e58ef777a98fbf5b73379794da7641fc33cc9021ab9529cbffd6af13512da5c",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Gridlock.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "f279928e290c77168c620565fca5ce43b61af9f767be5e8b4be9dbf2028b51b0",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Trax Stingers.png",
+      "width": 92,
+      "height": 88,
+      "sha256": "699aac31fff3d008b12237453b3a89b5ecd098c32c9ddf7e8b38d1db6e52291c",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Nøkk.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "4119ce068f530429899b26a4b5bced7e5b982de3d58b1321e1f89d4d680df0da",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/HEL Presence Reduction.png",
+      "width": 72,
+      "height": 72,
+      "sha256": "46c849a2d2efdf011d6d5f3791dee4e8d39856d22008523c646edd2401c22dc9",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Amaru.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "2d78210f548740b163db7036f1115029b089f7e34e50fe4e796192f9941ab6a3",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Garra Hook.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "0bf5a1ef43e0dbc383c9f1ba2cbd42fa9e05a0b0e3c9e693ebd80c6fab582d69",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Kali.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "934d8e798124f476f3f37416b773a59d0191bbc7c7cdf90255e98d42b51c4fe9",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/LV Explosive Lance.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "2632e09b7066589eab6ef6f51f0498885c7053736a0a6270415cd2c0f332afee",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Iana.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "2e4da4df0c8ecc41fd6120f019092d7988044d73bdc5245f638bbe6a54f9d177",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Genmini Replicator.png",
+      "width": 84,
+      "height": 76,
+      "sha256": "b4cf1b227e957c7ac6fa821720ceb3dbb05de56779868f4ac01746d01e218e1c",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Ace.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "c016488505ee6a2c31aa2fa4db7cfc3eb65487e36d5ab137123c779cc5cf7786",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/S.E.L.M.A. Aqua Breacher.png",
+      "width": 92,
+      "height": 68,
+      "sha256": "c6e73f5f601a1982def9f535a10a6f4c5a29c997b8d83bcbd979e0953ad966cc",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Zero.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "f68fdaf26e00db0a15c8b48a49b6a79c071c218396f69b5e17bb8e5d1cac41a1",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Argus Launcher.png",
+      "width": 96,
+      "height": 84,
+      "sha256": "854c28ef07ffe0649a59c9735567ccf63ddc8c1a1aa30a375c4aad64a6474c52",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Flores.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "763339da3ff6caa2257647938ddaae8dd98f24286a479dd33486b981b59c5d28",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/REC-Ratero Charge.png",
+      "width": 96,
+      "height": 80,
+      "sha256": "68a270fb29c98a4e5775b1d4efda528b0cf4a829bcfa442a72f2d32918f96a80",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Osa.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "b1a0c27b7234b013d2ce5dedce1ea3a7a04c289aaa21d9c6a9b079c206ebfd23",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/TALON-8 Shield.png",
+      "width": 72,
+      "height": 76,
+      "sha256": "03253f68845a2769c77d198290f1c0025ce4b076b670e7bc7813bc554e9ca622",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Sens.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "1dc122f72dc2c3f375fe9a09078eeb0ed7beca9ae739cea942f772d3fedeca4f",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/R.O.U. Projector System.png",
+      "width": 60,
+      "height": 72,
+      "sha256": "bafab6f82e9e2d40eb1b729f5af5c5a9d50fbabb8b96bd1d9cc275dc21c21a01",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Grim.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "98fa497b8dd70c4ef630dc6a08334c98b8db50ece3d5bccfa1280d1a07ece0b0",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Kawan Hive Launcher.png",
+      "width": 66,
+      "height": 64,
+      "sha256": "37f3d17ea2860b2be31db9063db8379c168a07c86b7ffc3bb970e41f793942a5",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Sticky Canister.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "a109e9b5467ebd370922293405acc84600588cbbedc8b89d3edc17b03d7ae493",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Bouncing Canister.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "f7738f2a1fa7b00f50c5f4ee6d074be183db5fe0a9ba6471985c6972e3f19c8b",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Brava.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "1ed2ffbc9c5087abe146905add3b89b2cea81dd620e7c85cc1a7476317dbce7c",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Kludge Drone.png",
+      "width": 96,
+      "height": 56,
+      "sha256": "6370cad6d8de6f0a93a353fd78fbb67779c5cc2642d0f195134cdeb19897cde7",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Ram.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "c5e478beba9a302be079cadba1aed49c4e110aa3cee34c0beb04c384ddc8c3dd",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/BU-GI Auto-Breacher.png",
+      "width": 80,
+      "height": 46,
+      "sha256": "f6a690a4edca87169d8c5055621bca7b04cb6a9345d433895b51742a7e91e8c6",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Deimos.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "ea1b991d8dc8ba580795cb8737fa14209cf9390b4efa92604f966582152e70c5",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/DeathMARK.png",
+      "width": 80,
+      "height": 38,
+      "sha256": "50b65bfbefa554d502dcd26802d00d7042b6ed0bef00422f52028d3c6371caa8",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Rauora.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "8230ee40b53d87971d70bfaab627a84726345f7314b189b55df52bc13a0d4fbe",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/D.O.M. Panel Launcher.png",
+      "width": 72,
+      "height": 80,
+      "sha256": "50334ab949aaf7560ac9011cba52a51b4a757c0114414a973f31321df7b5d41d",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Solid Snake.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "f2f08ed3e2a03769edc3feedb8ee41de9a99f593fc9d103828742ba28bbf727f",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Soliton Radar MK III.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "96909dbb24bc6b0bed2d9219455aceb801e23e85dada570c9b72838241b6749e",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Sentry.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "396e730c1abc45ed36dff1435685bb646bf9a84f4c74a858b131c02421522d89",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/equipments/Barbed Wire.png",
+      "width": 82,
+      "height": 56,
+      "sha256": "f34e2189883226f94efdfa8d860a31e301306e1d49c86214534e0a741df2748d",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Bulletproof Camera.png",
+      "width": 80,
+      "height": 56,
+      "sha256": "e63b5612dcd35eefe7fefd1a8c2ce0bd98ef8fd355ea378e917ea9669aee93a3",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Deployable Shield.png",
+      "width": 45,
+      "height": 49,
+      "sha256": "d34b04039f8a060a7b7f003d520838a332d09e76ca91869b6acf739143f172ea",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Observation Blocker.png",
+      "width": 64,
+      "height": 61,
+      "sha256": "75cf0f92993f99c40f14230cfa3855ea6cf0eb0e0c32310e73ca3126c6d4e32d",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Impact Grenade.png",
+      "width": 48,
+      "height": 50,
+      "sha256": "9ad33e3d2172d4cbad9ffe340257aefb0b215f2abef14b05b23500f13dcb20ae",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Nitro Cell.png",
+      "width": 32,
+      "height": 48,
+      "sha256": "bdac038faa5ff74df105465de135017bfd87521df09b9f3d84e9c1313c30bb75",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/equipments/Proximity Alarm.png",
+      "width": 56,
+      "height": 53,
+      "sha256": "72b884f29818b9330e74049f0cf47e7ea9da25b3e83fa7947097e6f987c87615",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Smoke.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "a6037367184fdc7fc7eb5773df12ab7cfecc01fca36ed3446729e2f99d698e2f",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Remote Gas Grenade.png",
+      "width": 88,
+      "height": 88,
+      "sha256": "1f41876c93275649d61623a4f4009e7464cb65f1b060faa3831693208f64efc2",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Mute.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "7c32e303d61855e2fa7b74874a69490897e68e3352e938e42b8308de6a0d9ebb",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Signal Disruptor.png",
+      "width": 80,
+      "height": 68,
+      "sha256": "b12f090e62ca92105b78ccc714f73dcbb1a7fef08248ab7b5c3fbdc7743a03f2",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Castle.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "997c1bcab775f52f49ace921f4a196332792cfc73bbc157da405f8df2dece8fd",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Armor Panel.png",
+      "width": 52,
+      "height": 84,
+      "sha256": "abad70fdead03f727258077ce9feb83e74ae5fbca5b08391f9489dcd9a55d0f0",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Pulse.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "3fe5f00788deb4b4857809200945e816fa384c9284d46fad5b540231f62d3952",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Cardiac Sensor.png",
+      "width": 80,
+      "height": 72,
+      "sha256": "afc5e28489d4766f5d8375234e6331facc834aebed7220c6fa3cd923d48b62a1",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Doc.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "723391584f444c834574239033de887e8b4279bcf72985042ab62f18e571c750",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Stim Pistol.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "9ac0a1992f3f08487d9ae64b511d08d38c2123aa794b80af26abc150b779cb04",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Rook.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "6295a02d6b1643465e67ad55ac0e9e23ca34947bbaafa1bfc6314cc9cdd2546a",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Armor Pack.png",
+      "width": 88,
+      "height": 76,
+      "sha256": "055cee7848a25621e4247c3823ec00c04c9f6145077f580cc91e07a56b83d17a",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Kapkan.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "e943e95dee94ce371a63d5846c968c80c623e25ec40e635915175b527be809e2",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Entry Denial Device.png",
+      "width": 88,
+      "height": 72,
+      "sha256": "d0e4eb2fd4ca9998b3ccb1c7c4853562064abc228f44378c2c74e7f4a36a4960",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Tachanka.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "9d6399b9bc3dac7cf61e296e7190c7686cab22aa3ffb2e792b6f394659ac9ce9",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Shumikha Launcher.png",
+      "width": 74,
+      "height": 74,
+      "sha256": "8295b8b8cc4f080e34e51a514ad4f41ad2393d5e4a8648bfe7855e1dc88597c0",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Jäger.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "0a6e47e1fd4d66cd507c6cbe0049900316e41805f61cd351107bb88c367f8d24",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Active Defense.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "75f85594ef06b11a570493ff38ddbfe6e4463c9b5d7238e8a26cf9d58f481cda",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Bandit.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "7f459bb6438d50dde4e2fae65021533072563f3e7183835d928d82767c75e2ca",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Shock Wire.png",
+      "width": 76,
+      "height": 72,
+      "sha256": "a4d106ae942a990855f2bcea178686814b00bf1685e81d9377d1c85500c07843",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Frost.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "716ba41d86cb1190162cdff220ebcb5e2be2d2c959ba55edb88bb109404070c7",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Welcome Mat.png",
+      "width": 56,
+      "height": 80,
+      "sha256": "c2aeab85b42a0533a7fd4ec8af71b1c64ce9e246190b43d7a48c3ef0a290c140",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Valkyrie.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "fac6fdb4880a7b3491ed49eb189e470649b4123f6a77047d5a60ef7e76406418",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Black Eye.png",
+      "width": 72,
+      "height": 72,
+      "sha256": "8afc9a3b31e6457c7cf8c1ad20df3e6034cfc65ade32790c6253e2223ce77f64",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Caveira.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "9f4f73e0540824e045c0edb88e5880b7b469bbf4cea11f387004f338e1f80754",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Silent Step.png",
+      "width": 52,
+      "height": 76,
+      "sha256": "8f6f71b53c56ebca48e28b051145a1b9804b295e1404f8915c284d4dc4e6c9b2",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Echo.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "0e8b4995715def3647f6169f9b6821ea9814d9218ace34ee5916857ba5521cc5",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Yokai.png",
+      "width": 76,
+      "height": 72,
+      "sha256": "ca6345f983f1aa6fe5cbd903a9b14478f83e08948a50f35b44d07013d45beda3",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Mira.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "1febd416c6c15ace92bc3dc4e83cd0a938a11b4b9d2fabac84f20bdcb3a4d80f",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Black Mirror.png",
+      "width": 80,
+      "height": 38,
+      "sha256": "0886fa96f94b16ce9a56f9dd5497d450f34fd7a34c551c6004f015ff70d80fb8",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Lesion.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "75ec9ea6c9d6d6f5df0b26eb5b789cf174293bacddf48da39b1883704f2c5783",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Gu.png",
+      "width": 78,
+      "height": 72,
+      "sha256": "a6489f55d7439d689784aa7a7c7360301c834485d295b125cff53dc6e35b3b78",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Ela.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "c778cb9b952ad68f8647f5eb7c002463d9c017e8dcab3bcd64a061e3a8ceaabb",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Grzmot Mine.png",
+      "width": 64,
+      "height": 80,
+      "sha256": "ca0e7e40ca2060a9066d767cfe83110c0e9c5ae02cce1212aecb35c28f9083b8",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Vigil.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "638a6e4eafebae4323b149b2f3e1684f07d018e65296f3f58e8477475f703e5e",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/ERC-7.png",
+      "width": 77,
+      "height": 69,
+      "sha256": "11429e440796eac2c25f7cbdf9e82497e0c9a8d383e55c4fb09c9c03ec3f1a76",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Maestro.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "632221ed514242538b955e6e0db06ae9ebbc3339c51374d36ed5f7fa41d4df4e",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Evil Eye.png",
+      "width": 76,
+      "height": 78,
+      "sha256": "4877291bae1e618c2a975ca3c6bffd895a270417770706a0c6c258df3eb2a2f4",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Alibi.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "8b2b25790aa0d21ccebba624884c27a2bd0097a0a95c4093825f2ae4193b0b8c",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Prisma.png",
+      "width": 80,
+      "height": 72,
+      "sha256": "36176d65cc8d9a0dc4190ac21652d0525bf9d7af3cf4452ebc785a0e8af5b6e4",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Clash.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "dbe70892307213e6391ecf99f09c461c19fe5c9e4506cd6632396455c541dd6c",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/CCE Shield MK2.png",
+      "width": 64,
+      "height": 80,
+      "sha256": "688401a0f795e24e8495e6f62e592b9121a7c9db248a88ae9b5ce739860714c1",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Kaid.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "ed0342fd8c752c5363cae53c6c841ef881cba8fa94c34b62d1f60177d5364002",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Rtila Electroclaw.png",
+      "width": 84,
+      "height": 84,
+      "sha256": "4bf10b40a997f3c17a400540398bedbea015b17b5ca3ae3fdb2f25dd63c9af25",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Mozzie.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "09cf7bd1a81881ef3bc236c3e898cbf6ac1f8a4a90b348248a7bc7f613e96493",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Pest Launcher.png",
+      "width": 73,
+      "height": 73,
+      "sha256": "e3df15481ec8a5dcc9ee431c926cd1e105cb09968d7760edc0e827f7b4d91297",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Warden.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "118ff318454a5a39b80a7ed124b54f23fdbc765ee17212588b49209fdc831610",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Glance Smart Glaces.png",
+      "width": 80,
+      "height": 42,
+      "sha256": "dd2b278076101294549b7a4f15c9d5311c728a4bc47b18b6ba057667799e6edc",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Goyo.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "a4bc3639a8dd19de4bf27762d4b2102f60ba2d5652aeec16c331066963def7a6",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Volcan Shield.png",
+      "width": 56,
+      "height": 72,
+      "sha256": "55c59878cf70748d50b296dc1d7cd027ded79dcd0be8be53a650405884dc7d28",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Wamai.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "4601990da4fa1e7fe60c89900bf34b9257016b4d4f0b5b58ed51d042ab1b0393",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/MAG-NET System.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "694b0e4d0a3cd82b6f90ecd8a0f2bf27c2cfd87946033ba959a7db29899cc528",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Oryx.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "8db1971fe522d8eef3e32bb7c165bd81279014eecd92569ac21807e2af984e5b",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Remah Dash.png",
+      "width": 80,
+      "height": 76,
+      "sha256": "87ac3669730eaa0451223dde3fe07df65bf824d8237c6150ac452ac93ab16776",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Melusi.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "4b7dba55db67a896453a1c816ee7e13cc3475311d315c66fdfc8401c42aff1ce",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Banshee Sonic Defense.png",
+      "width": 88,
+      "height": 88,
+      "sha256": "f85b0a7d03f40e52e3544425b6acee23a0f9cfc0669c9cef25bc7c1a35dc1f5f",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Aruni.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "b5d48bdc2364f45ab5f866e06462d908302bd95191022c53cf427e0c16c18e35",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Surya Gate.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "d8504bb4811233a9f6c06bfd3a3cd6936feded8d5cbfda950a41fff6be07b340",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Thunderbird.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "df70c0886dd5a3ef907cfacde69b6047a5cf0df6c145cb6b833e7843a5943fc4",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Kona Station.png",
+      "width": 64,
+      "height": 72,
+      "sha256": "b5f116ab9ccef19f25ae5b189fcf8cae3727bf005a22bfd89fb4ef2552c301ca",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Thorn.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "412d9ff527fe02f9b9a145cfa3c4d21e0654a6eb343e11bbabc58912768cb65e",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Razorbloom Shell.png",
+      "width": 63,
+      "height": 80,
+      "sha256": "2cdf6ed495b054d9927c3ff7b5541c36dc202cd150c0352e862bb942c32f43db",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Azami.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "148e3c955dbc98c1a06207176753a66595cecd5053c0e263eaf56ff969006fbd",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Kiba Barrier.png",
+      "width": 72,
+      "height": 84,
+      "sha256": "d13c154743acb742e2e8ab10cf8adb11e7b92dbe7e21c3e48c2eeac7a6609ea8",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Solis.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "6b3a163e3f9c3906261a79df06c074cdf32abbb7efe1c4ed5d7aedd4e4a62a47",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/SPEC-IO Electro-Sensor.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "a2bfafa46ab96ecb3033ce6ee4ee888d4ef497ab4f0e2845511727676a8ecc35",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Fenrir.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "19ab63904840b24024f4b6ed5ef8f908d667805b89f35cf5476ec7eef9c1b123",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/F-NATT Dread Mine.png",
+      "width": 76,
+      "height": 70,
+      "sha256": "d777744c8318e26d75cfe2fe6419cd94fc9768d3f43d7aa13642dec6a6f2bc87",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Tubarão.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "a005e733b6b2467a8eb86f3c4f04afe230b7aa13937c2fecbc09c646b02ea975",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/ZOTO Canister.png",
+      "width": 80,
+      "height": 78,
+      "sha256": "7b21114a483108c29c26e0a04f9c30806d144a73793abc4b46f4fd1f7c3d37cb",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Skopós.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "5942d35be0aae7ea53f78b0c5ab02861c80428bcdb64aebae04ba2b23f04638a",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/Robots.png",
+      "width": 80,
+      "height": 80,
+      "sha256": "f6efdbf6fbe3e36fd78430b706aaf8dee51d5b55f478b90b46e1f0ef0a7faa61",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Colossus.png",
+      "width": 73,
+      "height": 88,
+      "sha256": "6ee033c865b3c0df451bbff35e2032680d11e02fcb82d26cad9416450fba9895",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/subAbilities/Talos.png",
+      "width": 73,
+      "height": 73,
+      "sha256": "22cd30283d710d62d8723f6733654d0045d7709ae85440a36159ef3c7d3e8f44",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/avatars/Denari.png",
+      "width": 96,
+      "height": 96,
+      "sha256": "832c3ad5474a9ccafd548135ab3fa37b1507910853102506e849f1e94a1c41e4",
+      "vectorized": false
+    },
+    {
+      "path": "img/strats/abilities/T.R.I.P. Connector.png",
+      "width": 64,
+      "height": 64,
+      "sha256": "bef803583f359bce3c68122f1d7a56756cadab26e4cf7a9762efba388f90bfaa",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/interactions/Drone.png",
+      "width": 74,
+      "height": 28,
+      "sha256": "dc47669beaac1da96db1e68486b7df5c82bf69cb74db3fc5e5a459c243d5f4f8",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/interactions/Watch Camera.png",
+      "width": 76,
+      "height": 48,
+      "sha256": "de3afc8c89c201c85f94e3c67338332250f42f1b10f30b6f5186ce7032c3b495",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/environment/Reinforce.png",
+      "width": 88,
+      "height": 88,
+      "sha256": "86ff0d6e8bc68ba43aba985b687573adbd5ef06134943c2df970d2ea8dd66369",
+      "vectorized": true
+    },
+    {
+      "path": "img/strats/environment/Barricade.png",
+      "width": 74,
+      "height": 76,
+      "sha256": "16f1c73d72e90a0ad2bf01edb224f7ad7f0a421d20adfd58762099893a792a78",
+      "vectorized": true
+    }
+  ]
+}

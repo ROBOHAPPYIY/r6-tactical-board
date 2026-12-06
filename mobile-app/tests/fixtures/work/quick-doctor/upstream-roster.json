@@ -1,0 +1,2378 @@
+{
+  "stratItems": {
+    "sides": {
+      "name": "Side",
+      "items": [
+        {
+          "id": "attackers",
+          "name": "Attackers",
+          "color": "#1487e1"
+        },
+        {
+          "id": "defenders",
+          "name": "Defenders",
+          "color": "#ff3232"
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "color": "black"
+        }
+      ]
+    },
+    "modes": {
+      "name": "Mode",
+      "items": [
+        {
+          "id": "bomb",
+          "name": "Bomb",
+          "color": "#ff7f00"
+        },
+        {
+          "id": "secure",
+          "name": "Secure",
+          "color": "#007f00"
+        },
+        {
+          "id": "hostage",
+          "name": "Hostage",
+          "color": "red"
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "color": "black"
+        }
+      ]
+    },
+    "sites": {
+      "name": "Site",
+      "items": [
+        {
+          "id": "1",
+          "name": "1",
+          "color": "darkgrey"
+        },
+        {
+          "id": "2",
+          "name": "2",
+          "color": "darkgrey"
+        },
+        {
+          "id": "3",
+          "name": "3",
+          "color": "darkgrey"
+        },
+        {
+          "id": "4",
+          "name": "4",
+          "color": "darkgrey"
+        },
+        {
+          "id": "unknown",
+          "name": "Unknown",
+          "color": "black"
+        }
+      ]
+    },
+    "teams": {
+      "name": "Teams",
+      "items": [
+        {
+          "sideId": "attackers",
+          "operators": [
+            {
+              "nickName": "Striker",
+              "color": "#f58222",
+              "ability": null,
+              "subAbilities": [],
+              "primaryWeapons": [
+                "M4",
+                "M249",
+                "SR-25"
+              ],
+              "secondaryWeapons": [
+                "ITA12S",
+                "5.7 USG"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Breach Charge",
+                "Claymore",
+                "Impact EMP Grenade",
+                "Frag Grenade",
+                "Hard Breach Charge",
+                "Smoke Grenade",
+                "Stun Grenade"
+              ],
+              "secondaryEquipments": [
+                "Breach Charge",
+                "Claymore",
+                "Impact EMP Grenade",
+                "Frag Grenade",
+                "Hard Breach Charge",
+                "Smoke Grenade",
+                "Stun Grenade"
+              ],
+              "environment": []
+            },
+            {
+              "nickName": "Sledge",
+              "color": "#906f79",
+              "ability": "Breaching Hammer",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "L85A2",
+                "M590A1"
+              ],
+              "secondaryWeapons": [
+                "Reaper MK2",
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Stun Grenade",
+                "Impact EMP Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Thatcher",
+              "color": "#906f79",
+              "ability": "E.G.S. Disruptor",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "L85A2",
+                "AR33",
+                "PMR90A2",
+                "M590A1"
+              ],
+              "secondaryWeapons": [
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Ash",
+              "color": "#d75b2a",
+              "ability": "Breaching round",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "R4-C",
+                "G36C"
+              ],
+              "secondaryWeapons": [
+                "5.7 USG",
+                "M45 MEUSOC"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Thermite",
+              "color": "#d75b2a",
+              "ability": "Exothermic Charge",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "556xi",
+                "M1014"
+              ],
+              "secondaryWeapons": [
+                "M45 MEUSOC",
+                "5.7 USG",
+                "ITA12S"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Smoke Grenade",
+                "Stun Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Twitch",
+              "color": "#3b6183",
+              "ability": "Shock Drone",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "F2",
+                "417",
+                "SG-CQB"
+              ],
+              "secondaryWeapons": [
+                "P9",
+                "LFP586"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Montagne",
+              "color": "#3b6183",
+              "ability": "Le Roc Shield",
+              "subAbilities": [
+                "Undeployed Shield",
+                "Deployed Shield"
+              ],
+              "primaryWeapons": [],
+              "secondaryWeapons": [
+                "P9",
+                "LFP586"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact EMP Grenade",
+                "Smoke Grenade",
+                "Hard Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Glaz",
+              "color": "#aa1f23",
+              "ability": "Flip Sight",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "OTs-03"
+              ],
+              "secondaryWeapons": [
+                "PMM",
+                "Bearing 9",
+                "GONNE-6"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Smoke Grenade",
+                "Frag Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Fuze",
+              "color": "#aa1f23",
+              "ability": "Cluster Charge",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Ballistic Shield",
+                "AK-12",
+                "6P41"
+              ],
+              "secondaryWeapons": [
+                "PMM",
+                "GSh-18"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Breach Charge",
+                "Hard Breach Charge",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Blitz",
+              "color": "#f8c333",
+              "ability": "G-52 Tactical Shield",
+              "subAbilities": [],
+              "primaryWeapons": [],
+              "secondaryWeapons": [
+                "P12"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Smoke Grenade",
+                "Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "IQ",
+              "color": "#f8c333",
+              "ability": "Electronics Detector",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "G8A1",
+                "552 Commando",
+                "AUG A2"
+              ],
+              "secondaryWeapons": [
+                "P12"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Claymore",
+                "Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Buck",
+              "color": "#00789e",
+              "ability": "Skeleton Key",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "C8-SFW",
+                "CAMRS Skeleton Key"
+              ],
+              "secondaryWeapons": [
+                "Mk1 9mm"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Stun Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Blackbeard",
+              "color": "#c1922d",
+              "ability": "H.U.L.L. Adaptable Shield",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Mk17 CQB",
+                "SR-25"
+              ],
+              "secondaryWeapons": [],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Capitão",
+              "color": "#488a40",
+              "ability": "Tactical Crossbow",
+              "subAbilities": [
+                "Asphyxiating Bolts",
+                "Micro Smoke Grenades"
+              ],
+              "primaryWeapons": [
+                "PARA-308",
+                "M249",
+                "PMR90A2"
+              ],
+              "secondaryWeapons": [
+                "PRB92",
+                "GONNE-6"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Hard Breach Charge",
+                "Impact EMP Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Hibana",
+              "color": "#9a283f",
+              "ability": "X-Kairos",
+              "subAbilities": [
+                "X-Kairos x 2",
+                "X-Kairos x 4",
+                "X-Kairos x 6"
+              ],
+              "primaryWeapons": [
+                "Type-89",
+                "SuperNova",
+                "PMR90A2"
+              ],
+              "secondaryWeapons": [
+                "Bearing 9",
+                "P229"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Breach Charge",
+                "Stun Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Jackal",
+              "color": "#702f8e",
+              "ability": "Eyenox Model III",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "C7E",
+                "PDW9",
+                "ITA12L"
+              ],
+              "secondaryWeapons": [
+                "ITA12S",
+                "USP40"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Smoke Grenade",
+                "Frag Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Ying",
+              "color": "#ab4825",
+              "ability": "Candela",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "T-95 LSW",
+                "SIX12"
+              ],
+              "secondaryWeapons": [
+                "Q-929",
+                "Reaper MK2"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Hard Breach Charge",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Zofia",
+              "color": "#339999",
+              "ability": "KS79 Lifeline",
+              "subAbilities": [
+                "Impact Grenade",
+                "Concusion Grenade"
+              ],
+              "primaryWeapons": [
+                "M762",
+                "LMG-E"
+              ],
+              "secondaryWeapons": [
+                "RG15"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Hard Breach Charge",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Dokkaebi",
+              "color": "#c4cecf",
+              "ability": "Jegeo Payload",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "XK23",
+                "Mk 14 EBR",
+                "BOSG.12.2"
+              ],
+              "secondaryWeapons": [
+                "SMG-12",
+                "C75 Auto",
+                "GONNE-6"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Smoke Grenade",
+                "Impact EMP Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Lion",
+              "color": "#faae1b",
+              "ability": "EE-ONE-D",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "V308",
+                "417",
+                "SG-CQB"
+              ],
+              "secondaryWeapons": [
+                "P9",
+                "LFP586"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Stun Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Finka",
+              "color": "#faae1b",
+              "ability": "Adrenal Surge",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Spear .308",
+                "6P41",
+                "SASG-12"
+              ],
+              "secondaryWeapons": [
+                "PMM",
+                "GSh-18"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Smoke Grenade",
+                "Stun Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Maverick",
+              "color": "#70808f",
+              "ability": "Breaching Torch",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "M4",
+                "AR-15.50"
+              ],
+              "secondaryWeapons": [
+                "1911 TACOPS",
+                "Reaper MK2"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Stun Grenade",
+                "Frag Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Nomad",
+              "color": "#a8834f",
+              "ability": "Airjab Launcher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "AK-74M",
+                "ARX200"
+              ],
+              "secondaryWeapons": [
+                "PRB92",
+                ".44 Mag Semi-Auto"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Breach Charge",
+                "Stun Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Gridlock",
+              "color": "#d3005a",
+              "ability": "Trax Stingers",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "F90",
+                "M249 SAW"
+              ],
+              "secondaryWeapons": [
+                "Super Shorty",
+                "SDP 9mm"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Smoke Grenade",
+                "Frag Grenade",
+                "Impact EMP Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Nøkk",
+              "color": "#2d3b89",
+              "ability": "HEL Presence Reduction",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "FMG-9",
+                "SIX12 SD",
+                "PMR90A2"
+              ],
+              "secondaryWeapons": [
+                "5.7 USG",
+                "D-50"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact EMP Grenade",
+                "Hard Breach Charge",
+                "Frag Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Amaru",
+              "color": "#17650b",
+              "ability": "Garra Hook",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "G8A1",
+                "SuperNova"
+              ],
+              "secondaryWeapons": [
+                "ITA12S",
+                "SMG-11",
+                "GONNE-6"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Stun Grenade",
+                "Hard Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Kali",
+              "color": "#2dc6d0",
+              "ability": "LV Explosive Lance",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "CSRX 300"
+              ],
+              "secondaryWeapons": [
+                "SPSMG9",
+                "C75 Auto",
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Breach Charge",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Iana",
+              "color": "#946a97",
+              "ability": "Genmini Replicator",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "G36C",
+                "ARX200"
+              ],
+              "secondaryWeapons": [
+                "Mk1 9mm",
+                "GONNE-6"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact EMP Grenade",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Ace",
+              "color": "#2b7f91",
+              "ability": "S.E.L.M.A. Aqua Breacher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "AK-12",
+                "M1014"
+              ],
+              "secondaryWeapons": [
+                "P9"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Stun Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Zero",
+              "color": "#6ca542",
+              "ability": "Argus Launcher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "SC3000K",
+                "MP7"
+              ],
+              "secondaryWeapons": [
+                "5.7 USG Silencer",
+                "GONNE-6"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Hard Breach Charge",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Flores",
+              "color": "#8c0000",
+              "ability": "REC-Ratero Charge",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "AR33",
+                "SR-25",
+                "T-95 LSW"
+              ],
+              "secondaryWeapons": [
+                "GSh-18"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Stun Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Osa",
+              "color": "#f9a31d",
+              "ability": "TALON-8 Shield",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "556xi",
+                "PDW9"
+              ],
+              "secondaryWeapons": [
+                "PMM"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Frag Grenade",
+                "Impact EMP Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Sens",
+              "color": "#68c5ad",
+              "ability": "R.O.U. Projector System",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "POF9",
+                "XK23",
+                "417"
+              ],
+              "secondaryWeapons": [
+                "SDP 9mm"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Hard Breach Charge",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Grim",
+              "color": "#d9c724",
+              "ability": "Kawan Hive Launcher",
+              "subAbilities": [
+                "Sticky Canister",
+                "Bouncing Canister"
+              ],
+              "primaryWeapons": [
+                "552 Commando",
+                "SG-CQB"
+              ],
+              "secondaryWeapons": [
+                "Bailiff 410",
+                "P229"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Hard Breach Charge",
+                "Impact EMP Grenade",
+                "Claymore"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Brava",
+              "color": "#45abf3",
+              "ability": "Kludge Drone",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "PARA-308",
+                "CAMRS"
+              ],
+              "secondaryWeapons": [
+                "Super Shorty",
+                "USP40"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Claymore",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Ram",
+              "color": "#ffa529",
+              "ability": "BU-GI Auto-Breacher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "R4-C",
+                "LMG-E"
+              ],
+              "secondaryWeapons": [
+                "Mk1 9mm"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Stun Grenade",
+                "Smoke Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Deimos",
+              "color": "#ee4b38",
+              "ability": "DeathMARK",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "AK-74M",
+                "M590A1"
+              ],
+              "secondaryWeapons": [
+                ".44 Vendetta"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Hard Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Rauora",
+              "color": "#f16c21",
+              "ability": "D.O.M. Panel Launcher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "XK23",
+                "417",
+                "M249"
+              ],
+              "secondaryWeapons": [
+                "Reaper MK2",
+                "GSh-18"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Smoke Grenade",
+                "Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Solid Snake",
+              "color": "#c72228",
+              "ability": "Soliton Radar MK III",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "F2",
+                "PMR90A2"
+              ],
+              "secondaryWeapons": [
+                "Tacit .45"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Frag Grenade",
+                "Stun Grenade",
+                "Impact EMP Grenade",
+                "Smoke Grenade",
+                "Breach Charge"
+              ],
+              "secondaryEquipments": [],
+              "environment": []
+            },
+            {
+              "nickName": "Unknown",
+              "color": "#000000",
+              "ability": null,
+              "subAbilities": [],
+              "primaryWeapons": [],
+              "secondaryWeapons": [],
+              "meleeWeapons": [],
+              "primaryEquipments": [],
+              "secondaryEquipments": [],
+              "environment": []
+            }
+          ],
+          "interactions": [
+            "Drone",
+            "Plant Defuser"
+          ],
+          "postures": [
+            "Stand",
+            "Crouch",
+            "Prone",
+            "Run",
+            "Rappel",
+            "Upside Down Rappel"
+          ]
+        },
+        {
+          "sideId": "defenders",
+          "operators": [
+            {
+              "nickName": "Sentry",
+              "color": "#f58222",
+              "ability": null,
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Commando 9",
+                "M870",
+                "TCSG12"
+              ],
+              "secondaryWeapons": [
+                "C75 Auto",
+                "Super Shorty"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Bulletproof Camera",
+                "Deployable Shield",
+                "Observation Blocker",
+                "Impact Grenade",
+                "Nitro Cell",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [
+                "Barbed Wire",
+                "Bulletproof Camera",
+                "Deployable Shield",
+                "Observation Blocker",
+                "Impact Grenade",
+                "Nitro Cell",
+                "Proximity Alarm"
+              ],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Smoke",
+              "color": "#906f79",
+              "ability": "Remote Gas Grenade",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "M590A1",
+                "FMG-9"
+              ],
+              "secondaryWeapons": [
+                "SMG-11",
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Proximity Alarm",
+                "Deployable Shield"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Mute",
+              "color": "#906f79",
+              "ability": "Signal Disruptor",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "M590A1",
+                "MP5K"
+              ],
+              "secondaryWeapons": [
+                "SMG-11",
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Nitro Cell",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Castle",
+              "color": "#d75b2a",
+              "ability": "Armor Panel",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "UMP45",
+                "M1014"
+              ],
+              "secondaryWeapons": [
+                "Super Shorty",
+                "5.7 USG",
+                "M45 MEUSOC"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Bulletproof Camera",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Pulse",
+              "color": "#d75b2a",
+              "ability": "Cardiac Sensor",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "UMP45",
+                "M1014"
+              ],
+              "secondaryWeapons": [
+                "Reaper MK2",
+                "5.7 USG",
+                "M45 MEUSOC"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Nitro Cell",
+                "Deployable Shield",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Doc",
+              "color": "#3b6183",
+              "ability": "E-HEAL Monitor",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "P90",
+                "MP5",
+                "SG-CQB"
+              ],
+              "secondaryWeapons": [
+                "Bailiff 410",
+                "LFP586",
+                "P9"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Bulletproof Camera",
+                "Barbed Wire"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Rook",
+              "color": "#3b6183",
+              "ability": "Armor Pack",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MP5",
+                "P90",
+                "SG-CQB"
+              ],
+              "secondaryWeapons": [
+                "LFP586",
+                "P9",
+                "Reaper MK2"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Proximity Alarm",
+                "Impact Grenade",
+                "Nitro Cell"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Kapkan",
+              "color": "#aa1f23",
+              "ability": "Entry Denial Device",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "9x19VSN",
+                "SASG-12"
+              ],
+              "secondaryWeapons": [
+                "GSh-18",
+                "PMM"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Bulletproof Camera",
+                "Barbed Wire"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Tachanka",
+              "color": "#aa1f23",
+              "ability": "Shumikha Launcher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "DP27",
+                "9x19VSN"
+              ],
+              "secondaryWeapons": [
+                "Bearing 9",
+                "PMM",
+                "GSh-18"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Deployable Shield",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Jäger",
+              "color": "#f8c333",
+              "ability": "Active Defense",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "416-C Carbine",
+                "M870",
+                "MBZ-19"
+              ],
+              "secondaryWeapons": [
+                "P-10C",
+                "P12"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Bulletproof Camera",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Bandit",
+              "color": "#f8c333",
+              "ability": "Shock Wire",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MP7",
+                "M870"
+              ],
+              "secondaryWeapons": [
+                "Keratos .357",
+                "P12"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Nitro Cell"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Frost",
+              "color": "#00789e",
+              "ability": "Welcome Mat",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "9mm C1",
+                "Super 90"
+              ],
+              "secondaryWeapons": [
+                "ITA12S",
+                "Mk1 9mm"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Valkyrie",
+              "color": "#c1922d",
+              "ability": "Black Eye",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MPX",
+                "SPAS-12"
+              ],
+              "secondaryWeapons": [
+                "D-50",
+                "Glaive-12"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact Grenade",
+                "Nitro Cell"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Caveira",
+              "color": "#488a40",
+              "ability": "Silent Step",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "M12",
+                "SPAS-15"
+              ],
+              "secondaryWeapons": [
+                "Luison"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact Grenade",
+                "Proximity Alarm",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Echo",
+              "color": "#9a283f",
+              "ability": "Yokai",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MP5SD",
+                "SuperNova"
+              ],
+              "secondaryWeapons": [
+                "P229",
+                "Bearing 9"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Impact Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Mira",
+              "color": "#702f8e",
+              "ability": "Black Mirror",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Vector .45 ACP",
+                "ITA12L"
+              ],
+              "secondaryWeapons": [
+                "ITA12S",
+                "USP40"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Nitro Cell",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Lesion",
+              "color": "#ab4825",
+              "ability": "Gu",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "T-5 SMG",
+                "SIX12 SD"
+              ],
+              "secondaryWeapons": [
+                "Q-929"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Observation Blocker",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Ela",
+              "color": "#339999",
+              "ability": "Grzmot Mine",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Scorpion EVO 3 A1",
+                "FO-12"
+              ],
+              "secondaryWeapons": [
+                "RG15"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Impact Grenade",
+                "Barbed Wire"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Vigil",
+              "color": "#c4cecf",
+              "ability": "ERC-7",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "K1A",
+                "BOSG.12.2"
+              ],
+              "secondaryWeapons": [
+                "C75 Auto",
+                "SMG-12"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact Grenade",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Maestro",
+              "color": "#929637",
+              "ability": "Evil Eye",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "ALDA 5.56",
+                "ACS12"
+              ],
+              "secondaryWeapons": [
+                "Bailiff 410",
+                "Keratos .357"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Impact Grenade",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Alibi",
+              "color": "#929637",
+              "ability": "Prisma",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Mx4 Storm",
+                "ACS12"
+              ],
+              "secondaryWeapons": [
+                "Bailiff 410",
+                "Keratos .357"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Proximity Alarm",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Clash",
+              "color": "#70808f",
+              "ability": "CCE Shield MK2",
+              "subAbilities": [],
+              "primaryWeapons": [],
+              "secondaryWeapons": [
+                "SPSMG9",
+                "Super Shorty",
+                "P-10C"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Impact Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Kaid",
+              "color": "#a8834f",
+              "ability": "Rtila Electroclaw",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "AUG A3",
+                "TCSG12"
+              ],
+              "secondaryWeapons": [
+                "LFP586",
+                ".44 Mag Semi-Auto"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Observation Blocker",
+                "Nitro Cell"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Mozzie",
+              "color": "#d3005a",
+              "ability": "Pest Launcher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Commando 9",
+                "P10 RONI"
+              ],
+              "secondaryWeapons": [
+                "SDP 9mm",
+                "Super Shorty"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Nitro Cell",
+                "Impact Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Warden",
+              "color": "#2d3b89",
+              "ability": "Glance Smart Glaces",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "M590A1",
+                "MPX",
+                "MBZ-19"
+              ],
+              "secondaryWeapons": [
+                "SMG-12",
+                "P-10C"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Nitro Cell",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Goyo",
+              "color": "#17650b",
+              "ability": "Volcan Shield",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Vector .45 ACP",
+                "TCSG12"
+              ],
+              "secondaryWeapons": [
+                "P229"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact Grenade",
+                "Proximity Alarm",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Wamai",
+              "color": "#2dc6d0",
+              "ability": "MAG-NET System",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "AUG A2",
+                "MP5K"
+              ],
+              "secondaryWeapons": [
+                "Keratos .357",
+                "P12",
+                "Super Shorty"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Proximity Alarm",
+                "Nitro Cell"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Oryx",
+              "color": "#946a97",
+              "ability": "Remah Dash",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "T-5 SMG",
+                "SPAS-12"
+              ],
+              "secondaryWeapons": [
+                "USP40",
+                "Bailiff 410",
+                "Reaper MK2"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Melusi",
+              "color": "#2b7f91",
+              "ability": "Banshee Sonic Defense",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MP5",
+                "Super 90"
+              ],
+              "secondaryWeapons": [
+                "ITA12S",
+                "RG15"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Bulletproof Camera",
+                "Impact Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Aruni",
+              "color": "#d14007",
+              "ability": "Surya Gate",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "P10 RONI",
+                "Mk 14 EBR"
+              ],
+              "secondaryWeapons": [
+                "PRB92"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Thunderbird",
+              "color": "#834237",
+              "ability": "Kona Station",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Spear .308",
+                "SPAS-15",
+                "MBZ-19"
+              ],
+              "secondaryWeapons": [
+                "Bearing 9",
+                "ITA12S",
+                "Q-929"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Barbed Wire",
+                "Bulletproof Camera"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Thorn",
+              "color": "#58761c",
+              "ability": "Razorbloom Shell",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "UZK50Gi",
+                "M870"
+              ],
+              "secondaryWeapons": [
+                "C75 Auto",
+                "1911 TACOPS"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Barbed Wire"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Azami",
+              "color": "#3c63ad",
+              "ability": "Kiba Barrier",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "9x19VSN",
+                "ACS12"
+              ],
+              "secondaryWeapons": [
+                "D-50"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Barbed Wire",
+                "Impact Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Solis",
+              "color": "#cf3314",
+              "ability": "SPEC-IO Electro-Sensor",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "P90",
+                "ITA12L"
+              ],
+              "secondaryWeapons": [
+                "SMG-11"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Proximity Alarm",
+                "Impact Grenade"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Fenrir",
+              "color": "#4f40a7",
+              "ability": "F-NATT Dread Mine",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MP7",
+                "SASG-12"
+              ],
+              "secondaryWeapons": [
+                "5.7 USG"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Bulletproof Camera",
+                "Observation Blocker"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Tubarão",
+              "color": "#397075",
+              "ability": "ZOTO Canister",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "MPX",
+                "AR-15.50"
+              ],
+              "secondaryWeapons": [
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Nitro Cell",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Skopós",
+              "color": "#c128d6",
+              "ability": "Robots",
+              "subAbilities": [
+                "Colossus",
+                "Talos"
+              ],
+              "primaryWeapons": [
+                "PCX-33"
+              ],
+              "secondaryWeapons": [
+                "P229"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Impact Grenade",
+                "Proximity Alarm"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Denari",
+              "color": "#c82127",
+              "ability": "T.R.I.P. Connector",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Scorpion EVO 3 A1",
+                "FMG-9"
+              ],
+              "secondaryWeapons": [
+                "Glaive-12",
+                "P226 Mk 25"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Observation Blocker",
+                "Deployable Shield"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Noor",
+              "color": "#ffd15f",
+              "ability": "Horus Lance Launcher",
+              "subAbilities": [],
+              "primaryWeapons": [
+                "Commando 9",
+                "ALDA 5.56"
+              ],
+              "secondaryWeapons": [
+                "1911 TACOPS",
+                "Bailiff 410"
+              ],
+              "meleeWeapons": [
+                "Knife"
+              ],
+              "primaryEquipments": [
+                "Deployable Shield",
+                "Barbed Wire"
+              ],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            },
+            {
+              "nickName": "Unknown",
+              "color": "#000000",
+              "ability": null,
+              "subAbilities": [],
+              "primaryWeapons": [],
+              "secondaryWeapons": [],
+              "meleeWeapons": [],
+              "primaryEquipments": [],
+              "secondaryEquipments": [],
+              "environment": [
+                "Barricade",
+                "Reinforce"
+              ]
+            }
+          ],
+          "interactions": [
+            "Watch Camera",
+            "Disable Defuser"
+          ],
+          "postures": [
+            "Stand",
+            "Crouch",
+            "Prone",
+            "Run"
+          ]
+        }
+      ]
+    }
+  },
+  "toolGroups": [
+    {
+      "id": "main",
+      "tools": [
+        {
+          "id": "wand",
+          "name": "Modify element",
+          "type": "button"
+        },
+        {
+          "id": "zoom",
+          "name": "Zoom",
+          "type": "button"
+        },
+        {
+          "id": "clearAll",
+          "name": "Clear",
+          "type": "button"
+        },
+        {
+          "id": "undo",
+          "name": "Undo",
+          "type": "button"
+        },
+        {
+          "id": "redo",
+          "name": "Redo",
+          "type": "button"
+        },
+        {
+          "id": "screenshot",
+          "name": "Screenshot",
+          "type": "button"
+        },
+        {
+          "id": "info",
+          "name": "Info",
+          "type": "button"
+        },
+        {
+          "id": "save",
+          "name": "Save",
+          "type": "button"
+        },
+        {
+          "id": "load",
+          "name": "Load",
+          "type": "button"
+        },
+        {
+          "id": "export",
+          "name": "Export",
+          "type": "button"
+        },
+        {
+          "id": "import",
+          "name": "Import",
+          "type": "button"
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "type": "button"
+        },
+        {
+          "id": "edit",
+          "name": "Change Action Phase Name",
+          "type": "button"
+        },
+        {
+          "id": "copy",
+          "name": "Copy Action Phase",
+          "type": "button"
+        },
+        {
+          "id": "paste",
+          "name": "Paste Action Phase",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "id": "phases",
+      "tools": [
+        {
+          "id": "phaseSelector",
+          "name": "Select Action Phase",
+          "type": "combo"
+        }
+      ]
+    },
+    {
+      "id": "layer",
+      "tools": [
+        {
+          "id": "visibility",
+          "name": "Change Visibility",
+          "type": "checkbox"
+        },{
+          "id": "color",
+          "name": "Change Color",
+          "type": "color"
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "name":"Drawing",
+      "tools": [
+        {
+          "id": "pen",
+          "name": "Pen"
+        },
+        {
+          "id": "line",
+          "name": "Line"
+        },
+        {
+          "id": "arrow",
+          "name": "Arrow"
+        },
+        {
+          "id": "rectangle",
+          "name": "Rectangle"
+        },
+        {
+          "id": "ellipse",
+          "name": "Ellipse"
+        },
+        {
+          "id": "polygon",
+          "name": "Polygon"
+        },
+        {
+          "id": "text",
+          "name": "Text"
+        }
+      ]
+    },
+    {
+      "id": "deleting",
+      "name":"Deleting",
+      "tools": [
+        {
+          "id": "eraser",
+          "name": "Eraser"
+        },
+        {
+          "id": "clear",
+          "name": "Clear"
+        }
+      ]
+    },
+    {
+      "id": "weapons",
+      "name":"Weapons"
+    },
+    {
+      "id": "equipments",
+      "name":"Equipments"
+    },
+    {
+      "id": "environment",
+      "name":"Environment"
+    },
+    {
+      "id": "interactions",
+      "name":"Interactions"
+    },
+    {
+      "id": "postures",
+      "name":"Postures"
+    },
+    {
+      "id": "specificTools",
+      "tools": [
+        {
+          "id": "styleSelector",
+          "name": "Select Drawing Style",
+          "type": "combo",
+          "values": [
+            {
+              "name": "Full",
+              "value": null
+            },
+            {
+              "name": "Dash 2",
+              "value": "2"
+            },
+            {
+              "name": "Dash 4",
+              "value": "4"
+            },
+            {
+              "name": "Dash 1 2",
+              "value": "1 2"
+            },
+            {
+              "name": "Dash 1 4",
+              "value": "1 4"
+            },
+            {
+              "name": "Dash 2 1",
+              "value": "2 1"
+            },
+            {
+              "name": "Dash 4 1",
+              "value": "4 1"
+            },
+            {
+              "name": "Dash 2 1 1 1",
+              "value": "2 1 1 1"
+            },
+            {
+              "name": "Dash 4 1 1 1",
+              "value": "4 1 1 1"
+            }
+          ]
+        },
+        {
+          "id": "stratSize",
+          "name": "Change Size",
+          "label": "Size: $0",
+          "type": "range"
+        },
+        {
+          "id": "stratAngle",
+          "name": "Change Angle",
+          "label": "Angle: $0",
+          "type": "range"
+        },
+        {
+          "id": "stratIconHFlip",
+          "name": "Horizontal Flip",
+          "label": "H. Flip",
+          "type": "checkbox"
+        }
+        ,
+        {
+          "id": "stratIconVFlip",
+          "name": "Vertical Flip",
+          "label": "V. Flip",
+          "type": "checkbox"
+        }
+      ]
+    }
+  ]
+}

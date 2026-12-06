@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10151b">
+  <title>R6 离线地图</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <button class="map-switch" id="map-switch" type="button" aria-label="选择地图" aria-haspopup="dialog">
+        <span class="app-mark" aria-hidden="true">R6</span>
+        <span class="map-heading"><strong id="map-name">离线地图</strong><span id="map-subtitle">29 张地图 · 离线可用</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="top-actions">
+        <button class="tool" id="compare-button" type="button" aria-label="切换双层对照" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg><span>对照</span></button>
+        <button class="tool marker-button" id="marker-button" type="button" aria-label="打开标注图标库" aria-pressed="false" aria-expanded="false"><span class="marker-icon" aria-hidden="true"></span><span>标注</span><span class="marker-count" id="marker-count">0</span></button>
+        <button class="tool drawing-entry" id="drawing-button" type="button" aria-label="画笔" aria-pressed="false" title="画笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14l-1 7Z"/></svg></button>
+        <button class="tool recenter-tool" id="recenter-map" type="button" aria-label="地图复位，回到室内中心并保留缩放和旋转" title="回到各楼层共用的室内中心，保留当前缩放和旋转" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/></svg><span>复位</span></button>
+        <button class="tool angle-tool" id="rotation-button" type="button" aria-label="调整地图旋转" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg><span id="angle-label">0°</span></button>
+        <button class="tool" id="layers-button" type="button" aria-label="地图图层" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>图层</span></button>
+        <button class="icon-button" id="hide-controls" type="button" aria-label="隐藏工具栏，全屏看图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+      </div>
+    </header>
+
+    <main id="map-stage" class="map-stage" aria-label="触控地图">
+      <section class="map-pane" id="left-pane" aria-label="地图左视图"><div class="map-canvas" id="map-left"></div><span class="floor-badge" id="left-badge">地图</span></section>
+      <section class="map-pane" id="right-pane" aria-label="地图右视图" hidden><div class="map-canvas" id="map-right"></div><span class="floor-badge" id="right-badge"></span></section>
+      <div class="map-message" id="map-message" role="status" aria-live="polite"><div class="message-card"><span class="loading-ring" id="loading-ring" aria-hidden="true"></span><strong id="message-title">正在读取内置地图…</strong><p id="message-detail">首次载入可能需要几秒钟</p><button id="retry-map" class="primary-button" type="button" hidden>重新载入</button></div></div>
+      <div class="gesture-hint" id="gesture-hint">单指拖动<span>·</span>双指缩放与旋转</div>
+    </main>
+
+    <footer class="bottombar" id="bottombar">
+      <div class="marker-tools" id="marker-tools" role="toolbar" aria-label="红点工具" data-no-gesture hidden><span id="marker-summary">0 个红点</span><span class="marker-hint" id="marker-hint" hidden>点图添加 · 点红点删除 · 左右同步</span><button type="button" id="marker-undo" aria-label="撤销红点操作" disabled>撤销</button><button type="button" id="marker-clear" disabled>清空</button><button type="button" id="marker-done">完成</button></div>
+      <div id="save-status" class="save-status" role="status" aria-live="polite" hidden><span id="save-status-text"></span><button id="save-retry" class="drawing-text-button" type="button">重试保存</button></div>
+      <button id="drawing-retry" class="drawing-text-button" type="button" title="笔迹读取失败，点击重新读取" hidden>重试画笔</button>
+      <nav class="floor-chips" id="floor-chips" aria-label="选择楼层"></nav>
+      <div class="compare-floors" id="compare-floors" hidden>
+        <label class="floor-select"><span>左</span><select id="left-floor" aria-label="左侧楼层"></select></label>
+        <button class="icon-button swap-button" id="swap-floors" type="button" aria-label="交换左右楼层和笔迹" title="交换左右楼层和笔迹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-4-4m5 14H5l4 4"/></svg></button>
+        <label class="floor-select"><span>右</span><select id="right-floor" aria-label="右侧楼层"></select></label>
+      </div>
+      <div class="view-actions" id="view-actions"><button class="icon-button" id="zoom-out" type="button" aria-label="缩小地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="icon-button" id="zoom-in" type="button" aria-label="放大地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button class="fit-button" id="fit-map" type="button" aria-label="地图适应屏幕并恢复正向"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12h8m-4-4v8"/></svg><span>适屏</span></button></div>
+      <div class="drawing-toolbar" id="drawing-toolbar" role="toolbar" aria-label="画笔工具" hidden>
+        <select id="drawing-pane" aria-label="笔迹操作视窗与楼层" title="同层双视图分别编辑；交换视窗同时交换笔迹"><option value="0">左 · 1F</option></select>
+        <select id="drawing-shape" aria-label="绘制工具"><option value="freehand">自由画笔</option><option value="rectangle">空心矩形</option><option value="triangle">空心三角形</option><option value="circle">空心圆形</option><option value="trapezoid">空心梯形</option><option value="sector">空心扇形</option></select>
+        <button id="drawing-shape-cancel" class="drawing-text-button" type="button" hidden>取消图形</button>
+        <input id="drawing-color" type="color" value="#f04452" aria-label="选色" title="选色">
+        <select id="drawing-width" aria-label="笔宽" title="笔宽"><option value="2">2px</option><option value="4" selected>4px</option><option value="8">8px</option></select>
+        <button class="icon-button" id="drawing-pen" type="button" aria-label="画笔" aria-pressed="true" title="画笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14l-1 7Z"/></svg></button>
+        <button class="icon-button" id="drawing-eraser" type="button" aria-label="橡皮" aria-pressed="false" title="橡皮，擦除整笔"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7-10 10H7l-5-5L14 3ZM7 10l7 7M11 20h10"/></svg></button>
+        <button class="icon-button" id="drawing-undo" type="button" aria-label="撤销" title="撤销当前视窗当前楼层的操作" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 0 14"/></svg></button>
+        <button class="icon-button" id="drawing-redo" type="button" aria-label="前进" title="前进，恢复当前视窗当前楼层刚撤销的操作" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 5 5-5 5M21 9H11a7 7 0 0 0 0 14"/></svg></button>
+        <button class="drawing-text-button" id="drawing-clear" type="button" aria-label="清除当前视窗当前楼层的笔迹" title="清除当前视窗笔迹，可撤销" disabled>清除</button>
+        <span class="drawing-status" id="drawing-status" aria-live="polite" title="画笔、橡皮、撤销、前进和清除只操作当前视窗当前楼层">0 笔</span>
+        <button class="drawing-text-button drawing-done" id="drawing-done" type="button" aria-label="完成绘画">完成</button>
+      </div>
+      <div class="annotation-toolbar drawing-toolbar" id="annotation-toolbar" role="toolbar" aria-label="图标标注工具" hidden>
+        <select id="annotation-pane" aria-label="标注操作视窗与楼层"></select>
+        <span id="annotation-status" class="annotation-status" role="status" aria-live="polite">选择图标后点地图放置</span>
+        <button class="drawing-text-button" id="annotation-choose" type="button">图标库</button>
+        <button class="drawing-text-button" id="annotation-replace" type="button" disabled>更换</button>
+        <button class="drawing-text-button" id="annotation-properties" type="button" disabled>属性</button>
+        <button class="drawing-text-button" id="annotation-delete" type="button" disabled>删除</button>
+        <button class="drawing-text-button" id="annotation-undo" type="button" aria-label="撤销标注操作" disabled>撤销</button>
+        <button class="drawing-text-button" id="annotation-redo" type="button" aria-label="前进，恢复撤销的标注操作" disabled>前进</button>
+        <button class="drawing-text-button" id="annotation-clear" type="button" disabled>清空本层</button>
+        <button class="drawing-text-button drawing-done" id="annotation-done" type="button">完成</button>
+      </div>
+      <span class="drawing-priority-badge" id="drawing-priority-badge" role="note" aria-label="同层双视图分别编辑，保存以左侧为准；交换笔迹后仍左侧优先" title="同层双视图分别编辑，保存以左侧为准；交换笔迹后仍左侧优先" hidden>笔迹：左侧优先保存</span>
+    </footer>
+    <button class="reveal-controls icon-button" id="reveal-controls" type="button" aria-label="显示地图工具栏" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="portrait-hint" id="portrait-hint"><span>横屏后地图更清晰</span><button type="button" id="dismiss-portrait" aria-label="关闭横屏提示">×</button></div>
+
+    <section class="floating-panel" id="rotation-panel" aria-label="旋转地图" hidden>
+      <div class="panel-title"><strong>旋转地图</strong><span id="rotation-value">0°</span></div>
+      <input id="rotation-range" type="range" min="-180" max="180" step="1" value="0" aria-label="地图旋转角度">
+      <div class="rotation-actions"><button type="button" id="rotate-left">−15°</button><button type="button" id="rotate-reset">正向 0°</button><button type="button" id="rotate-right">+15°</button></div>
+      <p>角度按钮围绕室内中心旋转，各楼层共用。双指操作跟随触点，双视图同步。</p>
+    </section>
+    <section class="floating-panel layers-panel" id="layers-panel" aria-label="地图图层" hidden>
+      <div class="panel-title"><strong>地图图层</strong><span>显示 / 隐藏</span></div>
+      <label><span>房间名称与报点</span><input id="layer-labels" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+      <label><span>目标点</span><input id="layer-objectives" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+      <label><span>墙面、楼梯等细节</span><input id="layer-details" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+      <button id="export-open" class="update-entry export-entry" type="button"><span>导出完整楼层图片</span><span>含标注与笔迹</span></button>
+    </section>
+
+    <aside id="annotations-panel" class="annotations-panel" aria-labelledby="annotations-title" data-no-gesture hidden>
+      <header class="annotation-heading"><button id="annotation-back" class="icon-button" type="button" aria-label="返回上级标注菜单" hidden>‹</button><strong id="annotations-title">标注图标库</strong><button id="annotation-settings-toggle" class="drawing-text-button" type="button" aria-expanded="false" aria-controls="annotation-settings">设置</button><button id="annotations-close" class="icon-button" type="button" aria-label="收起标注面板">×</button></header>
+      <div class="annotation-quick-row" id="annotation-quick-row" role="group" aria-label="基础标记"><button id="annotation-red-point" type="button"><span class="marker-icon" aria-hidden="true"></span><strong>红点标记</strong><span class="red-point-hint">点图添加 · 左右同步</span></button></div>
+      <div id="annotation-library" class="annotation-library">
+        <nav id="annotation-tabs" class="annotation-tabs" aria-label="标注分类"><button type="button" data-category="recent">最近</button><button type="button" data-category="operator">干员</button><button type="button" data-category="ability">专属技能</button><button type="button" data-category="equipment">通用装备</button></nav>
+        <div class="annotation-filter-row"><input id="annotation-search" class="annotation-search" type="search" placeholder="搜索干员或装备" aria-label="搜索干员、技能或装备" autocomplete="off" spellcheck="false"><div id="annotation-sides" class="annotation-sides" role="group" aria-label="原始阵营"><button type="button" data-side="attack" aria-label="进攻方">攻</button><button type="button" data-side="defense" aria-label="防守方">守</button></div></div>
+        <section id="annotation-settings" class="annotation-settings" aria-label="放置设置和快捷功能" hidden>
+          <div class="annotation-shortcuts"><button id="annotation-export" type="button">导出楼层图片</button></div>
+          <div class="annotation-options"><label>放置干员<select id="annotation-owner" aria-label="通用装备放置干员"><option value="">未指定</option></select></label><label class="annotation-check"><input id="annotation-continuous" type="checkbox">连续放置</label><div class="annotation-size-control" role="group" aria-label="新图标默认大小"><span class="annotation-size-heading">新图标默认大小<output id="annotation-size-value" for="annotation-size">28.0 px</output></span><input id="annotation-size" type="range" min="1" max="96" step="any" value="28" aria-label="新图标默认大小，当前屏幕像素" aria-describedby="annotation-size-hint"><span class="annotation-size-adjust"><button id="annotation-size-decrease" type="button" aria-label="新图标默认大小减小 1 像素">−</button><input id="annotation-size-number" type="number" min="0" step="any" value="28" inputmode="decimal" aria-label="输入新图标默认大小，当前屏幕像素"><span>px</span><button id="annotation-size-increase" type="button" aria-label="新图标默认大小增大 1 像素">+</button></span></div></div>
+          <p id="annotation-size-hint" class="annotation-note annotation-size-hint">仅影响接下来放置的图标；已放置图标可长按单独调整。所有图标随地图缩放。</p>
+        </section>
+        <p id="annotation-library-note" class="annotation-note annotation-library-note">选好后收起面板，点地图放置；双指操作地图。</p>
+        <div id="annotation-items" class="annotation-items" aria-label="可用图标"></div>
+        <p id="annotation-empty" class="annotation-note" hidden>没有找到图标，试试中文或英文名称。</p>
+      </div>
+      <form id="annotation-property-form" class="annotation-property-form" hidden>
+        <div class="annotation-property-actions"><button class="primary-button" id="annotation-properties-save" type="submit">保存属性</button><button class="drawing-text-button" id="annotation-properties-cancel" type="button">取消</button></div>
+        <p id="annotation-properties-preview-note" class="annotation-note">改动实时预览，保存后保留；取消丢弃，关闭还原地图。尺寸单独立即保存。</p>
+        <p id="annotation-property-name" class="annotation-property-name"></p>
+        <label>放置干员<select id="annotation-property-owner" aria-label="修改放置干员"></select></label>
+        <label>干员颜色<input id="annotation-owner-color" type="color" value="#94a3b8" aria-label="此干员全部装备的颜色"></label>
+        <p class="annotation-note">色框表示放置干员；改色会更新该干员在本地图的所有标注。</p>
+        <label>当前控制方<select id="annotation-controller"><option value="attack">进攻方</option><option value="defense">防守方</option></select></label>
+        <button id="annotation-restore-owner" class="drawing-text-button" type="button">恢复原控制方</button>
+        <label>工作状态<select id="annotation-condition"><option value="normal">正常</option><option value="jammed">受干扰</option><option value="destroyed">已摧毁</option></select></label>
+        <label>变化来源<input id="annotation-source" type="text" maxlength="80" placeholder="例如 Mozzie、Brava"></label>
+        <label>查看权限<select id="annotation-access"><option value="none">未标记</option><option value="attack">进攻方可查看</option><option value="defense">防守方可查看</option><option value="both">双方可查看</option></select></label>
+        <div class="annotation-size-control" role="group" aria-label="所选图标大小"><span class="annotation-size-heading">所选图标大小<output id="annotation-property-size-value" for="annotation-property-size">28.0 px</output></span><input id="annotation-property-size" type="range" min="1" max="96" step="any" value="28" aria-label="所选图标大小，当前屏幕像素" aria-describedby="annotation-property-size-hint"><span class="annotation-size-adjust"><button id="annotation-property-size-decrease" type="button" aria-label="所选图标减小 1 像素">−</button><input id="annotation-property-size-number" type="number" min="0" step="any" value="28" inputmode="decimal" aria-label="输入所选图标大小，当前屏幕像素"><span>px</span><button id="annotation-property-size-increase" type="button" aria-label="所选图标增大 1 像素">+</button></span><small id="annotation-property-size-hint">仅调整此图标，立即生效；随地图缩放，无需保存属性。</small></div>
+        <label>备注<input id="annotation-note" type="text" maxlength="160" placeholder="选中时查看，不常驻地图"></label>
+        <p id="annotation-properties-error" class="annotation-note" role="status"></p>
+      </form>
+    </aside>
+
+    <div id="export-dialog" class="updates-backdrop" hidden>
+      <section class="updates-sheet export-sheet" role="dialog" aria-modal="true" aria-labelledby="export-title">
+        <header class="updates-heading"><div><h1 id="export-title">导出完整楼层</h1><p id="export-map-name"></p></div><button class="icon-button" id="export-close" type="button" aria-label="取消并关闭楼层导出">×</button></header>
+        <div class="updates-content">
+          <p class="annotation-note">按完整地图坐标绘制，包含红点、图标、工事及笔迹，不受当前视角缩放或工具栏影响。每层一张 PNG。</p>
+          <fieldset id="export-floor-list" class="export-floor-list"><legend>选择楼层</legend></fieldset>
+          <div class="export-select-actions"><button id="export-all" class="drawing-text-button" type="button">全选</button><button id="export-none" class="drawing-text-button" type="button">取消全选</button></div>
+          <label class="export-resolution">图片清晰度<select id="export-resolution"><option value="4096">清晰 · 长边 4096 像素</option><option value="6144">超清 · 长边 6144 像素（更占内存）</option></select></label>
+          <p id="export-dimensions" class="annotation-note"></p>
+          <p class="annotation-note">整层笔迹采用当前已保存版本；同层双视图以左侧笔迹为准。高精度输出无法增加地图原素材的细节。</p>
+          <p id="export-status" class="update-status" role="status" aria-live="polite">图片保存到相册的 Pictures/R6Maps。</p>
+          <ul id="export-results" class="export-results" hidden></ul>
+        </div>
+        <div class="updates-actions"><button id="export-start" class="primary-button" type="button">导出到相册</button></div>
+      </section>
+    </div>
+
+    <div class="picker-backdrop" id="map-picker" hidden>
+      <section class="map-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+        <div class="picker-heading"><div><h1 id="picker-title">选择地图</h1><p id="picker-count">29 张地图已内置，可直接离线查看</p></div><button class="icon-button" id="close-picker" type="button" aria-label="关闭地图选择"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <button class="update-entry" id="update-open" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg>资料更新</span><span id="update-badge">检查与设置</span></button>
+        <button class="update-entry" id="help-open" type="button" aria-haspopup="dialog" aria-controls="help-dialog"><span>使用说明</span><span>操作与新功能</span></button>
+        <label class="map-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="map-search" type="search" placeholder="搜索中文或英文地图名" aria-label="搜索地图" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <div class="map-grid" id="map-grid"></div><p class="empty-search" id="empty-search" hidden>没有找到这张地图，试试英文名称。</p>
+        <div class="picker-footnote">R6 Calls / Ubisoft 地图资源 · 仅供个人离线使用</div>
+      </section>
+    </div>
+    <div class="updates-backdrop help-backdrop" id="help-dialog" hidden>
+      <section class="updates-sheet help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <header class="updates-heading"><div><h1 id="help-title">使用说明</h1><p>地图选择菜单 → 使用说明 · v15</p></div><button id="help-close" class="icon-button" type="button" aria-label="关闭使用说明">×</button></header>
+        <div class="updates-content help-content">
+          <section><h2>看图与复位</h2><p>单指拖动，双指缩放、旋转。＋／－ 以视窗中心缩放；双击触点放大。“复位”将室内中心移回视窗中央，保留缩放和角度。每张地图的所有楼层及左右窗口共用同一室内中心；顶部角度按钮围绕此点旋转，双指仍跟随触点操作。“适屏”完整显示地图并恢复正向。旧视角会继续保留，点击复位即可回到新中心。</p></section>
+          <section><h2>左右对照</h2><p>顶部“对照”切换双视图，底部选左右楼层或交换。移动、缩放、旋转同步；图标同层同步，笔迹可分别绘制。同层笔迹以当前左侧保存，交换后优先级一起交换。</p></section>
+          <section><h2>图标微调与属性</h2><p>“标注”选图标后点地图放置。长按已有图标只选中进入编辑，可继续拖动微调；选中图标会短暂提亮并保持柔和高亮，提示当前编辑对象；点底部“属性”打开面板。改动实时预览，顶部“保存属性”正式保留；取消或退出面板恢复未保存的属性。干员配色在同一地图各楼层共享；撤销当前楼层时，保留其他楼层后来采用或修改的颜色。每个图标的大小独立，尺寸滑条立即保存；图库默认大小只影响新图标。</p></section>
+          <section><h2>画笔与空心图形</h2><p>开启画笔后，在底部选择自由画笔或图形，可横向滑动工具栏。矩形、梯形点两个对角；圆形点圆心和圆周；三角形依次点三个顶点；扇形依次点圆心、起始半径、结束方向（使用不超过 180° 的短弧）。圆弧超出地图边界时自动收小半径。按底部步骤提示完成。“取消图形”放弃未完成的形状。</p><p>颜色和线宽沿用画笔。双指仍能操作地图，同时取消未完成图形；完整图形随地图缩放、旋转并自动保存。橡皮碰到轮廓擦除整个图形；撤销、前进与清除同笔迹。撤销记录不跨地图或重启保留。</p></section>
+          <section><h2>红点与保存</h2><p>打开“标注”，点击面板顶部常驻的“红点标记”，无需展开设置。点空白添加、点红点删除；左右同步。地图、最终笔迹和图标自动保留，保存失败时按黑框中的重试按钮处理。</p></section>
+          <section><h2>高清导出</h2><p>“图层 → 导出完整楼层图片”，勾选楼层及 4K／6K，输出完整地图、标注和笔迹到相册 Pictures/R6Maps。导出不受当前视窗裁切影响；6K 占用更多内存。</p></section>
+          <section><h2>资料更新与返回</h2><p>点地图名 → 资料更新，统一检查地图、干员、专属技能、子技能及通用装备图标。可选手动检查或启动检查；发现更新后由你点击下载，不自动下载。新增内容沿用图标放置、属性、缩放、保存和导出的操作；没有中文名称时显示原名。仅更新资料不会改变既有标注坐标。暂不支持的全新交互类型需升级 APK。安卓返回键先关闭菜单，再退出编辑或恢复工具栏，最后退出应用。以后新功能的操作说明会在这里更新。</p></section>
+        </div>
+      </section>
+    </div>
+    <div class="updates-backdrop" id="updates-dialog" hidden>
+      <section class="updates-sheet" role="dialog" aria-modal="true" aria-labelledby="updates-title">
+        <div class="updates-heading"><div><h1 id="updates-title">资料更新</h1><p>地图 · 干员 · 技能与通用道具，已下载资料可离线使用</p></div><button class="icon-button" id="updates-close" type="button" aria-label="关闭资料更新"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="updates-content">
+          <label class="update-setting"><span><strong>启动时自动检查</strong><small id="update-mode-description">仅手动检查，不会在启动时联网</small></span><input id="update-auto" type="checkbox" role="switch" aria-label="启动时自动检查地图和图标资料更新"><span class="switch" aria-hidden="true"></span></label>
+          <p class="update-status" id="update-status" role="status" aria-live="polite">检查地图、干员与道具图标是否更新。</p>
+          <p class="update-last" id="update-last-checked">尚未检查</p>
+          <p class="update-progress" id="update-progress" hidden></p>
+          <ul class="update-list" id="update-list" aria-label="可更新地图与图标资料" hidden></ul>
+          <p class="update-flow-note">检查只比较版本；下载更新需手动确认。地图与图标分别处理，某一类失败仍保留旧资料。下载较大，请留意流量。</p>
+        </div>
+        <div class="updates-actions"><button type="button" id="update-check">检查更新</button><button type="button" id="update-install" class="primary-button" disabled>下载更新</button></div>
+      </section>
+    </div>
+  </div>
+  <script src="bootstrap.js"></script>
+  <script src="map-data.js"></script>
+  <script src="update-http.js"></script>
+  <script src="map-updates.js"></script>
+  <script src="gestures.js"></script>
+  <script src="map-drawings.js"></script>
+  <script src="annotation-catalog.js"></script>
+  <script src="catalog-updates.js"></script>
+  <script src="resource-updates.js"></script>
+  <script src="map-annotations.js"></script>
+  <script src="map-focus.js"></script>
+  <script src="map-engine.js"></script>
+  <script src="map-export.js"></script>
+  <script src="annotations-ui.js"></script>
+  <script src="export-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

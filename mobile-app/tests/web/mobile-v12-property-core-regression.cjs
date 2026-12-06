@@ -1,0 +1,56 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const {runtime}=require('./mobile-annotation-core-regression.cjs');
+const {IDBFactory}=require('fake-indexeddb');
+const api=require('../mobile-app/web/map-annotations.js');
+const cases=[];async function run(){
+ const store=api.createMemoryStore();let r=await runtime({store});
+ try{
+ const e=r.engine, s=()=>e.getState().annotations, drone='equipment-attack-drone';
+ e.setSplit(true);e.setFloors(1,1);await e.flushAnnotations();
+ e.chooseAnnotation(drone,{owner:'op-brava'});r.tap(0,.25,.3);const a=s().selectedRecord.id;
+ e.chooseAnnotation(drone,{owner:'op-brava'});r.tap(0,.75,.7);const b=s().selectedRecord.id;
+ e._annotations.selectAt(0,{x:.25,y:.3});await e.flushAnnotations();
+ const initial=await e.getAnnotationFloorSnapshot(1),stored=JSON.stringify(store.snapshot()), originalColor=s().ownerColors['op-brava'];
+ assert.equal(e.previewAnnotation({controllerSide:'defense',condition:'destroyed',source:'Mozzie',note:'draft',access:'both'},'#123abc'),true);
+ assert.equal(s().selectedRecord.condition,'destroyed');assert.equal(s().selectedRecord.note,'draft');assert.equal(s().ownerColors['op-brava'],'#123abc');
+ for(let pane=0;pane<2;pane++){assert.equal(r.nodes(pane)[0].getAttribute('opacity'),'.48');assert.equal(r.nodes(pane)[1].querySelector('rect').getAttribute('stroke'),'#123abc');}
+ cases.push('live property and shared-owner color previews render in both same-floor panes without changing the independent other record attributes');
+ await e.flushAnnotations();assert.deepEqual(await e.getAnnotationFloorSnapshot(1),initial);assert.equal(JSON.stringify(store.snapshot()),stored);
+ cases.push('snapshot/export, pending persistence and flush read only committed attributes and owner colors while an unsaved preview is visible');
+ e.cancelAnnotationPreview();assert.equal(s().selectedRecord.condition,'normal');assert.equal(s().ownerColors['op-brava'],originalColor);assert.equal(r.nodes()[0].getAttribute('opacity'),'1');
+ assert.equal(JSON.stringify(store.snapshot()),stored);
+ cases.push('cancel restores exact saved attributes and owner colors with zero writes and no preview data left in storage');
+ e.previewAnnotation({condition:'jammed',note:'second'},'#abcdef');e.setAnnotationSizePixels(37);const ratio=s().selectedRecord.sizeRatio;
+ let saved=await e.getAnnotationFloorSnapshot(1);assert.equal(saved.records[0].condition,'normal');assert.equal(saved.records[0].note,'');assert.equal(saved.records[0].sizeRatio,ratio);assert.equal(saved.ownerColors['op-brava'],originalColor);
+ assert.equal(s().selectedRecord.condition,'jammed');assert.equal(s().selectedRecord.sizeRatio,ratio);
+ e.cancelAnnotationPreview();assert.equal(s().selectedRecord.sizeRatio,ratio);assert.equal(s().selectedRecord.note,'');
+ cases.push('independent size edits persist immediately without leaking live attribute previews, and cancelling attributes preserves the newly saved size');
+ e.previewAnnotation({condition:'jammed',note:'saved one transaction'},'#abcdef');assert.equal(e.commitAnnotationPreview(),true);assert.equal(s().propertyPreview,false);
+ saved=await e.getAnnotationFloorSnapshot(1);assert.equal(saved.records[0].note,'saved one transaction');assert.equal(saved.ownerColors['op-brava'],'#abcdef');assert.equal(saved.records[0].sizeRatio,ratio);
+ e.undoAnnotation();assert.equal(s().selectedRecord.note,'');assert.equal(s().selectedRecord.sizeRatio,ratio);assert.equal(s().ownerColors['op-brava'],originalColor);
+ e.redoAnnotation();assert.equal(s().selectedRecord.note,'saved one transaction');assert.equal(s().ownerColors['op-brava'],'#abcdef');assert.equal(s().selectedRecord.sizeRatio,ratio);
+ cases.push('save commits the full property form and owner color as one undo/redo transaction without reverting the previous immediate size edit');
+ e.previewAnnotation({note:'discard via selection'},'#010203');e._annotations.selectAt(0,{x:.75,y:.7});assert.equal(s().selectedRecord.id,b);assert.equal(s().propertyPreview,false);assert.equal(s().ownerColors['op-brava'],'#abcdef');
+ assert.equal((await e.getAnnotationFloorSnapshot(1)).records[0].note,'saved one transaction');
+ cases.push('selecting another instance cancels the old property preview and never transfers draft attributes or colors to the next instance');
+ e.previewAnnotation({note:'discard via delete'},'#222222');e.deleteAnnotation();e.undoAnnotation();assert.equal(s().propertyPreview,false);saved=await e.getAnnotationFloorSnapshot(1);assert.equal(saved.records.find(v=>v.id===b).note,'');assert.equal(saved.ownerColors['op-brava'],'#abcdef');
+ cases.push('delete and undo remove committed records only and do not resurrect unsaved attributes or owner colors');
+ e._annotations.selectAt(0,{x:.25,y:.3});e.previewAnnotation({owner:'op-mozzie',condition:'destroyed'},'#654321');
+ assert.equal(s().ownerColors['op-mozzie'],'#654321');assert.equal((await e.getAnnotationFloorSnapshot(1)).ownerColors['op-mozzie'],undefined);
+ e.cancelAnnotationPreview();assert.equal(s().selectedRecord.owner,'op-brava');assert.equal(s().ownerColors['op-mozzie'],undefined);
+ e.previewAnnotation({owner:'op-mozzie',condition:'destroyed'},'#654321');e.commitAnnotationPreview();assert.equal(s().selectedRecord.owner,'op-mozzie');e.undoAnnotation();assert.equal(s().selectedRecord.owner,'op-brava');assert.equal(s().ownerColors['op-mozzie'],'#654321');e.redoAnnotation();assert.equal(s().selectedRecord.owner,'op-mozzie');assert.equal(s().ownerColors['op-mozzie'],'#654321');
+ cases.push('new owner colors stay temporary until saving; undo restores record ownership while retaining the allocated palette cache for hidden floor references, and redo restores ownership');
+ e.previewAnnotation({owner:'op-ash'},null);const automaticColor=s().ownerColors['op-ash'];assert.match(automaticColor,/^#[0-9a-f]{6}$/);assert.notEqual(automaticColor,'#a9b0bb');assert.equal((await e.getAnnotationFloorSnapshot(1)).ownerColors['op-ash'],undefined);e.cancelAnnotationPreview();assert.equal(s().ownerColors['op-ash'],undefined);
+ e.previewAnnotation({owner:'op-ash'},null);assert.equal(s().ownerColors['op-ash'],automaticColor);assert.equal(e.commitAnnotationPreview(),true);assert.equal(s().ownerColors['op-ash'],automaticColor);assert.equal((await e.getAnnotationFloorSnapshot(1)).ownerColors['op-ash'],automaticColor);e.undoAnnotation();assert.equal(s().selectedRecord.owner,'op-mozzie');assert.equal(s().ownerColors['op-ash'],automaticColor);e.redoAnnotation();assert.equal(s().selectedRecord.owner,'op-ash');assert.equal(s().ownerColors['op-ash'],automaticColor);
+ cases.push('an owner without a saved palette entry previews its future automatically assigned color without persisting it, and saving, undo and redo keep that exact preview color');
+ const point=s().selectedRecord;assert.equal(e.previewAnnotation({note:'ignored position',x:.9,y:.9,sizeRatio:.5,itemId:'bad'}),true);assert.equal(s().selectedRecord.x,point.x);assert.equal(s().selectedRecord.y,point.y);assert.equal(s().selectedRecord.sizeRatio,point.sizeRatio);assert.equal(s().selectedRecord.itemId,point.itemId);e.cancelAnnotationPreview();
+ cases.push('property previews accept only form fields and cannot bypass position, catalog identity or per-instance size editing');
+ e.previewAnnotation({note:'discard floor'},'#ff0000');e.setFloors(2,1);await e.flushAnnotations();assert.equal(s().propertyPreview,false);assert.equal((await e.getAnnotationFloorSnapshot(1)).records[0].note,'saved one transaction');
+ e.setFloors(1,1);await e.flushAnnotations();e._annotations.selectAt(0,{x:.25,y:.3});e.previewAnnotation({note:'discard undo'},'#ff0000');e.undoAnnotation();assert.equal(s().propertyPreview,false);assert.notEqual(s().selectedRecord.note,'discard undo');
+ cases.push('floor switches and history navigation cancel preview overlays before applying their own committed operation');
+ e._annotations.selectAt(0,{x:.25,y:.3});e.previewAnnotation({note:'discard app exit'},'#ff0000');await e.endAnnotationSession();assert.equal(s().propertyPreview,false);assert.equal((await e.getAnnotationFloorSnapshot(1)).records[0].note,'saved one transaction');
+ await r.load('othermap');await r.load();assert.equal((await e.getAnnotationFloorSnapshot(1)).records[0].note,'saved one transaction');
+ cases.push('leaving edit mode, ending a session, switching maps and returning retain only saved attributes, never draft overlays');
+ const report={pass:true,cases,scope:'Node/JSDOM shipped engine and SVG renderer with mocked view geometry and in-memory store; no browser or Android device test.'};fs.writeFileSync(path.join(__dirname,'mobile-v12-property-core-regression.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+ }finally{await r.close();}}
+run().catch(e=>{console.error(e);process.exitCode=1});

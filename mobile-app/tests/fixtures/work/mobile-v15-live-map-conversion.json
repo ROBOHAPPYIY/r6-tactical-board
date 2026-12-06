@@ -1,0 +1,19 @@
+{
+  "inputSha256": "8151d75fe284c4338f199cf2a8196a840a4a430fa95e946cb93126f0cdf82b79",
+  "outputSha256": "1b16b81ad9a5d38714d3f38f1b78b11a823e372f7b8f43a4ae98acfe92294f02",
+  "floors": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "viewBox": [
+    0,
+    0,
+    1013.354,
+    570.012
+  ],
+  "pass": true,
+  "bytes": 25514422,
+  "scope": "Fresh official SVG downloaded with Node HTTPS, processed by shipped native validator/canonicalizer on JVM. No Android bitmap or device."
+}

@@ -1,0 +1,53 @@
+const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const { runtime } = require('./mobile-drawing-full-dom-regression.cjs');
+const cases = [];
+async function run() {
+  const r = await runtime();
+  const { win, doc, engine, byId, click } = r;
+  try {
+    assert.ok(byId('help-dialog').hidden);
+    assert.ok(byId('global-settings-dialog').contains(byId('help-open')));
+    assert.equal(byId('map-stage').contains(byId('help-open')), false);
+    click('global-settings-open'); click('help-open');
+    assert.equal(byId('help-dialog').hidden, false);
+    assert.equal(byId('map-picker').inert, true);
+    assert.equal(byId('map-stage').inert, true);
+    assert.equal(doc.activeElement, byId('help-close'));
+    cases.push('help opens through global settings from the top bar, stays outside map gestures and uses a labelled modal with focused controls and inert map');
+    for (const word of ['复位','适屏','双视图','长按','保存属性','矩形','三角形','圆形','梯形','扇形','180°','Pictures/R6Maps','启动检查']) assert.ok(byId('help-dialog').textContent.includes(word), word);
+    assert.equal(byId('help-dialog').querySelectorAll('script,iframe,img,a[href^="http"]').length, 0);
+    cases.push('bundled concise help covers current editing rules, all five shapes, persistence, exports and updates without network content');
+    byId('help-dialog').querySelector('h2').click(); assert.equal(byId('help-dialog').hidden, false);
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key:'Tab', bubbles:true, cancelable:true }));
+    assert.equal(doc.activeElement, byId('task-guide-open'));
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key:'Tab', bubbles:true, cancelable:true }));
+    assert.equal(doc.activeElement, byId('help-text-scale'));
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key:'Tab', shiftKey:true, bubbles:true, cancelable:true }));
+    assert.equal(doc.activeElement, byId('task-guide-open'));
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key:'Tab', shiftKey:true, bubbles:true, cancelable:true }));
+    assert.equal(doc.activeElement, byId('help-close'));
+    assert.equal(win.mobileApp.handleBack(), true);
+    assert.equal(byId('help-dialog').hidden, true); assert.equal(byId('global-settings-dialog').hidden, false); assert.equal(byId('map-picker').hidden, true);
+    assert.equal(doc.activeElement, byId('help-open')); assert.equal(win.mobileApp.handleBack(), true); assert.equal(byId('map-picker').hidden, true);
+    cases.push('help content clicks retain the modal, keyboard focus stays inside, and Android Back returns through settings before returning to the map');
+    click('global-settings-open'); click('help-open'); byId('help-dialog').click(); assert.ok(byId('help-dialog').hidden);
+    click('help-open'); doc.dispatchEvent(new win.KeyboardEvent('keydown', { key:'Escape', bubbles:true, cancelable:true })); assert.ok(byId('help-dialog').hidden);
+    click('help-open'); click('help-close'); assert.ok(byId('help-dialog').hidden); assert.equal(byId('global-settings-dialog').hidden,false); click('global-settings-close');
+    cases.push('backdrop, Escape and explicit close each restore global settings without changing the selected map');
+    click('drawing-button'); r.change('drawing-shape', 'rectangle'); assert.equal(engine.getState().drawing.shape, 'rectangle');
+    assert.equal(engine.getState().drawing.mode, 'pen'); assert.equal(byId('drawing-shape').closest('#drawing-tools-scroll'), byId('drawing-tools-scroll'));
+    r.stroke('left', [[230,170]]); assert.equal(engine.getState().drawing.shapeStep, 1); assert.equal(byId('drawing-shape-cancel').hidden, false);
+    assert.ok(byId('drawing-status').textContent); click('drawing-shape-cancel');
+    assert.equal(engine.getState().drawing.shapePending, false); assert.equal(byId('drawing-shape-cancel').hidden, true); assert.equal(r.strokes('left').length, 0);
+    cases.push('shape picker and step hint operate in the black footer; cancelling an incomplete key-point shape creates no saved stroke');
+    r.stroke('left', [[230,170]]); r.stroke('left', [[310,210]]); assert.equal(r.strokes('left').length, 1);
+    click('drawing-undo'); assert.equal(r.strokes('left').length, 0); click('drawing-redo'); assert.equal(r.strokes('left').length, 1);
+    r.change('drawing-shape','triangle'); r.stroke('left',[[230,170]]); assert.equal(engine.getState().drawing.shapePending,true);
+    click('recenter-map'); assert.equal(engine.getState().drawing.shapePending,false); assert.equal(r.strokes('left').length,1);
+    assert.equal(r.errors.length,0); await engine.flushDrawings();
+    cases.push('actual shape controls commit a rectangle as one undoable stroke and recenter cancels only the unfinished next shape');
+    const result = { pass:true, cases, scope:'Shipped HTML/app/engine under Node/JSDOM with real SVG maps and fake IndexedDB; no browser, device or visual layout claim.' };
+    fs.writeFileSync(path.join(__dirname,'mobile-v12-help-ui-regression.json'), JSON.stringify(result,null,2)+'\n'); console.log(JSON.stringify(result,null,2));
+  } finally { engine.destroy(); win.close(); }
+}
+run().catch(e=>{ console.error(e); process.exitCode=1; });

@@ -1,0 +1,31 @@
+{
+  "checkedAt": 1792781501837,
+  "pass": true,
+  "source": "https://www.r6calls.com/img/maps/bank.svg",
+  "catalogSource": "https://www.r6calls.com/data/dataMap.json",
+  "map": {
+    "maxFloorNumber": 3,
+    "sha256": "1b16b81ad9a5d38714d3f38f1b78b11a823e372f7b8f43a4ae98acfe92294f02",
+    "viewBox": [
+      0,
+      0,
+      1013.354,
+      570.012
+    ],
+    "bytes": 25514422,
+    "scaleFactor": 2,
+    "name": "Bank",
+    "id": "bank",
+    "minFloorNumber": 0,
+    "sourceBytes": 25514422,
+    "revision": 11,
+    "floorIds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "updatedAt": 1792781588744
+  },
+  "network": "Real Java HTTPS, native validate/canonicalize/cache/restart; Android Bitmap uses JVM ImageIO with safe-original fallback, no WebView/device."
+}

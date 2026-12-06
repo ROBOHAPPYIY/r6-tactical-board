@@ -1,0 +1,379 @@
+{
+  "bank": {
+    "center": [
+      0.62583,
+      0.584848
+    ],
+    "bounds": [
+      0.457858,
+      0.327078,
+      0.335944,
+      0.515539
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "bartlett": {
+    "center": [
+      0.616639,
+      0.539449
+    ],
+    "bounds": [
+      0.513762,
+      0.407294,
+      0.205753,
+      0.26431
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "border": {
+    "center": [
+      0.646908,
+      0.441835
+    ],
+    "bounds": [
+      0.542177,
+      0.27935,
+      0.209462,
+      0.32497
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "chalet": {
+    "center": [
+      0.603806,
+      0.629652
+    ],
+    "bounds": [
+      0.500373,
+      0.445174,
+      0.206865,
+      0.368955
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "closequarters": {
+    "center": [
+      0.61952,
+      0.546433
+    ],
+    "bounds": [
+      0.483783,
+      0.250399,
+      0.271473,
+      0.592067
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "club": {
+    "center": [
+      0.651615,
+      0.494441
+    ],
+    "bounds": [
+      0.545582,
+      0.306805,
+      0.212066,
+      0.375272
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "coastline": {
+    "center": [
+      0.626645,
+      0.575757
+    ],
+    "bounds": [
+      0.52916,
+      0.419952,
+      0.19497,
+      0.31161
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "casino": {
+    "center": [
+      0.624276,
+      0.57109
+    ],
+    "bounds": [
+      0.469986,
+      0.235098,
+      0.30858,
+      0.671984
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "consulate": {
+    "center": [
+      0.600151,
+      0.622908
+    ],
+    "bounds": [
+      0.48276,
+      0.474114,
+      0.234781,
+      0.297588
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "district": {
+    "center": [
+      0.5,
+      0.5
+    ],
+    "bounds": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "method": "flat-map-canvas"
+  },
+  "emerald": {
+    "center": [
+      0.606974,
+      0.568811
+    ],
+    "bounds": [
+      0.518202,
+      0.435322,
+      0.177544,
+      0.266978
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "favela": {
+    "center": [
+      0.623428,
+      0.637363
+    ],
+    "bounds": [
+      0.497883,
+      0.411973,
+      0.25109,
+      0.450779
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "fortress": {
+    "center": [
+      0.567297,
+      0.596948
+    ],
+    "bounds": [
+      0.471835,
+      0.428658,
+      0.190923,
+      0.336579
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "hereford": {
+    "center": [
+      0.638632,
+      0.722438
+    ],
+    "bounds": [
+      0.566526,
+      0.58969,
+      0.144213,
+      0.265495
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "house": {
+    "center": [
+      0.607389,
+      0.565908
+    ],
+    "bounds": [
+      0.548608,
+      0.456932,
+      0.117561,
+      0.217951
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "kafe": {
+    "center": [
+      0.654408,
+      0.561092
+    ],
+    "bounds": [
+      0.572656,
+      0.462093,
+      0.163503,
+      0.197997
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "kanal": {
+    "center": [
+      0.637463,
+      0.536244
+    ],
+    "bounds": [
+      0.520717,
+      0.41881,
+      0.233492,
+      0.234867
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "lair": {
+    "center": [
+      0.599822,
+      0.565018
+    ],
+    "bounds": [
+      0.420387,
+      0.229465,
+      0.35887,
+      0.671105
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "labs": {
+    "center": [
+      0.67455,
+      0.617685
+    ],
+    "bounds": [
+      0.572856,
+      0.362986,
+      0.203387,
+      0.509398
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "oregon": {
+    "center": [
+      0.609251,
+      0.584331
+    ],
+    "bounds": [
+      0.471387,
+      0.407981,
+      0.275727,
+      0.352699
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "outback": {
+    "center": [
+      0.612906,
+      0.505007
+    ],
+    "bounds": [
+      0.529992,
+      0.374797,
+      0.165828,
+      0.26042
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "plane": {
+    "center": [
+      0.58443,
+      0.597081
+    ],
+    "bounds": [
+      0.384211,
+      0.280773,
+      0.400437,
+      0.632616
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "skyscraper": {
+    "center": [
+      0.678982,
+      0.537698
+    ],
+    "bounds": [
+      0.521625,
+      0.297458,
+      0.314714,
+      0.48048
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "stadiumalpha": {
+    "center": [
+      0.59857,
+      0.611863
+    ],
+    "bounds": [
+      0.47652,
+      0.383253,
+      0.244099,
+      0.45722
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "stadiumbravo": {
+    "center": [
+      0.615902,
+      0.602861
+    ],
+    "bounds": [
+      0.48206,
+      0.405624,
+      0.267684,
+      0.394473
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "themepark": {
+    "center": [
+      0.63858,
+      0.551745
+    ],
+    "bounds": [
+      0.550613,
+      0.447324,
+      0.175933,
+      0.208842
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "tower": {
+    "center": [
+      0.622256,
+      0.579891
+    ],
+    "bounds": [
+      0.306039,
+      0.163698,
+      0.632433,
+      0.832386
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "villa": {
+    "center": [
+      0.624047,
+      0.455831
+    ],
+    "bounds": [
+      0.529213,
+      0.243454,
+      0.189667,
+      0.424754
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  },
+  "yacht": {
+    "center": [
+      0.600834,
+      0.546102
+    ],
+    "bounds": [
+      0.342287,
+      0.440417,
+      0.517095,
+      0.21137
+    ],
+    "method": "union-nonroof-floor-pic-alpha64-projection005"
+  }
+}

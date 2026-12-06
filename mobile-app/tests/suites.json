@@ -1,0 +1,758 @@
+{
+  "web": [
+    {"script":"mobile-software-release.cjs","report":"mobile-software-release.json","group":"web"},
+    {"script":"mobile-local-icon-labels-regression.cjs","report":"mobile-local-icon-labels-regression.json","group":"web"},
+    {"script":"mobile-map-version-recovery-regression.cjs","report":"mobile-map-version-recovery-regression.json","group":"web"},
+    {"script":"mobile-map-version-protocol-regression.cjs","report":"mobile-map-version-protocol-regression.json","group":"web"},
+    {"script":"mobile-marker-reference-regression.cjs","report":"mobile-marker-reference-regression.json","group":"web"},
+    {"script":"mobile-hidden-floor-backup-regression.cjs","report":"mobile-hidden-floor-backup-regression.json","group":"web"},
+    {"script":"mobile-callout-pagination-regression.cjs","report":"mobile-callout-pagination-regression.json","group":"web"},
+    {"script":"mobile-map-import-audit-regression.cjs","report":"mobile-map-import-audit-regression.json","group":"web"},
+    {"script":"mobile-map-definition-regression.cjs","report":"mobile-map-definition-regression.json","group":"web"},
+    {"script":"mobile-exporter-layer-regression.cjs","report":"mobile-exporter-layer-regression.json","group":"web"},
+    {"script":"mobile-callout-import-tolerance.cjs","report":"mobile-callout-import-tolerance.json","group":"web"},
+    {"script":"mobile-official-map-names-regression.cjs","report":"mobile-official-map-names-regression.json","group":"web"},
+    {
+      "script": "mobile-interface-materials.cjs",
+      "report": "mobile-interface-materials.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-compound-callouts-regression.cjs",
+      "report": "mobile-compound-callouts-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-active-update-timeout-regression.cjs",
+      "report": "mobile-active-update-timeout-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-update-selection-regression.cjs",
+      "report": "mobile-update-selection-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-spawn-search-filter-regression.cjs",
+      "report": "mobile-spawn-search-filter-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-personal-layers-notes-regression.cjs",
+      "report": "mobile-personal-layers-notes-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-drawing-lines-palette-regression.cjs",
+      "report": "mobile-drawing-lines-palette-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-swap-floors-regression.cjs",
+      "report": "mobile-swap-floors-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-callout-editor-draft-regression.cjs",
+      "report": "mobile-callout-editor-draft-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-view-link-regression.cjs",
+      "report": "mobile-view-link-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-split-anchor-regression.cjs",
+      "report": "mobile-split-anchor-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-split-resize-regression.cjs",
+      "report": "mobile-split-resize-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-floor-render-regression.cjs",
+      "report": "mobile-floor-render-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-layer-toggle-regression.cjs",
+      "report": "mobile-layer-toggle-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-callout-search-regression.cjs",
+      "report": "mobile-callout-search-regression.json",
+      "group": "resources"
+    },
+    {
+      "script": "mobile-callout-marker-regression.cjs",
+      "report": "mobile-callout-marker-regression.json",
+      "group": "resources"
+    },
+    {
+      "script": "mobile-callout-source-date-regression.cjs",
+      "report": "mobile-callout-source-date-regression.json",
+      "group": "resources"
+    },
+    {
+      "script": "mobile-multiline-callout-regression.cjs",
+      "report": "mobile-multiline-callout-regression.json",
+      "group": "resources"
+    },
+    {
+      "script": "mobile-callout-backup-regression.cjs",
+      "report": "mobile-callout-backup-regression.json",
+      "group": "resources"
+    },
+    {
+      "script": "mobile-map-callouts-regression.cjs",
+      "report": "mobile-map-callouts-regression.json",
+      "group": "resources"
+    },
+    {
+      "script": "mobile-ux-save-navigation-regression.cjs",
+      "report": "mobile-ux-save-navigation-regression.json",
+      "group": "ux"
+    },
+    {
+      "script": "mobile-ux-gesture-regression.cjs",
+      "report": "mobile-ux-gesture-regression.json",
+      "group": "ux"
+    },
+    {
+      "script": "mobile-tactical-plans-regression.cjs",
+      "report": "mobile-tactical-plans-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-ux-backup-regression.cjs",
+      "report": "mobile-ux-backup-regression.json",
+      "group": "ux"
+    },
+    {
+      "script": "mobile-ux-icon-search-regression.cjs",
+      "report": "mobile-ux-icon-search-regression.json",
+      "group": "ux"
+    },
+    {
+      "script": "mobile-polish-clarity-regression.cjs",
+      "report": "mobile-polish-clarity-regression.json",
+      "group": "polish"
+    },
+    {
+      "script": "mobile-portrait-shortcuts-regression.cjs",
+      "report": "mobile-portrait-shortcuts-regression.json",
+      "group": "polish"
+    },
+    {
+      "script": "mobile-export-progress-regression.cjs",
+      "report": "mobile-export-progress-regression.json",
+      "group": "polish"
+    },
+    {
+      "script": "mobile-library-dock-regression.cjs",
+      "report": "mobile-library-dock-regression.json",
+      "group": "product"
+    },
+    {
+      "script": "mobile-task-guide-regression.cjs",
+      "report": "mobile-task-guide-regression.json",
+      "group": "product"
+    },
+    {
+      "script": "mobile-product-clarity-integration.cjs",
+      "report": "mobile-product-clarity-integration.json",
+      "group": "product"
+    },
+    {
+      "script": "mobile-help-reading-regression.cjs",
+      "report": "mobile-help-reading-regression.json",
+      "group": "product"
+    },
+    {
+      "script": "mobile-map-library-regression.cjs",
+      "report": "mobile-map-library-regression.json",
+      "group": "usability"
+    },
+    {
+      "script": "mobile-map-library-integration.cjs",
+      "report": "mobile-map-library-integration.json",
+      "group": "usability"
+    },
+    {
+      "script": "mobile-usability-feedback-regression.cjs",
+      "report": "mobile-usability-feedback-regression.json",
+      "group": "usability"
+    },
+    {
+      "script": "mobile-backup-export-usability-regression.cjs",
+      "report": "mobile-backup-export-usability-regression.json",
+      "group": "usability"
+    },
+    {
+      "script": "mobile-map-center-regression.cjs",
+      "report": "mobile-map-center-regression.json",
+      "group": "global-settings"
+    },
+    {
+      "script": "mobile-map-center-integration.cjs",
+      "report": "mobile-map-center-integration.json",
+      "group": "global-settings"
+    },
+    {
+      "script": "mobile-startup-brand-regression.cjs",
+      "report": "mobile-startup-brand-regression.json",
+      "group": "global-settings"
+    },
+    {
+      "script": "mobile-global-settings-integration.cjs",
+      "report": "mobile-global-settings-integration.json",
+      "group": "global-settings"
+    },
+    {
+      "script": "mobile-global-settings-regression.cjs",
+      "report": "mobile-global-settings-regression.json",
+      "group": "global-settings"
+    },
+    {
+      "script": "mobile-portrait-label-regression.cjs",
+      "report": "mobile-portrait-label-regression.json",
+      "group": "global-settings"
+    },
+    {
+      "script": "mobile-portrait-functional-regression.cjs",
+      "report": "mobile-portrait-functional-regression.json",
+      "group": "v18-patch"
+    },
+    {
+      "script": "mobile-continuous-library-regression.cjs",
+      "report": "mobile-continuous-library-regression.json",
+      "group": "v18-patch"
+    },
+    {
+      "script": "mobile-default-icon-25px-regression.cjs",
+      "report": "mobile-default-icon-25px-regression.json",
+      "group": "v18-patch"
+    },
+    {
+      "script": "mobile-v18-layout-integration-regression.cjs",
+      "report": "mobile-v18-layout-integration-regression.json",
+      "group": "v18"
+    },
+    {
+      "script": "mobile-v18-portrait-ui-regression.cjs",
+      "report": "mobile-v18-portrait-ui-regression.json",
+      "group": "v18"
+    },
+    {
+      "script": "mobile-v18-layout-engine-regression.cjs",
+      "report": "mobile-v18-layout-engine-regression.json",
+      "group": "v18"
+    },
+    {
+      "script": "mobile-gesture-regression.cjs",
+      "report": "mobile-gesture-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-ui-regression.cjs",
+      "report": "mobile-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-engine-regression.cjs",
+      "report": "mobile-engine-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-full-dom-regression.cjs",
+      "report": "mobile-full-dom-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-marker-gesture-regression.cjs",
+      "report": "mobile-marker-gesture-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-marker-ui-regression.cjs",
+      "report": "mobile-marker-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-marker-engine-regression.cjs",
+      "report": "mobile-marker-engine-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-marker-full-dom-regression.cjs",
+      "report": "mobile-marker-full-dom-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-update-core-regression.cjs",
+      "report": "mobile-update-core-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-update-ui-regression.cjs",
+      "report": "mobile-update-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-update-full-dom-regression.cjs",
+      "report": "mobile-update-full-dom-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-drawing-gesture-regression.cjs",
+      "report": "mobile-drawing-gesture-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-drawing-ui-regression.cjs",
+      "report": "mobile-drawing-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-drawing-engine-regression.cjs",
+      "report": "mobile-drawing-engine-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-drawing-full-dom-regression.cjs",
+      "report": "mobile-drawing-full-dom-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-floor-drawing-regression.cjs",
+      "report": "mobile-floor-drawing-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-floor-drawing-full-dom-regression.cjs",
+      "report": "mobile-floor-drawing-full-dom-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-annotation-core-regression.cjs",
+      "report": "mobile-annotation-core-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-annotation-ui-regression.cjs",
+      "report": "mobile-annotation-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-export-ui-regression.cjs",
+      "report": "mobile-export-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-catalog-regression.cjs",
+      "report": "mobile-catalog-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-export-full-dom-regression.cjs",
+      "report": "mobile-export-full-dom-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-icon-size-core-regression.cjs",
+      "report": "mobile-icon-size-core-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-icon-size-ui-regression.cjs",
+      "report": "mobile-icon-size-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-icon-size-export-regression.cjs",
+      "report": "mobile-icon-size-export-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v8-app-regression.cjs",
+      "report": "mobile-v8-app-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v8-annotation-regression.cjs",
+      "report": "mobile-v8-annotation-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v8-usability-regression.cjs",
+      "report": "mobile-v8-usability-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v8-export-regression.cjs",
+      "report": "mobile-v8-export-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v9-sizes-regression.cjs",
+      "report": "mobile-v9-sizes-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v9-gestures-regression.cjs",
+      "report": "mobile-v9-gestures-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v9-ui-regression.cjs",
+      "report": "mobile-v9-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v9-layers-export-regression.cjs",
+      "report": "mobile-v9-layers-export-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v9-frame-regression.cjs",
+      "report": "mobile-v9-frame-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v9-ui-performance-regression.cjs",
+      "report": "mobile-v9-ui-performance-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v12-hold-regression.cjs",
+      "report": "mobile-v12-hold-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v12-property-core-regression.cjs",
+      "report": "mobile-v12-property-core-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v12-property-ui-regression.cjs",
+      "report": "mobile-v12-property-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v12-geometry-regression.cjs",
+      "report": "mobile-v12-geometry-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v12-help-ui-regression.cjs",
+      "report": "mobile-v12-help-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v13-history-regression.cjs",
+      "report": "mobile-v13-history-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v13-atomic-regression.cjs",
+      "report": "mobile-v13-atomic-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v13-ui-regression.cjs",
+      "report": "mobile-v13-ui-regression.json",
+      "group": "web"
+    },
+    {
+      "script": "mobile-v10-recenter-review.cjs",
+      "report": "mobile-v10-recenter-review.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v11-zoom-review.cjs",
+      "report": "mobile-v11-zoom-review.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v12-independent-hold-help-review.cjs",
+      "report": "mobile-v12-integration-review.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v12-properties-review.cjs",
+      "report": "mobile-v12-properties-review.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v14-center-independent-review.cjs",
+      "report": "mobile-v14-center-independent-review.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v14-focus-load-regression.cjs",
+      "report": "mobile-v14-focus-load-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v14-center-map-sweep.cjs",
+      "report": "mobile-v14-center-map-sweep.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v14-focus-runtime-regression.cjs",
+      "report": "mobile-v14-focus-runtime-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v14-focus-map-sampling-regression.cjs",
+      "report": "mobile-v14-focus-map-sampling-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-template-regression.cjs",
+      "report": "mobile-v15-template-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-palette-regression.cjs",
+      "report": "mobile-v15-palette-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-redpoint-regression.cjs",
+      "report": "mobile-v15-redpoint-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-resource-web-regression.cjs",
+      "report": "mobile-v15-resource-web-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-web-update-http-regression.cjs",
+      "report": "mobile-v15-web-update-http-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-native-web-live-regression.cjs",
+      "report": "mobile-v15-native-web-live-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v15-live-map-center-regression.cjs",
+      "report": "mobile-v15-live-map-center-regression.json",
+      "group": "history"
+    },
+    {
+      "script": "mobile-v17-updates-regression.cjs",
+      "report": "mobile-v17-updates-regression.json",
+      "group": "v17"
+    },
+    {
+      "script": "mobile-storage-reconnect-regression.cjs",
+      "report": "mobile-storage-reconnect-regression.json",
+      "group": "v17"
+    },
+    {
+      "script": "mobile-v17-backup-regression.cjs",
+      "report": "mobile-v17-backup-regression.json",
+      "group": "v17"
+    },
+    {
+      "script": "mobile-v17-drawing-performance.cjs",
+      "report": "mobile-v17-drawing-performance.json",
+      "group": "v17"
+    },
+    {
+      "script": "mobile-v17-help-regression.cjs",
+      "report": "mobile-v17-help-regression.json",
+      "group": "v17"
+    },
+    {
+      "script": "mobile-v17-export-diagnostics-regression.cjs",
+      "report": "mobile-v17-export-diagnostics-regression.json",
+      "group": "v17"
+    },
+    {
+      "script": "mobile-huawei-harness-selfcheck.cjs",
+      "report": "mobile-huawei-harness-selfcheck.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-huawei-frame-budget.cjs",
+      "report": "mobile-huawei-frame-budget.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-huawei-ink-budget.cjs",
+      "report": "mobile-huawei-ink-budget.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-huawei-pressure-compat.cjs",
+      "report": "mobile-huawei-pressure-compat.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-huawei-pen-gesture.cjs",
+      "report": "mobile-huawei-pen-gesture.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-huawei-visual-tokens.cjs",
+      "report": "mobile-huawei-visual-tokens.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-pen-palm-guard.cjs",
+      "report": "mobile-pen-palm-guard.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-pen-stylus.cjs",
+      "report": "mobile-pen-stylus.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-pen-settings.cjs",
+      "report": "mobile-pen-settings.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-pen-barrel-double-tap.cjs",
+      "report": "mobile-pen-barrel-double-tap.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-keyboard-shortcuts.cjs",
+      "report": "mobile-keyboard-shortcuts.json",
+      "group": "harmony"
+    },
+    {
+      "script": "mobile-huawei-migration-ink-regression.cjs",
+      "report": "mobile-huawei-migration-ink-regression.json",
+      "group": "migration"
+    },
+    {
+      "script": "mobile-huawei-migration-native-ui-regression.cjs",
+      "report": "mobile-huawei-migration-native-ui-regression.json",
+      "group": "migration"
+    },
+    {
+      "script": "mobile-huawei-migration-layout-regression.cjs",
+      "report": "mobile-huawei-migration-layout-regression.json",
+      "group": "migration"
+    },
+    {
+      "script": "mobile-huawei-portrait-toggle-regression.cjs",
+      "report": "mobile-huawei-portrait-toggle-regression.json",
+      "group": "harmony-optimization"
+    },
+    {
+      "script": "mobile-huawei-annotation-budget-regression.cjs",
+      "report": "mobile-huawei-annotation-budget-regression.json",
+      "group": "harmony-optimization"
+    },
+    {
+      "script": "mobile-huawei-compositor-regression.cjs",
+      "report": "mobile-huawei-compositor-regression.json",
+      "group": "harmony-optimization"
+    },
+    {
+      "script": "mobile-harmony-ui-budget-regression.cjs",
+      "report": "mobile-harmony-ui-budget-regression.json",
+      "group": "harmony-optimization"
+    },
+    {
+      "script": "mobile-pen-input-modes-regression.cjs",
+      "report": "mobile-pen-input-modes-regression.json",
+      "group": "harmony-optimization"
+    },
+    {
+      "script": "mobile-ink-toolbar-mode-regression.cjs",
+      "report": "mobile-ink-toolbar-mode-regression.json",
+      "group": "render-flow"
+    },
+    {
+      "script": "mobile-zoom-burst-regression.cjs",
+      "report": "mobile-zoom-burst-regression.json",
+      "group": "render-flow"
+    },
+    {
+      "script": "mobile-annotation-pan-budget-regression.cjs",
+      "report": "mobile-annotation-pan-budget-regression.json",
+      "group": "render-flow"
+    },
+    {
+      "script": "mobile-startup-diagnostics-regression.cjs",
+      "report": "mobile-startup-diagnostics-regression.json",
+      "group": "render-flow"
+    },
+    {
+      "script": "mobile-handoff-regression.cjs",
+      "report": "mobile-handoff-regression.json",
+      "group": "handoff"
+    }
+  ],
+  "native": [
+    {"folder":"catalog","main":"local.r6calls.maps.CatalogImportToleranceRegression","report":"mobile-catalog-import-tolerance.json"},
+    {
+      "folder": "settings",
+      "report": "mobile-global-settings-native-regression.json"
+    },
+    {
+      "folder": "orientation",
+      "report": "mobile-v18-orientation-native-regression.json"
+    },
+    {
+      "folder": "maps",
+      "report": "mobile-update-native-regression.json"
+    },
+    {
+      "folder": "export",
+      "report": "mobile-export-native-regression.json"
+    },
+    {
+      "folder": "catalog",
+      "main": "local.r6calls.maps.CatalogQuickDocRegression",
+      "report": "mobile-quick-doctor-native-regression.json"
+    },
+    {
+      "folder": "catalog",
+      "main": "local.r6calls.maps.CatalogImageValidatorsRegression",
+      "report": "mobile-icon-validators-native-regression.json"
+    },
+    {
+      "folder": "catalog",
+      "main": "local.r6calls.maps.CatalogNativeRegression",
+      "report": "mobile-v15-catalog-native-regression.json"
+    },
+    {
+      "folder": "catalog",
+      "main": "local.r6calls.maps.UpdateHttpRegression",
+      "report": "mobile-v15-native-update-http-regression.json"
+    },
+    {
+      "script": "mobile-v15-catalog-upgrade-review.cjs",
+      "report": "mobile-v15-catalog-upgrade-review.json"
+    },
+    {
+      "folder": "catalog",
+      "main": "local.r6calls.maps.ResourceV17Regression",
+      "report": "mobile-v17-resource-native-regression.json"
+    },
+    {
+      "folder": "catalog",
+      "main": "local.r6calls.maps.MapManualRetryRegression",
+      "report": "mobile-manual-map-retry-regression.json"
+    },
+    {
+      "folder": "backup",
+      "report": "mobile-v17-backup-native-regression.json"
+    }
+  ]
+}
